@@ -177,29 +177,18 @@
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">Own the Match.</span>
                     </h1>
                     <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                        Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your team, and hold your slot online.
+                        Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP prepayment. Pick any open time across all 3 pitches—we auto-assign when one pitch is open or let you choose when multiple are free.
                     </p>
                 </div>
 
                 <!-- Quick Search Bar Card -->
                 <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-2xl shadow-slate-950/60 border border-white/20 text-slate-900">
-                    <form id="quick-search-form" onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <form id="quick-search-form" onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Match Date</label>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="calendar" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                                 <select id="hero-date-select" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer"></select>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
-                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Format / Pitch</label>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="users" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                                <select id="hero-format-select" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                                    <option value="5v5">5-a-Side (5v5) — All 3 Pitches</option>
-                                    <option value="all">All Pitches</option>
-                                </select>
                             </div>
                         </div>
 
@@ -252,23 +241,12 @@
             </div>
         </section>
 
-        <!-- 2. PITCH SHOWCASE & FILTERING -->
+        <!-- 2. PITCH SHOWCASE -->
         <section id="pitches" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-                <div>
-                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Our Surfaces</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Our Pitches</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Select a pitch format to filter or jump straight to its live schedule.</p>
-                </div>
-
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="pitch-filter-pills">
-                    <button onclick="filterPitchCards('all')" data-filter="all" class="filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition-all cursor-pointer shrink-0">
-                        All 5v5 Pitches (3)
-                    </button>
-                    <button onclick="filterPitchCards('5v5')" data-filter="5v5" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all cursor-pointer shrink-0">
-                        5-a-Side (5v5)
-                    </button>
-                </div>
+            <div class="mb-10">
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Our Surfaces</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Our 3 Pitches</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">All three 5v5 pitches appear together in the live schedule below.</p>
             </div>
 
             <div id="pitch-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -280,8 +258,8 @@
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
                     <div>
                         <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Book Online</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Live Pitch Availability &amp; Booking</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pick your pitch, date, and kick-off time. Double-bookings are prevented in real time.</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">All Available Times (All 3 Pitches)</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pick a date and tap any available time. If 1 pitch is open it books automatically; if multiple are open you pick which one.</p>
                     </div>
                     <div id="live-sync-status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 self-start sm:self-auto">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -293,23 +271,11 @@
                     <!-- LEFT COLUMN (7 cols) -->
                     <div class="lg:col-span-7 space-y-6">
 
-                        <!-- Step 1: Select Pitch -->
+                        <!-- Step 1: Select Date -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
-                                    Select Pitch
-                                </h3>
-                                <span id="selected-pitch-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5v5 • 4G Turf</span>
-                            </div>
-                            <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-                        </div>
-
-                        <!-- Step 2: Select Date -->
-                        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
                                     Select Date
                                 </h3>
                                 <span class="text-xs text-slate-500 font-medium">Next 7 Days</span>
@@ -317,11 +283,11 @@
                             <div id="date-picker-strip" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
                         </div>
 
-                        <!-- Step 3: Duration & Time Slot Grid -->
+                        <!-- Step 2: Duration & All Available Time Slots Across All 3 Pitches -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
                                     Choose Kick-Off Time
                                 </h3>
 
@@ -335,11 +301,7 @@
                             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-white border-2 border-emerald-500"></span>
-                                    <span>Afternoon (3 PM - 5 PM)</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-3 h-3 rounded bg-amber-50 border-2 border-amber-400"></span>
-                                    <span>Evening &amp; Late (from 6 PM)</span>
+                                    <span>Available (Shows free pitch count)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-emerald-600"></span>
@@ -347,11 +309,20 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-slate-200"></span>
-                                    <span>Unavailable</span>
+                                    <span>All 3 Pitches Full</span>
                                 </div>
                             </div>
 
-                            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+                            <!-- Conditional Pitch Chooser: Appears ONLY when 2+ pitches are open for the selected time -->
+                            <div id="pitch-choice-box" class="hidden mt-5 pt-5 border-t border-slate-200 animate-fade-up">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Multiple Pitches Available</span>
+                                    <span id="pitch-choice-hint" class="text-xs text-slate-500">Choose which pitch you want</span>
+                                </div>
+                                <div id="pitch-choice-buttons" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -361,7 +332,7 @@
                             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Booking Summary</span>
-                                    <h3 id="summary-pitch-name" class="font-display text-xl font-extrabold text-white mt-0.5">Pitch One</h3>
+                                    <h3 id="summary-pitch-name" class="font-display text-xl font-extrabold text-white mt-0.5">Select a Time</h3>
                                 </div>
                                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                                     <i data-lucide="calendar-check" class="w-5 h-5"></i>
@@ -376,6 +347,10 @@
                                 <div class="flex justify-between">
                                     <span class="text-slate-400">Kick-Off Time</span>
                                     <span id="summary-time" class="font-semibold text-emerald-400">Select a slot</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Assigned Pitch</span>
+                                    <span id="summary-assignment-mode" class="font-semibold text-slate-200">—</span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-slate-400">Duration</span>
@@ -508,7 +483,7 @@
                                 <i data-lucide="chevron-down" id="faq-icon-1" class="w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
                             </button>
                             <div id="faq-body-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                Yes. Select <strong>1 Hr</strong>, <strong>1.5 Hrs</strong>, or <strong>2 Hrs</strong> in Step 3—the schedule automatically checks that consecutive time slots on your chosen pitch are free.
+                                Yes. Select <strong>1 Hr</strong>, <strong>1.5 Hrs</strong>, or <strong>2 Hrs</strong> in Step 2—the schedule automatically checks that consecutive time slots are free.
                             </div>
                         </div>
 
@@ -728,12 +703,11 @@
         const state = {
             lang: 'en',
             adminMode: false,
-            pitchFilter: 'all',
             timeWindow: 'all',
-            selectedPitchId: 'pitch-1',
             selectedDate: getLocalDateISO(0),
             duration: 1,
             selectedHour: null,
+            selectedPitchId: null,
             bookings: loadBookings()
         };
 
@@ -746,13 +720,8 @@
             return `${year}-${month}-${day}`;
         }
 
-        // Convert operating hour (15..23, 0..4) into a continuous timeline offset from 3:00 PM (0..13)
         function toTimelineHour(hour) {
             return hour >= 15 ? hour - 15 : hour + 9;
-        }
-
-        function isEveningOrLate(hour) {
-            return hour >= 18 || hour <= 4;
         }
 
         function formatHour12(hour) {
@@ -864,28 +833,17 @@
             state.selectedDate = document.getElementById('hero-date-select').value;
             state.timeWindow = document.getElementById('hero-time-select').value;
             state.selectedHour = null;
+            state.selectedPitchId = null;
             renderDateStrip();
             renderTimeSlots();
+            renderPitchChooser();
             updateSummaryUI();
             document.getElementById('booking-engine').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function filterPitchCards(filter) {
-            state.pitchFilter = filter;
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const active = btn.dataset.filter === filter;
-                btn.className = active
-                    ? 'filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition-all cursor-pointer shrink-0'
-                    : 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all cursor-pointer shrink-0';
-            });
-            renderPitchCards();
-        }
-
         function renderPitchCards() {
             const grid = document.getElementById('pitch-cards-grid');
-            const filtered = PITCHES.filter(p => state.pitchFilter === 'all' || p.format === state.pitchFilter);
-
-            grid.innerHTML = filtered.map(pitch => `
+            grid.innerHTML = PITCHES.map(pitch => `
                 <article class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -901,46 +859,24 @@
                             <span class="font-display text-lg font-extrabold text-slate-900">${pitch.ratePerHour} EGP</span>
                             <span class="text-xs text-slate-500"> / hour</span>
                         </div>
-                        <button type="button" onclick="selectPitchAndJump('${pitch.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors cursor-pointer">
-                            Book Pitch
+                        <button type="button" onclick="jumpToScheduleForPitch('${pitch.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors cursor-pointer">
+                            See Schedule
                         </button>
                     </div>
                 </article>
             `).join('');
         }
 
-        function selectPitchAndJump(pitchId) {
-            state.selectedPitchId = pitchId;
-            state.selectedHour = null;
-            renderPitchTabs();
-            renderTimeSlots();
-            updateSummaryUI();
+        function jumpToScheduleForPitch(pitchId) {
             document.getElementById('booking-engine').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function renderPitchTabs() {
-            const container = document.getElementById('booking-pitch-tabs');
-            container.innerHTML = PITCHES.map(pitch => {
-                const selected = pitch.id === state.selectedPitchId;
-                return `
-                    <button type="button" onclick="onSelectPitch('${pitch.id}')" class="p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                        selected
-                            ? 'bg-emerald-50 border-emerald-600 text-slate-900 ring-2 ring-emerald-500/20'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-                    }">
-                        <div class="font-display font-bold text-sm">${pitch.shortName}</div>
-                        <div class="text-xs text-slate-500 mt-0.5">${pitch.ratePerHour} EGP / hr</div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function onSelectPitch(pitchId) {
-            state.selectedPitchId = pitchId;
-            state.selectedHour = null;
-            renderPitchTabs();
-            renderTimeSlots();
-            updateSummaryUI();
+            if (state.selectedHour !== null) {
+                const available = getAvailablePitchesForSlot(state.selectedDate, state.selectedHour, state.duration);
+                if (available.some(p => p.id === pitchId)) {
+                    state.selectedPitchId = pitchId;
+                    renderPitchChooser();
+                    updateSummaryUI();
+                }
+            }
         }
 
         function renderDateStrip() {
@@ -969,15 +905,18 @@
         function onSelectDate(iso) {
             state.selectedDate = iso;
             state.selectedHour = null;
+            state.selectedPitchId = null;
             document.getElementById('hero-date-select').value = iso;
             renderDateStrip();
             renderTimeSlots();
+            renderPitchChooser();
             updateSummaryUI();
         }
 
         function setDuration(dur) {
             state.duration = Number(dur);
             state.selectedHour = null;
+            state.selectedPitchId = null;
             document.querySelectorAll('.dur-btn').forEach(btn => {
                 const active = Number(btn.dataset.dur) === state.duration;
                 btn.className = active
@@ -985,11 +924,11 @@
                     : 'dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
             });
             renderTimeSlots();
+            renderPitchChooser();
             updateSummaryUI();
         }
 
-        // Timeline runs from offset 0 (3:00 PM) through offset 14 (5:00 AM end after 4:00 AM slot)
-        function isSlotBlocked(pitchId, dateISO, startHour, duration) {
+        function isPitchSlotBlocked(pitchId, dateISO, startHour, duration) {
             const startOffset = toTimelineHour(startHour);
             const endOffset = startOffset + Math.ceil(duration);
             if (endOffset > 14) return true;
@@ -1005,6 +944,10 @@
             });
         }
 
+        function getAvailablePitchesForSlot(dateISO, startHour, duration) {
+            return PITCHES.filter(pitch => !isPitchSlotBlocked(pitch.id, dateISO, startHour, duration));
+        }
+
         function renderTimeSlots() {
             const grid = document.getElementById('time-slots-grid');
             const visibleHours = SLOT_HOURS.filter(h => {
@@ -1014,56 +957,122 @@
             });
 
             grid.innerHTML = visibleHours.map(hour => {
-                const blocked = isSlotBlocked(state.selectedPitchId, state.selectedDate, hour, state.duration);
+                const openPitches = getAvailablePitchesForSlot(state.selectedDate, hour, state.duration);
+                const freeCount = openPitches.length;
+                const blocked = freeCount === 0;
                 const selected = state.selectedHour === hour && !blocked;
-                const isEvening = isEveningOrLate(hour);
 
                 let cls = 'p-3 rounded-xl border text-center transition-all ';
                 if (blocked) {
                     cls += 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed line-through';
                 } else if (selected) {
                     cls += 'bg-emerald-600 border-emerald-600 text-white shadow-md cursor-pointer';
-                } else if (isEvening) {
-                    cls += 'bg-amber-50/80 border-amber-300 text-slate-900 hover:border-amber-500 cursor-pointer';
                 } else {
                     cls += 'bg-white border-emerald-300 text-slate-900 hover:border-emerald-600 cursor-pointer';
                 }
 
+                const statusText = blocked
+                    ? 'Full'
+                    : freeCount === 1
+                        ? `${openPitches[0].shortName} open`
+                        : `${freeCount} pitches open`;
+
                 return `
                     <button type="button" ${blocked ? 'disabled' : `onclick="onSelectHour(${hour})"`} class="${cls}">
                         <div class="font-display font-extrabold text-sm">${formatHour12(hour)}</div>
-                        <div class="text-[11px] mt-0.5 ${selected ? 'text-emerald-100' : 'text-slate-500'}">${blocked ? 'Booked' : isEvening ? 'Evening / Late' : 'Afternoon'}</div>
+                        <div class="text-[11px] mt-0.5 font-semibold ${selected ? 'text-emerald-100' : 'text-emerald-700'}">${statusText}</div>
                     </button>
                 `;
             }).join('');
         }
 
         function onSelectHour(hour) {
+            const openPitches = getAvailablePitchesForSlot(state.selectedDate, hour, state.duration);
+            if (!openPitches.length) return;
+
             state.selectedHour = hour;
+            if (openPitches.length === 1) {
+                state.selectedPitchId = openPitches[0].id;
+            } else if (!openPitches.some(p => p.id === state.selectedPitchId)) {
+                state.selectedPitchId = null;
+            }
+
             renderTimeSlots();
+            renderPitchChooser();
+            updateSummaryUI();
+        }
+
+        function renderPitchChooser() {
+            const box = document.getElementById('pitch-choice-box');
+            const buttonsWrap = document.getElementById('pitch-choice-buttons');
+
+            if (state.selectedHour === null) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const openPitches = getAvailablePitchesForSlot(state.selectedDate, state.selectedHour, state.duration);
+            if (openPitches.length <= 1) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            buttonsWrap.innerHTML = openPitches.map(pitch => {
+                const chosen = pitch.id === state.selectedPitchId;
+                return `
+                    <button type="button" onclick="choosePitchForSelectedSlot('${pitch.id}')" class="p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        chosen
+                            ? 'bg-emerald-600 border-emerald-600 text-white shadow-md'
+                            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-500'
+                    }">
+                        <div class="font-display font-extrabold text-sm">${pitch.shortName}</div>
+                        <div class="text-[11px] mt-0.5 ${chosen ? 'text-emerald-100' : 'text-slate-500'}">${pitch.ratePerHour} EGP / hr</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function choosePitchForSelectedSlot(pitchId) {
+            state.selectedPitchId = pitchId;
+            renderPitchChooser();
             updateSummaryUI();
         }
 
         function calculatePricing() {
-            const pitch = PITCHES.find(p => p.id === state.selectedPitchId) || PITCHES[0];
-            const pitchCost = Math.round(pitch.ratePerHour * state.duration);
-            const total = state.selectedHour !== null ? pitchCost : 0;
-            const prepaid = state.selectedHour !== null ? Math.min(PREPAYMENT_AMOUNT, total) : 0;
+            const pitch = PITCHES.find(p => p.id === state.selectedPitchId) || null;
+            const ready = state.selectedHour !== null && pitch !== null;
+            const pitchCost = ready ? Math.round(pitch.ratePerHour * state.duration) : 0;
+            const total = ready ? pitchCost : 0;
+            const prepaid = ready ? Math.min(PREPAYMENT_AMOUNT, total) : 0;
             const remaining = Math.max(0, total - prepaid);
-            return { pitch, pitchCost, total, prepaid, remaining };
+            return { pitch, ready, pitchCost, total, prepaid, remaining };
         }
 
         function updateSummaryUI() {
-            const { pitch, pitchCost, total, prepaid, remaining } = calculatePricing();
+            const { pitch, ready, pitchCost, total, prepaid, remaining } = calculatePricing();
             const players = Number(document.getElementById('split-players-range').value || 10);
 
-            document.getElementById('summary-pitch-name').textContent = pitch.shortName;
+            let assignmentLabel = '—';
+            if (state.selectedHour !== null) {
+                const openPitches = getAvailablePitchesForSlot(state.selectedDate, state.selectedHour, state.duration);
+                if (openPitches.length === 1 && pitch) {
+                    assignmentLabel = `Auto (${pitch.shortName})`;
+                } else if (pitch) {
+                    assignmentLabel = pitch.shortName;
+                } else {
+                    assignmentLabel = 'Choose pitch below';
+                }
+            }
+
+            document.getElementById('summary-pitch-name').textContent = pitch ? pitch.shortName : 'Select a Time';
             document.getElementById('summary-date').textContent = state.selectedDate;
             document.getElementById('summary-time').textContent = state.selectedHour !== null
                 ? `${formatHour12(state.selectedHour)} (${formatDurationLabel(state.duration)})`
                 : 'Select a slot';
+            document.getElementById('summary-assignment-mode').textContent = assignmentLabel;
             document.getElementById('summary-duration').textContent = formatDurationLabel(state.duration);
-            document.getElementById('summary-pitch-cost').textContent = state.selectedHour !== null ? `${pitchCost} EGP` : '0 EGP';
+            document.getElementById('summary-pitch-cost').textContent = ready ? `${pitchCost} EGP` : '0 EGP';
 
             document.getElementById('split-player-count').textContent = `${players} players`;
             const perPlayer = total > 0 ? Math.ceil(total / players) : 0;
@@ -1076,12 +1085,13 @@
                 : 'Paid in full';
 
             const btn = document.getElementById('proceed-checkout-btn');
-            btn.disabled = state.selectedHour === null;
+            btn.disabled = !ready;
         }
 
         function openCheckoutModal() {
-            if (state.selectedHour === null) return;
-            const { pitch, total, prepaid, remaining } = calculatePricing();
+            const { pitch, ready, total, prepaid, remaining } = calculatePricing();
+            if (!ready || !pitch) return;
+
             document.getElementById('checkout-slot-summary').innerHTML = `
                 <div class="font-bold text-slate-900">${pitch.name} • ${state.selectedDate} at ${formatHour12(state.selectedHour)}</div>
                 <div class="text-slate-600">Duration: ${formatDurationLabel(state.duration)} • Total: <strong>${total} EGP</strong></div>
@@ -1098,23 +1108,26 @@
 
         async function submitBooking(event) {
             event.preventDefault();
-            if (state.selectedHour === null) return;
+            const { pitch, ready, total, prepaid } = calculatePricing();
+            if (!ready || !pitch) return;
 
-            if (isSlotBlocked(state.selectedPitchId, state.selectedDate, state.selectedHour, state.duration)) {
-                showToast('That slot was just booked. Please choose another time.', 'error');
+            if (isPitchSlotBlocked(pitch.id, state.selectedDate, state.selectedHour, state.duration)) {
+                showToast('That pitch slot was just booked. Please pick another time or pitch.', 'error');
+                state.selectedPitchId = null;
                 renderTimeSlots();
+                renderPitchChooser();
+                updateSummaryUI();
                 closeCheckoutModal();
                 return;
             }
 
-            const { total, prepaid } = calculatePricing();
             const captainName = document.getElementById('captain-name').value.trim();
             const phone = document.getElementById('captain-phone').value.trim();
             const paymentMethod = document.getElementById('payment-method').value;
 
             const newBooking = {
                 id: `CAP-${Math.floor(1000 + Math.random() * 9000)}`,
-                pitchId: state.selectedPitchId,
+                pitchId: pitch.id,
                 date: state.selectedDate,
                 startHour: state.selectedHour,
                 duration: state.duration,
@@ -1140,18 +1153,17 @@
                         total_amount: newBooking.total,
                         prepaid_amount: newBooking.prepaid
                     }]);
-                } catch (_) {
-                    // Fallback to local state if table/policy isn't configured yet
-                }
+                } catch (_) {}
             }
 
             state.bookings.unshift(newBooking);
             saveBookings();
             state.selectedHour = null;
+            state.selectedPitchId = null;
             closeCheckoutModal();
             document.getElementById('checkout-form').reset();
             renderAll();
-            showToast(`Booking ${newBooking.id} confirmed!`);
+            showToast(`Booking ${newBooking.id} confirmed on ${pitch.shortName}!`);
         }
 
         function openMyBookings() {
@@ -1209,9 +1221,9 @@
 
         function addWalkInBooking() {
             const dateISO = getLocalDateISO(0);
-            for (const pitch of PITCHES) {
-                for (const hour of SLOT_HOURS) {
-                    if (!isSlotBlocked(pitch.id, dateISO, hour, 1)) {
+            for (const hour of SLOT_HOURS) {
+                for (const pitch of PITCHES) {
+                    if (!isPitchSlotBlocked(pitch.id, dateISO, hour, 1)) {
                         const walkIn = {
                             id: `WLK-${Math.floor(100 + Math.random() * 900)}`,
                             pitchId: pitch.id,
@@ -1279,9 +1291,9 @@
         function renderAll() {
             populateHeroDates();
             renderPitchCards();
-            renderPitchTabs();
             renderDateStrip();
             renderTimeSlots();
+            renderPitchChooser();
             updateSummaryUI();
             renderMyBookingsList();
             lucide.createIcons();
