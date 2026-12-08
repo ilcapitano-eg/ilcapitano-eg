@@ -1528,7 +1528,9 @@
         }
 
         async function refreshActiveSlots() {
-            const locks = await PitchAPI.getUnavailableSlots(state.selectedPitchId, state.selectedDateIso);
+            const all = await Promise.all(PITCHES.map((p) => PitchAPI.getUnavailableSlots(p.id, state.selectedDateIso)));
+            state.locksByPitch = new Map(PITCHES.map((p, i) => [p.id, all[i]]));
+            const locks = state.locksByPitch.get(state.selectedPitchId) || [];
             const slotSet = new Set();
             const detailMap = new Map();
 
@@ -1681,19 +1683,27 @@
             return dateIso === today && hour <= now.getHours() + now.getMinutes() / 60;
         }
 
+        function freePitches(hour) {
+            const end = hour + state.duration;
+            if (end > 24 || hasPassed(state.selectedDateIso, hour)) return [];
+            return PITCHES.filter((p) => !(state.locksByPitch?.get(p.id) || [])
+                .some((r) => Number(r.half_hour_slot) >= hour && Number(r.half_hour_slot) < end));
+        }
+
         function renderTimeSlotsGrid() {
             const grid = document.getElementById('time-slots-grid');
             const pitch = getPitchById(state.selectedPitchId);
 
             grid.innerHTML = HOURS.map((hour) => {
                 const lockRow = state.lockDetailsByHalfSlot.get(hour) || state.lockDetailsByHalfSlot.get(hour + 0.5);
-                const available = isSlotRangeAvailable(hour, state.duration);
+                const free = freePitches(hour).length;
+                const available = free > 0;
                 const isSelected = state.selectedHour === hour;
                 const peak = isPeakHour(hour);
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = lockRow ? (lockRow.lock_type === 'maintenance' ? 'Maintenance' : 'Booked') : hasPassed(state.selectedDateIso, hour) ? 'Time passed' : 'Not enough time';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > 24 ? 'Not enough time' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
@@ -1715,7 +1725,7 @@
                     }">
                         <div class="flex items-center justify-between w-full">
                             <span class="font-display font-extrabold text-sm">${formatHour(hour)}</span>
-                            <span class="text-[10px] font-bold ${isSelected ? 'text-emerald-100' : 'text-emerald-600'}">OPEN</span>
+                            <span class="text-[10px] font-bold ${isSelected ? 'text-emerald-100' : 'text-emerald-600'}">${currentLang === 'ar' ? `متاح ${free} من ${PITCHES.length}` : `${free} of ${PITCHES.length} free`}</span>
                         </div>
                         <div class="mt-1.5 flex items-baseline justify-between w-full">
                             <span class="font-bold text-xs ${isSelected ? 'text-white' : 'text-slate-700'}">${formatEGP(slotPrice)}</span>
@@ -1825,7 +1835,6 @@
 
         async function selectPitch(pitchId) {
             state.selectedPitchId = pitchId;
-            state.selectedHour = null;
             const pitch = getPitchById(pitchId);
             const slider = document.getElementById('split-players-range');
             if (pitch.format === '5v5') slider.value = 10;
@@ -1864,7 +1873,14 @@
         }
 
         function selectTimeSlot(hour) {
+            const free = freePitches(hour);
+            if (!free.length) return;
+            if (!free.some((p) => p.id === state.selectedPitchId)) state.selectedPitchId = free[0].id;
+            const rows = state.locksByPitch.get(state.selectedPitchId) || [];
+            state.lockedHalfSlots = new Set(rows.map((r) => Number(r.half_hour_slot)));
+            state.lockDetailsByHalfSlot = new Map(rows.map((r) => [Number(r.half_hour_slot), r]));
             state.selectedHour = hour;
+            renderBookingPitchTabs();
             renderTimeSlotsGrid();
         }
 
@@ -1900,9 +1916,10 @@
                 return true;
             });
 
-            const firstOpen = candidateHours.find((h) => isSlotRangeAvailable(h, state.duration));
-            state.selectedHour = firstOpen !== undefined ? firstOpen : null;
-            renderTimeSlotsGrid();
+            const firstOpen = candidateHours.find((h) => freePitches(h).length > 0);
+            state.selectedHour = null;
+            if (firstOpen !== undefined) selectTimeSlot(firstOpen);
+            else renderTimeSlotsGrid();
 
             document.getElementById('booking-engine').scrollIntoView({ behavior: 'smooth' });
             showToast(firstOpen !== undefined ? `Found open slot at ${formatHour(firstOpen)}!` : 'Showing schedule for selected filters.', 'success');
@@ -2713,7 +2730,7 @@ Object.assign(AR_TEXT, {
 });
 </script>
 <script>
-Object.assign(AR_TEXT, { 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
+Object.assign(AR_TEXT, { 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
  'Your booking stays pending until payment is verified. Keep your transfer screenshot.':'يظل حجزك معلقاً حتى التحقق من الدفع. احتفظ بصورة التحويل.' });
 </script>
 <script>
