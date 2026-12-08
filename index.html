@@ -1,3 +1,12 @@
+I have updated the HTML file with your new 12-hour clock (`12:00 PM` / `12:00 AM`) display and the **`3:00 PM` to `4:00 AM**` operating window across the hero banner, quick search filter, time slots, and venue hours.
+
+### Key Changes Made
+
+* **Pitch Operating Window (`3:00 PM` – `4:00 AM`):** Updated `SLOT_HOURS` to `15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4`, handling midnight rollover so late-night slots (`12:00 AM`–`4:00 AM`) sort and check overlaps accurately on the same match date.
+* **12-Hour Time Labels (`AM` / `PM`):** Added `formatHour12(hour)` to format kick-off times as `3:00 PM`, `12:00 AM`, `4:00 AM`, and updated the hero filter dropdown (`Any Time (3:00 PM - 4:00 AM)`, `Afternoon (3:00 PM - 5:00 PM)`, `Evening & Late Night (6:00 PM - 4:00 AM)`) and venue copy.
+* **Overlap & Walk-In Logic:** Updated slot collision and walk-in slot search to respect the `3:00 PM` to `4:00 AM` window without treating `12:00 AM`–`4:00 AM` as out-of-range.
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -170,7 +179,7 @@
                 <div class="max-w-3xl mx-auto text-center mb-10">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-6">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        4G Turf • Open Daily 08:00 AM – Midnight
+                        4G Turf • Open Daily 3:00 PM – 4:00 AM
                     </div>
                     <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
                         Book Your Pitch.<br>
@@ -208,9 +217,9 @@
                             <div class="flex items-center gap-2">
                                 <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                                 <select id="hero-time-select" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                                    <option value="all">Any Time (08:00 - 23:00)</option>
-                                    <option value="morning">Daytime (08:00 - 16:00)</option>
-                                    <option value="evening">Evening (17:00 - 23:00)</option>
+                                    <option value="all">Any Time (3:00 PM - 4:00 AM)</option>
+                                    <option value="morning">Afternoon (3:00 PM - 5:00 PM)</option>
+                                    <option value="evening">Evening &amp; Late (6:00 PM - 4:00 AM)</option>
                                 </select>
                             </div>
                         </div>
@@ -335,11 +344,11 @@
                             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-white border-2 border-emerald-500"></span>
-                                    <span>Daytime</span>
+                                    <span>Afternoon (3 PM - 5 PM)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-amber-50 border-2 border-amber-400"></span>
-                                    <span>Evening (from 17:00)</span>
+                                    <span>Evening &amp; Late (from 6 PM)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-emerald-600"></span>
@@ -463,7 +472,7 @@
                             </div>
                             <div>
                                 <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Operating Hours</h3>
-                                <p class="text-slate-600 text-xs sm:text-sm mt-0.5">Daily 08:00 AM – 12:00 AM (Last 1-hour slot kicks off at 23:00)</p>
+                                <p class="text-slate-600 text-xs sm:text-sm mt-0.5">Daily 3:00 PM – 4:00 AM (Last 1-hour slot kicks off at 3:00 AM)</p>
                             </div>
                         </div>
 
@@ -722,7 +731,8 @@
             }
         ];
 
-        const SLOT_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+        // Operating window: 3:00 PM (15) through 4:00 AM (4) next morning
+        const SLOT_HOURS = [15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4];
 
         const state = {
             lang: 'en',
@@ -745,9 +755,23 @@
             return `${year}-${month}-${day}`;
         }
 
-        function formatHourLabel(hour) {
-            const h = String(hour).padStart(2, '0');
-            return `${h}:00`;
+        // Convert operating hour (15..23, 0..4) into a continuous timeline offset from 3:00 PM (0..13)
+        function toTimelineHour(hour) {
+            return hour >= 15 ? hour - 15 : hour + 9;
+        }
+
+        function isEveningOrLate(hour) {
+            return hour >= 18 || hour <= 4;
+        }
+
+        function formatHour12(hour) {
+            const period = hour >= 12 ? 'PM' : 'AM';
+            const h12 = hour % 12 === 0 ? 12 : hour % 12;
+            if (state.lang === 'ar') {
+                const arPeriod = hour >= 12 ? 'م' : 'ص';
+                return `${h12}:00 ${arPeriod}`;
+            }
+            return `${h12}:00 ${period}`;
         }
 
         function formatDurationLabel(dur) {
@@ -973,32 +997,35 @@
             updateSummaryUI();
         }
 
+        // Timeline runs from offset 0 (3:00 PM) through offset 14 (5:00 AM end after 4:00 AM slot)
         function isSlotBlocked(pitchId, dateISO, startHour, duration) {
-            const endHour = startHour + Math.ceil(duration);
-            if (endHour > 24) return true;
+            const startOffset = toTimelineHour(startHour);
+            const endOffset = startOffset + Math.ceil(duration);
+            if (endOffset > 14) return true;
 
             const activeBookings = state.bookings.filter(
                 b => b.pitchId === pitchId && b.date === dateISO && b.status !== 'cancelled'
             );
 
             return activeBookings.some(b => {
-                const bEnd = b.startHour + Math.ceil(b.duration);
-                return startHour < bEnd && endHour > b.startHour;
+                const bStart = toTimelineHour(b.startHour);
+                const bEnd = bStart + Math.ceil(b.duration);
+                return startOffset < bEnd && endOffset > bStart;
             });
         }
 
         function renderTimeSlots() {
             const grid = document.getElementById('time-slots-grid');
             const visibleHours = SLOT_HOURS.filter(h => {
-                if (state.timeWindow === 'morning') return h >= 8 && h <= 16;
-                if (state.timeWindow === 'evening') return h >= 17 && h <= 23;
+                if (state.timeWindow === 'morning') return h >= 15 && h <= 17;
+                if (state.timeWindow === 'evening') return h >= 18 || h <= 4;
                 return true;
             });
 
             grid.innerHTML = visibleHours.map(hour => {
                 const blocked = isSlotBlocked(state.selectedPitchId, state.selectedDate, hour, state.duration);
                 const selected = state.selectedHour === hour && !blocked;
-                const isEvening = hour >= 17;
+                const isEvening = isEveningOrLate(hour);
 
                 let cls = 'p-3 rounded-xl border text-center transition-all ';
                 if (blocked) {
@@ -1013,8 +1040,8 @@
 
                 return `
                     <button type="button" ${blocked ? 'disabled' : `onclick="onSelectHour(${hour})"`} class="${cls}">
-                        <div class="font-display font-extrabold text-sm">${formatHourLabel(hour)}</div>
-                        <div class="text-[11px] mt-0.5 ${selected ? 'text-emerald-100' : 'text-slate-500'}">${blocked ? 'Booked' : isEvening ? 'Evening' : 'Daytime'}</div>
+                        <div class="font-display font-extrabold text-sm">${formatHour12(hour)}</div>
+                        <div class="text-[11px] mt-0.5 ${selected ? 'text-emerald-100' : 'text-slate-500'}">${blocked ? 'Booked' : isEvening ? 'Evening / Late' : 'Afternoon'}</div>
                     </button>
                 `;
             }).join('');
@@ -1042,7 +1069,7 @@
             document.getElementById('summary-pitch-name').textContent = pitch.shortName;
             document.getElementById('summary-date').textContent = state.selectedDate;
             document.getElementById('summary-time').textContent = state.selectedHour !== null
-                ? `${formatHourLabel(state.selectedHour)} (${formatDurationLabel(state.duration)})`
+                ? `${formatHour12(state.selectedHour)} (${formatDurationLabel(state.duration)})`
                 : 'Select a slot';
             document.getElementById('summary-duration').textContent = formatDurationLabel(state.duration);
             document.getElementById('summary-pitch-cost').textContent = state.selectedHour !== null ? `${pitchCost} EGP` : '0 EGP';
@@ -1065,7 +1092,7 @@
             if (state.selectedHour === null) return;
             const { pitch, total, prepaid, remaining } = calculatePricing();
             document.getElementById('checkout-slot-summary').innerHTML = `
-                <div class="font-bold text-slate-900">${pitch.name} • ${state.selectedDate} at ${formatHourLabel(state.selectedHour)}</div>
+                <div class="font-bold text-slate-900">${pitch.name} • ${state.selectedDate} at ${formatHour12(state.selectedHour)}</div>
                 <div class="text-slate-600">Duration: ${formatDurationLabel(state.duration)} • Total: <strong>${total} EGP</strong></div>
                 <div class="text-emerald-700 font-semibold">Prepayment now: ${prepaid} EGP (At pitch: ${remaining} EGP)</div>
             `;
@@ -1177,7 +1204,7 @@
                             <span class="font-display font-extrabold text-sm text-slate-900">${b.id} • ${pitch.shortName}</span>
                             <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isCancelled ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">${b.status}</span>
                         </div>
-                        <div class="text-xs text-slate-600 mt-1.5">${b.date} at <strong>${formatHourLabel(b.startHour)}</strong> (${b.duration}h)</div>
+                        <div class="text-xs text-slate-600 mt-1.5">${b.date} at <strong>${formatHour12(b.startHour)}</strong> (${b.duration}h)</div>
                         <div class="text-xs text-slate-500 mt-1">Captain: ${b.captainName} • Total: ${b.total} EGP (Prepaid: ${b.prepaid} EGP)</div>
                         ${!isCancelled ? `
                             <button type="button" onclick="cancelBooking('${b.id}')" class="mt-3 text-xs font-bold text-red-600 hover:text-red-700 cursor-pointer">
@@ -1211,12 +1238,12 @@
                         saveBookings();
                         renderAll();
                         renderStaffDashboard();
-                        showToast(`Walk-in added for ${pitch.shortName} at ${formatHourLabel(hour)}`);
+                        showToast(`Walk-in added for ${pitch.shortName} at ${formatHour12(hour)}`);
                         return;
                     }
                 }
             }
-            showToast('No open 1-hour slots left today.', 'error');
+            showToast('No open 1-hour slots left in the current schedule.', 'error');
         }
 
         function renderStaffDashboard() {
@@ -1237,7 +1264,7 @@
                         <td class="py-3 px-4 font-bold text-slate-900">${b.id}</td>
                         <td class="py-3 px-4">${b.captainName} <span class="text-xs text-slate-400">(${b.phone})</span></td>
                         <td class="py-3 px-4">${pitch.shortName} • ${b.date}</td>
-                        <td class="py-3 px-4 font-semibold">${formatHourLabel(b.startHour)} (${b.duration}h)</td>
+                        <td class="py-3 px-4 font-semibold">${formatHour12(b.startHour)} (${b.duration}h)</td>
                         <td class="py-3 px-4">${b.total} / <span class="text-emerald-700 font-bold">${b.prepaid} EGP</span></td>
                         <td class="py-3 px-4">
                             <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isCancelled ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">${b.status}</span>
@@ -1273,3 +1300,5 @@
     </script>
 </body>
 </html>
+
+```
