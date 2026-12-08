@@ -177,7 +177,7 @@
                 <div class="max-w-3xl mx-auto text-center mb-10">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-6">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        4G Turf • Open Daily 08:00 AM – Midnight
+                        4G Turf • Open Daily 3:00 PM – 4:00 AM
                     </div>
                     <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
                         Book Your Pitch.<br>
@@ -218,9 +218,9 @@
                             <div class="flex items-center gap-2">
                                 <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                                 <select id="hero-time-select" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                                    <option value="all">Any Time (08:00 - 23:00)</option>
-                                    <option value="morning">Daytime (08:00 - 16:00)</option>
-                                    <option value="evening">Evening (17:00 - 23:00)</option>
+                                    <option value="all">Any Time (3 PM - 4 AM)</option>
+                                    <option value="morning">Afternoon (3 PM - 6 PM)</option>
+                                    <option value="evening">Evening & Late (6 PM - 4 AM)</option>
                                 </select>
                             </div>
                         </div>
@@ -298,25 +298,11 @@
                     <!-- LEFT COLUMN (7 cols): Pitch Selector, Date Strip, Slot Grid & Add-ons -->
                     <div class="lg:col-span-7 space-y-6">
 
-                        <!-- Step 1: Select Pitch -->
-                        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
-                                    Select Pitch
-                                </h3>
-                                <span id="selected-pitch-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5v5 • 4G Turf</span>
-                            </div>
-                            <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                <!-- Populated via JS -->
-                            </div>
-                        </div>
-
                         <!-- Step 2: Select Date (Next 7 Days) -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
                                     Select Date
                                 </h3>
                                 <span class="text-xs text-slate-500 font-medium">Next 7 Days</span>
@@ -330,7 +316,7 @@
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
                                     Choose Kick-Off Time
                                 </h3>
 
@@ -346,11 +332,11 @@
                             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-white border-2 border-emerald-500"></span>
-                                    <span>Daytime</span>
+                                    <span>Afternoon</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-amber-50 border-2 border-amber-400"></span>
-                                    <span>Evening (from 17:00)</span>
+                                    <span>Evening (from 6 PM)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-emerald-600"></span>
@@ -364,6 +350,20 @@
 
                             <!-- Time Slots Grid -->
                             <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Select Pitch -->
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                                    Select Pitch
+                                </h3>
+                                <span id="selected-pitch-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5v5 • 4G Turf</span>
+                            </div>
+                            <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                 <!-- Populated via JS -->
                             </div>
                         </div>
@@ -472,6 +472,7 @@
                     <div>
                         <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">The Venue</span>
                         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">ArenaPitch Sports Complex</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.</p>
                         
                     </div>
 
@@ -517,7 +518,7 @@
                                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
                             </button>
                             <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Yes! All evening slots (17:00 – 23:00) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.
+                                Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.
                             </div>
                         </div>
 
@@ -1116,7 +1117,7 @@
             'Public View': 'واجهة اللاعبين',
             'My Bookings': 'حجوزاتي',
             '5v5 Pitch Complex': 'مجمع ملاعب خماسية 5v5',
-            '4G Turf • Open Daily 08:00 AM – Midnight': 'عشب صناعي 4G • يومياً من 08:00 صباحاً حتى منتصف الليل',
+            '4G Turf • Open Daily 3:00 PM – 4:00 AM': 'عشب صناعي 4G • يومياً من 3:00 م حتى 4:00 ص',
             'Book Your Pitch.': 'احجز ملعبك.',
             'Own the Match.': 'وافرض سيطرتك.',
             'Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your team, and hold your slot online.': 'حجز فوري أونلاين لثلاثة ملاعب خماسية (5 ضد 5) بسعر 250 جنيه/ساعة مع مقدم 100 جنيه. شاهد المواعيد المتاحة، وقسّم التكلفة مع فريقك، واحجز موعدك أونلاين.',
@@ -1125,9 +1126,9 @@
             '5-a-Side (5v5) — All 3 Pitches': 'خماسي (5 ضد 5) — جميع الملاعب الثلاثة',
             'All Pitches': 'كل الملاعب',
             'Time Window': 'فترة الوقت',
-            'Any Time (08:00 - 23:00)': 'أي وقت (08:00 - 23:00)',
-            'Daytime (08:00 - 16:00)': 'نهاري (08:00 - 16:00)',
-            'Evening (17:00 - 23:00)': 'مسائي (17:00 - 23:00)',
+            'Any Time (3 PM - 4 AM)': 'أي وقت (3 م - 4 ص)',
+            'Afternoon (3 PM - 6 PM)': 'بعد الظهر (3 م - 6 م)',
+            'Evening & Late (6 PM - 4 AM)': 'مساءً وليلاً (6 م - 4 ص)',
             'Find Open Slots': 'ابحث عن المواعيد المتاحة',
             '4G Turf': 'عشب 4G',
             'LED Stadium Floodlights': 'كشافات LED قوية',
@@ -1148,8 +1149,8 @@
             '1 Hr': 'ساعة',
             '1.5 Hrs': 'ساعة ونصف',
             '2 Hrs': 'ساعتان',
-            'Daytime': 'نهاري',
-            'Evening (from 17:00)': 'مسائي (من 17:00)',
+            'Afternoon': 'بعد الظهر',
+            'Evening (from 6 PM)': 'مسائي (من 6 م)',
             'Selected': 'محدد',
             'Unavailable': 'غير متاح',
             'Optional Matchday Extras': 'إضافات اختيارية للمباراة',
@@ -1396,12 +1397,12 @@
             { id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match' }
         ];
 
-        // Operating hours: 08:00 to 23:00
-        const HOURS = Array.from({ length: 16 }, (_, i) => i + 8);
+        // Operating hours: 3 PM to 4 AM (hours 24-27 are after midnight)
+        const HOURS = Array.from({ length: 13 }, (_, i) => i + 15);
 
         function generateNext7Days() {
             const days = [];
-            const baseDate = new Date();
+            const baseDate = new Date(Date.now() - 4 * 3600000); // the day ends at 4 AM
             for (let i = 0; i < 7; i++) {
                 const d = new Date(baseDate);
                 d.setDate(baseDate.getDate() + i);
@@ -1466,18 +1467,24 @@
         }
 
         function isPeakHour(hour) {
-            return hour >= 17 && hour <= 23;
+            return hour >= 18;
+        }
+
+        function clock(hour, min) {
+            const h = hour % 24;
+            const period = currentLang === 'ar' ? (h < 12 ? 'ص' : 'م') : (h < 12 ? 'AM' : 'PM');
+            return `${h % 12 || 12}:${min} ${period}`;
         }
 
         function formatHour(hour) {
-            return `${String(hour).padStart(2, '0')}:00`;
+            return clock(hour, '00');
         }
 
         function formatTimeRange(startHour, duration) {
             const endHourFloat = Number(startHour) + Number(duration);
             const endH = Math.floor(endHourFloat);
             const endM = (endHourFloat % 1) === 0.5 ? '30' : '00';
-            return `${formatHour(Number(startHour))} – ${String(endH).padStart(2, '0')}:${endM}`;
+            return `${formatHour(Number(startHour))} – ${clock(endH, endM)}`;
         }
 
         function calculatePitchPrice(pitch, startHour, duration) {
@@ -1496,7 +1503,7 @@
             const h = Number(startHour);
             const dur = Number(duration);
             const endHour = h + dur;
-            if (endHour > 24) return false;
+            if (endHour > 28) return false;
 
             for (let slot = h; slot < endHour; slot += 0.5) {
                 if (state.lockedHalfSlots.has(slot)) {
@@ -1641,7 +1648,7 @@
             container.innerHTML = PITCHES.map((p) => {
                 const isSelected = p.id === state.selectedPitchId;
                 return `
-                    <button type="button" onclick="selectPitch('${p.id}')" class="p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                    <button type="button" ${state.selectedHour !== null && !freePitches(state.selectedHour).some((x) => x.id === p.id) ? 'disabled' : ''} onclick="selectPitch('${p.id}')" class="disabled:opacity-40 disabled:cursor-not-allowed p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
                         isSelected
                             ? 'border-emerald-600 bg-emerald-50/70 shadow-xs'
                             : 'border-slate-200 bg-white hover:border-slate-300'
@@ -1677,15 +1684,13 @@
         }
 
         function hasPassed(dateIso, hour) {
-            const now = new Date();
-            const pad = (n) => String(n).padStart(2, '0');
-            const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-            return dateIso === today && hour <= now.getHours() + now.getMinutes() / 60;
+            const [y, m, d] = dateIso.split('-').map(Number);
+            return new Date(y, m - 1, d, hour) <= new Date();
         }
 
         function freePitches(hour) {
             const end = hour + state.duration;
-            if (end > 24 || hasPassed(state.selectedDateIso, hour)) return [];
+            if (end > 28 || hasPassed(state.selectedDateIso, hour)) return [];
             return PITCHES.filter((p) => !(state.locksByPitch?.get(p.id) || [])
                 .some((r) => Number(r.half_hour_slot) >= hour && Number(r.half_hour_slot) < end));
         }
@@ -1703,7 +1708,7 @@
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > 24 ? 'Not enough time' : 'Fully booked';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > 28 ? 'Not enough time' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
@@ -1736,6 +1741,7 @@
             }).join('');
 
             lucide.createIcons();
+            renderBookingPitchTabs();
             updateSummaryUI();
         }
 
@@ -1911,8 +1917,8 @@
             await refreshActiveSlots();
 
             const candidateHours = HOURS.filter((h) => {
-                if (timeWindow === 'morning') return h >= 8 && h <= 16;
-                if (timeWindow === 'evening') return h >= 17 && h <= 23;
+                if (timeWindow === 'morning') return h < 18;
+                if (timeWindow === 'evening') return h >= 18;
                 return true;
             });
 
@@ -2612,7 +2618,7 @@
     const pad = (n) => String(n).padStart(2, '0');
     const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     DATES.forEach((day, i) => {
-        const d = new Date();
+        const d = new Date(Date.now() - 4 * 3600000);
         d.setDate(d.getDate() + i);
         day.iso = localIso(d);
     });
@@ -2621,9 +2627,7 @@
     // 3. Players can't pick a kick-off time that has already passed
     const baseAvailable = isSlotRangeAvailable;
     isSlotRangeAvailable = (hour, duration) => {
-        const now = new Date();
-        const passed = state.selectedDateIso === localIso(now)
-            && Number(hour) <= now.getHours() + now.getMinutes() / 60;
+        const passed = hasPassed(state.selectedDateIso, Number(hour));
         return !passed && baseAvailable(hour, duration);
     };
 
@@ -2730,7 +2734,7 @@ Object.assign(AR_TEXT, {
 });
 </script>
 <script>
-Object.assign(AR_TEXT, { 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
+Object.assign(AR_TEXT, { 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
  'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.':'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.' });
 </script>
 <script>
@@ -2742,7 +2746,7 @@ window.arPattern = (raw) => {
         [/^Signed in as (.*)/, 'مسجل الدخول: $1'], [/^\+ Match Ball$/, '+ كرة مباراة'], [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
         [/^\+ Water Pack.*/, '+ عبوات مياه'], [/^\+ Match Referee$/, '+ حكم مباراة'],
         [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + { One: 'الأول', Two: 'الثاني', Three: 'الثالث' }[n]],
-        [/^(\d\d:00) \((Off-)?Peak\)$/, '$1'], [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
+        [/^(.*) \((Off-)?Peak\)$/, '$1'], [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
         [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Match Ball', 'كرة').replace('Team Bibs (10x)', 'أطقم').replace('Water Pack (10x)', 'مياه').replace('Match Referee', 'حكم')],
         [/^(.*) \(100 EGP Prepayment.*\)$/, '$1 (إنستا باي / محفظة)'], [/^(.*) \(Full Payment\)$/, '$1 (دفع كامل)'],
         [/^(.*) prepay$/, 'المقدم $1'], [/^\((.*) total\)$/, '(الإجمالي $1)'],
@@ -2767,7 +2771,7 @@ window.arPattern = (raw) => {
         Jan:'يناير', Feb:'فبراير', Mar:'مارس', Apr:'أبريل', May:'مايو', Jun:'يونيو', Jul:'يوليو', Aug:'أغسطس', Sep:'سبتمبر', Oct:'أكتوبر', Nov:'نوفمبر', Dec:'ديسمبر' };
     Object.assign(AR_TEXT, { 'Live availability':'المواعيد مباشرة', '5v5 • 4G Turf':'خماسي • عشب 4G', 'Paid in full':'مدفوع بالكامل' });
     const faq = ['الإلغاء مجاني حتى 12 ساعة قبل المباراة. تواصل مع الملعب ومعك كود الحجز للإلغاء أو تغيير الموعد. الإلغاء المتأخر يُفقدك المقدم ما لم يُحجز الموعد مرة أخرى.',
-        'نعم، كل المواعيد المسائية (17:00 – 23:00) تشمل الكشافات بدون رسوم إضافية.',
+        'نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية.',
         'نعم. اختر مقدم 100 جنيه وادفع الباقي في الاستقبال قبل المباراة.',
         'يمكنك إضافة الكرة والأطقم والمياه والحكم أثناء الحجز، أو استئجارها من الاستقبال حسب المتاح.'];
     document.querySelectorAll('.faq-answer').forEach((el, i) => {
