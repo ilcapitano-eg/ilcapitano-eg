@@ -686,4 +686,1977 @@
                         <div id="modal-recap-pitch" class="font-display font-bold text-base text-emerald-300">Pitch One</div>
                         <div id="modal-recap-datetime" class="text-xs text-slate-300 mt-0.5">Tue, Dec 8 • 19:00 (1 hr)</div>
                     </div>
-                    <div class=... (110 KB left)
+                    <div class="text-right">
+                        <div id="modal-recap-total" class="font-display font-extrabold text-xl text-emerald-400">100 EGP</div>
+                        <div id="modal-recap-subtitle" class="text-[11px] text-slate-300">Prepayment • Total 250 EGP</div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Organizer Full Name *</label>
+                        <input id="checkout-name" type="text" required placeholder="e.g., Karim Mohamed" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                        <input id="checkout-phone" type="tel" required placeholder="+20 100 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Select Payment Option</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="100 EGP Prepayment (InstaPay / Wallet)" checked class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition-all text-center">
+                                <i data-lucide="smartphone" class="w-5 h-5 mx-auto text-emerald-700 mb-1"></i>
+                                <span class="block text-xs font-bold text-slate-900">100 EGP Prepay</span>
+                                <span class="block text-[10px] text-slate-500">InstaPay / E-Wallet</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Full Payment" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition-all text-center">
+                                <i data-lucide="wallet" class="w-5 h-5 mx-auto text-slate-700 mb-1"></i>
+                                <span class="block text-xs font-bold text-slate-900">Pay Full Now</span>
+                                <span class="block text-[10px] text-slate-500">No Balance at Pitch</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-slate-800 space-y-1">
+                    <p class="font-bold">Send payment by InstaPay or wallet to:</p>
+                    <p dir="ltr" class="font-mono font-extrabold text-lg">01065312120</p>
+                    <p>Account name: <strong dir="ltr">mohamed A</strong></p>
+                    <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
+                </div>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                    <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                    <span class="text-xs text-slate-600 leading-relaxed">
+                        I agree to Il Capitano venue rules: <strong>no metal studs</strong> on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.
+                    </span>
+                </label>
+
+                <button id="checkout-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Hold My Slot</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- INSTANT CONFIRMATION & PASS MODAL -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
+            <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 p-6 text-center text-white">
+                <div class="w-14 h-14 rounded-full bg-white text-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl">Slot Held!</h3>
+                <p class="text-emerald-100 text-xs mt-1">Awaiting payment verification</p>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Booking Reference & Entry Code</span>
+                    <div id="conf-code" class="font-mono font-extrabold text-2xl text-slate-900 tracking-wider mt-1">AP-84920</div>
+                </div>
+
+                <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-slate-800 space-y-1">
+                    <p class="font-bold">Send payment by InstaPay or wallet to:</p>
+                    <p dir="ltr" class="font-mono font-extrabold text-lg">01065312120</p>
+                    <p>Account name: <strong dir="ltr">mohamed A</strong></p>
+                    <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
+                </div>
+
+                <div id="conf-details" class="text-xs space-y-2 text-slate-600 bg-slate-50 p-4 rounded-xl"></div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="copyConfirmedCode()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy Pass Code</span>
+                    </button>
+                    <button onclick="downloadReceiptText()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download Receipt</span>
+                    </button>
+                </div>
+
+                <button onclick="closeConfirmationAndOpenBookings()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                    View in My Bookings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY BOOKINGS SLIDE-OVER DRAWER -->
+    <div id="my-bookings-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeMyBookings()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs"></div>
+
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-fade-up">
+            <div class="px-6 py-5 bg-slate-950 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="ticket" class="w-5 h-5 text-emerald-400"></i>
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg">My Reservations</h3>
+                        <p class="text-xs text-slate-400">Look up by pass code or view saved passes</p>
+                    </div>
+                </div>
+                <button onclick="closeMyBookings()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center gap-1 text-xs font-bold text-slate-200 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+
+            <div class="p-4 bg-white border-b border-slate-200">
+                <form onsubmit="handlePassCodeLookup(event)" class="flex gap-2">
+                    <input id="pass-code-lookup-input" type="text" placeholder="Enter pass code (e.g., AP-84920)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase outline-none focus:border-emerald-500">
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                        Find
+                    </button>
+                </form>
+            </div>
+
+            <div id="my-bookings-list" class="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50"></div>
+
+            <div class="p-4 bg-white border-t border-slate-200">
+                <button onclick="closeMyBookings(); document.getElementById('booking-engine').scrollIntoView({behavior: 'smooth'});" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors cursor-pointer">
+                    + Book Another Match
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://tvivavmtvxmiqkojieaa.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_iSk-nUTtSHvnz9S_kvfhYg_zOSX1WSw';
+
+        const isSupabaseConfigured =
+            SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('PASTE_YOUR_PUBLIC_KEY_HERE');
+
+        const db = isSupabaseConfigured
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
+        const PitchAPI = {
+            async getPitches() {
+                if (!db) return null;
+                const { data, error } = await db
+                    .from('pitches')
+                    .select('id, name, format, surface, off_peak_rate, peak_rate, is_active')
+                    .eq('is_active', true)
+                    .order('id', { ascending: true });
+                if (error) throw new Error(error.message);
+                return data ?? [];
+            },
+
+            async getUnavailableSlots(pitchId, dateStr) {
+                if (!db) return [];
+                const { data, error } = await db
+                    .from('slot_locks')
+                    .select('half_hour_slot, lock_type, note, booking_id')
+                    .eq('pitch_id', pitchId)
+                    .eq('booking_date', dateStr)
+                    .order('half_hour_slot', { ascending: true });
+                if (error) throw new Error(error.message);
+                return data ?? [];
+            },
+
+            async createBooking(payload) {
+                if (!db) {
+                    return {
+                        ok: false,
+                        conflict: false,
+                        message: 'Add your Supabase publishable/anon key in SUPABASE_ANON_KEY first.'
+                    };
+                }
+                const { data, error } = await db.rpc('create_pitch_booking', {
+                    p_pitch_id: payload.pitchId,
+                    p_booking_date: payload.date,
+                    p_start_hour: Number(payload.startHour),
+                    p_duration_hours: Number(payload.duration),
+                    p_customer_name: payload.name.trim(),
+                    p_customer_phone: payload.phone.trim(),
+                    p_customer_email: payload.email ? payload.email.trim() : null,
+                    p_extras: payload.extras ?? [],
+                    p_total_amount: Number(payload.total),
+                    p_payment_method: payload.paymentMethod,
+                    p_status: payload.status ?? 'confirmed'
+                });
+
+                if (error) {
+                    const isConflict = error.message?.includes('SLOT_TAKEN') || error.code === '23505';
+                    return {
+                        ok: false,
+                        conflict: isConflict,
+                        message: isConflict
+                            ? 'That time slot was just booked by another player. Please pick another time.'
+                            : error.message
+                    };
+                }
+
+                return {
+                    ok: true,
+                    bookingId: data.booking_id,
+                    passCode: data.pass_code
+                };
+            },
+
+            async signInStaff(email, password) {
+                if (!db) throw new Error('Supabase client is not configured.');
+                const { data, error } = await db.auth.signInWithPassword({ email, password });
+                if (error) throw new Error(error.message);
+                return data.user;
+            },
+
+            async signOutStaff() {
+                if (!db) return;
+                const { error } = await db.auth.signOut();
+                if (error) throw new Error(error.message);
+            },
+
+            async getStaffSession() {
+                if (!db) return null;
+                const { data, error } = await db.auth.getSession();
+                if (error) throw new Error(error.message);
+                return data.session;
+            },
+
+            async setMaintenanceBlock(pitchId, dateStr, hour, shouldBlock, note = 'Maintenance block') {
+                if (!db) throw new Error('Supabase client is not configured.');
+                const h = Number(hour);
+                const halfSlots = [h, h + 0.5];
+
+                if (shouldBlock) {
+                    const { error } = await db.from('slot_locks').insert(
+                        halfSlots.map((slot) => ({
+                            pitch_id: pitchId,
+                            booking_date: dateStr,
+                            half_hour_slot: slot,
+                            lock_type: 'maintenance',
+                            note
+                        }))
+                    );
+                    if (error) throw new Error(error.message);
+                    return { blocked: true };
+                }
+
+                const { error } = await db
+                    .from('slot_locks')
+                    .delete()
+                    .eq('pitch_id', pitchId)
+                    .eq('booking_date', dateStr)
+                    .eq('lock_type', 'maintenance')
+                    .in('half_hour_slot', halfSlots);
+                if (error) throw new Error(error.message);
+                return { blocked: false };
+            },
+
+            async getBookingsForDate(dateStr) {
+                if (!db) return [];
+                const { data, error } = await db
+                    .from('bookings')
+                    .select('*')
+                    .eq('booking_date', dateStr)
+                    .order('start_hour', { ascending: true });
+                if (error) throw new Error(error.message);
+                return data ?? [];
+            },
+
+            async cancelBooking(bookingId) {
+                if (!db) throw new Error('Supabase client is not configured.');
+
+                const { data: bookingRow, error: fetchErr } = await db
+                    .from('bookings')
+                    .select('id, pitch_id, booking_date, start_hour, duration_hours')
+                    .eq('id', bookingId)
+                    .maybeSingle();
+                if (fetchErr) throw new Error(fetchErr.message);
+
+                const { error } = await db
+                    .from('bookings')
+                    .update({ status: 'cancelled' })
+                    .eq('id', bookingId);
+                if (error) throw new Error(error.message);
+
+                const { error: unlockByBookingIdError } = await db
+                    .from('slot_locks')
+                    .delete()
+                    .eq('booking_id', bookingId);
+                if (unlockByBookingIdError) throw new Error(unlockByBookingIdError.message);
+
+                if (bookingRow?.pitch_id && bookingRow?.booking_date && bookingRow?.start_hour !== undefined) {
+                    const startH = Number(bookingRow.start_hour);
+                    const durH = Number(bookingRow.duration_hours || 1);
+                    const slotsToFree = [];
+                    for (let s = startH; s < startH + durH; s += 0.5) {
+                        slotsToFree.push(s);
+                    }
+                    const { error: unlockBySlotError } = await db
+                        .from('slot_locks')
+                        .delete()
+                        .eq('pitch_id', bookingRow.pitch_id)
+                        .eq('booking_date', bookingRow.booking_date)
+                        .eq('lock_type', 'booking')
+                        .in('half_hour_slot', slotsToFree);
+                    if (unlockBySlotError) throw new Error(unlockBySlotError.message);
+                }
+
+                return { cancelled: true };
+            },
+
+            subscribeToSlotChanges(onChange) {
+                if (!db) return () => {};
+                const channel = db
+                    .channel('public:slot_locks_and_bookings:live')
+                    .on(
+                        'postgres_changes',
+                        { event: '*', schema: 'public', table: 'slot_locks' },
+                        (payload) => onChange(payload)
+                    )
+                    .on(
+                        'postgres_changes',
+                        { event: '*', schema: 'public', table: 'bookings' },
+                        (payload) => onChange(payload)
+                    )
+                    .subscribe();
+
+                return () => db.removeChannel(channel);
+            }
+        };
+
+        let currentLang = 'en';
+
+        const AR_TEXT = {
+            'Our Pitches': 'الملاعب',
+            'Live Schedule': 'المواعيد المباشرة',
+            'Location & Rules': 'الموقع والقوانين',
+            'FAQ': 'الأسئلة الشائعة',
+            'Staff View': 'وضع الإدارة',
+            'Public View': 'واجهة اللاعبين',
+            'My Bookings': 'حجوزاتي',
+            '5v5 Pitch Complex': 'مجمع ملاعب خماسية 5v5',
+            '4G Turf • Open Daily 3:00 PM – 4:00 AM': 'عشب صناعي 4G • يومياً من 3:00 م حتى 4:00 ص',
+            'Book Your Pitch.': 'احجز ملعبك.',
+            'Own the Match.': 'وافرض سيطرتك.',
+            'Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your team, and hold your slot online.': 'حجز فوري أونلاين لثلاثة ملاعب خماسية (5 ضد 5) بسعر 250 جنيه/ساعة مع مقدم 100 جنيه. شاهد المواعيد المتاحة، وقسّم التكلفة مع فريقك، واحجز موعدك أونلاين.',
+            'Match Date': 'تاريخ المباراة',
+            'Format / Pitch': 'النظام / الملعب',
+            '5-a-Side (5v5) — All 3 Pitches': 'خماسي (5 ضد 5) — جميع الملاعب الثلاثة',
+            'All Pitches': 'كل الملاعب',
+            'Time Window': 'فترة الوقت',
+            'Any Time (3 PM - 4 AM)': 'أي وقت (3 م - 4 ص)',
+            'Afternoon (3 PM - 6 PM)': 'بعد الظهر (3 م - 6 م)',
+            'Evening & Late (6 PM - 4 AM)': 'مساءً وليلاً (6 م - 4 ص)',
+            'Find Open Slots': 'ابحث عن المواعيد المتاحة',
+            '4G Turf': 'عشب 4G',
+            'LED Stadium Floodlights': 'كشافات LED قوية',
+            'Our Surfaces': 'أرضياتنا',
+            'Explore Our Pitches': 'استكشف ملاعبنا',
+            'Select a pitch format to filter or jump straight to its live schedule.': 'اختر فئة الملعب للتصفية أو الانتقال مباشرة إلى جدول المواعيد الحية.',
+            'All 5v5 Pitches (3)': 'جميع ملاعب 5v5 (3)',
+            '5-a-Side (5v5)': 'خماسي (5 ضد 5)',
+            'Book Online': 'احجز أونلاين',
+            'Live Pitch Availability & Booking': 'التوفر المباشر وحجز الملاعب',
+            'Pick your pitch, date, and kick-off time. Double-bookings are prevented in real time.': 'اختر الملعب والتاريخ ووقت البداية. يتم منع تعارض الحجوزات لحظياً.',
+            'Select Pitch': 'اختر الملعب',
+            'Select Date': 'اختر التاريخ',
+            'Next 7 Days': 'الأيام الـ 7 القادمة',
+            'Choose Kick-Off Time': 'اختر وقت البداية',
+            '1 Hr': 'ساعة',
+            '1.5 Hrs': 'ساعة ونصف',
+            '2 Hrs': 'ساعتان',
+            'Afternoon': 'بعد الظهر',
+            'Evening (from 6 PM)': 'مسائي (من 6 م)',
+            'Selected': 'محدد',
+            'Unavailable': 'غير متاح',
+            'Optional Matchday Extras': 'إضافات اختيارية للمباراة',
+            'Booking Summary': 'ملخص الحجز',
+            'Date': 'التاريخ',
+            'Kick-Off Time': 'وقت البداية',
+            'Select a slot': 'اختر موعداً',
+            'Select a time slot': 'اختر موعداً',
+            'Duration': 'المدة',
+            '1 Hour': 'ساعة واحدة',
+            'Pitch Rental': 'إيجار الملعب',
+            'Split Cost Among Players': 'قسّم التكلفة على اللاعبين',
+            'Estimated per player:': 'التكلفة التقديرية لكل لاعب:',
+            '/ player': '/ لاعب',
+            'Total Match Cost': 'إجمالي تكلفة المباراة',
+            'Includes floodlights & extras': 'شامل الكشافات والإضافات',
+            'Prepayment Due Now': 'المقدم المطلوب الآن',
+            'Remaining balance paid at pitch': 'الباقي يُدفع في الملعب',
+            'Proceed to Checkout': 'إتمام الحجز',
+            'Free cancellation up to 12 hours before kick-off': 'إلغاء مجاني حتى 12 ساعة قبل بداية المباراة',
+            'The Venue': 'الملعب',
+            'Il Capitano Sports Complex': 'مجمع أرينا بيتش الرياضي',
+            'Pitch & Footwear Regulations': 'قوانين الملعب والأحذية',
+            'Got Questions?': 'لديك أسئلة؟',
+            'Frequently Asked Questions': 'الأسئلة الشائعة',
+            'What is your cancellation and rescheduling policy?': 'ما هي سياسة الإلغاء وتعديل المواعيد؟',
+            'Are floodlights included in evening peak bookings?': 'هل الكشافات مشمولة في حجوزات الذروة المسائية؟',
+            'Can we pay a deposit online and split the rest at the venue?': 'هل يمكن دفع مقدم أونلاين وتقسيم الباقي في الملعب؟',
+            'Do you provide match balls and bibs?': 'هل تتوفر كرات قدم وأطقم تدريب (بيبس)؟',
+            'Complete Your Reservation': 'أكمل حجزك',
+            'Final Step': 'الخطوة الأخيرة',
+            'Organizer Full Name *': 'اسم المنظم الكامل *',
+            'Phone / WhatsApp *': 'رقم الهاتف / واتساب *',
+            'Select Payment Option': 'اختر طريقة الدفع',
+            '100 EGP Prepay': 'مقدم 100 جنيه',
+            'InstaPay / E-Wallet': 'إنستا باي / محفظة إلكترونية',
+            'Pay Full Now': 'دفع كامل الآن',
+            'No Balance at Pitch': 'بدون متبقي في الملعب',
+            'Hold My Slot': 'احجز موعدي مؤقتاً',
+            'Slot Held!': 'تم حجز الموعد مؤقتاً!',
+            'Awaiting payment verification': 'في انتظار التحقق من الدفع',
+            'Booking Reference & Entry Code': 'رقم الحجز وكود الدخول',
+            'Copy Pass Code': 'نسخ كود التصريح',
+            'Download Receipt': 'تحميل الإيصال',
+            'View in My Bookings': 'عرض في حجوزاتي',
+            'My Reservations': 'حجوزاتي',
+            'Look up by pass code or view saved passes': 'ابحث بكود التصريح أو استعرض التذاكر المحفوظة',
+            'Close': 'إغلاق',
+            'Find': 'بحث',
+            '+ Book Another Match': '+ احجز مباراة أخرى',
+            'Facility Manager Dashboard': 'لوحة إدارة المجمع',
+            'Back to Public Site': 'العودة للموقع الرئيسي',
+            'Sign Out': 'تسجيل الخروج',
+            '5v5 Pitch': 'ملعب خماسي 5v5',
+            '5v5 • 250 EGP/hr': '250 جنيه/ساعة',
+            'LED Floodlights': 'كشافات LED',
+            'Floodlit Turf • Fast Play': 'عشب بكشافات • لعب سريع',
+            'All-Weather 4G • LED Floodlights': 'عشب 4G لجميع الأجواء • كشافات LED',
+            'EGP Prepayment 100': 'مقدم 100 جنيه',
+            'Locker Rooms': 'غرف تبديل ملابس',
+            'Hourly Rate': 'سعر الساعة',
+            'Prepayment': 'المقدم',
+            'Check Live Slots': 'عرض المواعيد المتاحة',
+            '/hr': '/ساعة',
+        };
+
+        const PITCH_NAME_AR = {
+            'Pitch One': 'الملعب الأول',
+            'Pitch Two': 'الملعب الثاني',
+            'Pitch Three': 'الملعب الثالث'
+        };
+
+        const ADDON_AR = {
+            'ball': { name: 'كرة مباراة', desc: 'جاهزة على الملعب وقت البداية' },
+            'bibs': { name: 'أطقم تدريب (10x)', desc: 'مجموعتان لكل فريق 5 لاعبين' },
+            'water': { name: 'عبوات مياه (10x)', desc: 'مياه باردة للفريق' },
+            'referee': { name: 'حكم مباراة', desc: 'إدارة تحكيمية كاملة للمباراة' }
+        };
+
+        function tr(text) {
+            if (currentLang !== 'ar' || typeof text !== 'string') return text;
+            return AR_TEXT[text] || text;
+        }
+
+        function trPitchName(name) {
+            if (currentLang !== 'ar') return name;
+            return PITCH_NAME_AR[name] || name;
+        }
+
+        function applyLanguageToDOM() {
+            const htmlEl = document.documentElement;
+            htmlEl.lang = currentLang === 'ar' ? 'ar' : 'en';
+            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            const langBtnLabel = document.getElementById('lang-toggle-label');
+            if (langBtnLabel) {
+                langBtnLabel.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+            }
+
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parentTag = node.parentElement?.tagName;
+                if (!parentTag || ['SCRIPT', 'STYLE'].includes(parentTag)) continue;
+                if (!node._origText) node._origText = node.nodeValue;
+                const base = node._origText;
+                const trimmed = base.trim();
+                if (!trimmed) continue;
+
+                if (currentLang === 'ar') {
+                    const mapped = AR_TEXT[trimmed] || window.arPattern?.(trimmed);
+                    if (mapped) {
+                        node.nodeValue = base.replace(trimmed, mapped);
+                    }
+                } else {
+                    node.nodeValue = base;
+                }
+            }
+
+            document.querySelectorAll('option').forEach((opt) => {
+                if (!opt._origText) opt._origText = opt.textContent.trim();
+                opt.textContent = currentLang === 'ar' ? tr(opt._origText) : opt._origText;
+            });
+
+            renderPitchCards(document.querySelector('.filter-pill.active')?.dataset.filter || 'all');
+            renderBookingPitchTabs();
+            renderDateStrip();
+            renderTimeSlotsGrid();
+            renderAddonsGrid();
+            updateSummaryUI();
+            renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
+            lucide.createIcons();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguageToDOM();
+            showToast(currentLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English', 'success');
+        }
+
+        const CURRENCY = 'EGP';
+        const PREPAYMENT_EGP = 100;
+        const PITCH_HOURLY_RATE_EGP = 250;
+
+        function formatEGP(amount) {
+            const num = Number(amount || 0);
+            const formatted = Number.isInteger(num) ? String(num) : num.toFixed(2);
+            return currentLang === 'ar'
+                ? `\u2067${formatted} جنيه\u2069`
+                : `\u2066${formatted} ${CURRENCY}\u2069`;
+        }
+
+        const DEFAULT_PITCH_NAMES = ['Pitch One', 'Pitch Two', 'Pitch Three'];
+
+        const PITCH_META = {
+            'pitch-1': {
+                formatLabel: '5v5 Pitch',
+                environment: 'LED Floodlights',
+                dimensions: '38m × 20m • 5v5',
+                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                accent: 'from-emerald-600 to-teal-800',
+                badge: '5v5 • 250 EGP/hr'
+            },
+            'pitch-2': {
+                formatLabel: '5v5 Pitch',
+                environment: 'Floodlit Turf • Fast Play',
+                dimensions: '38m × 20m • 5v5',
+                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                accent: 'from-emerald-700 to-slate-900',
+                badge: '5v5 • 250 EGP/hr'
+            },
+            'pitch-3': {
+                formatLabel: '5v5 Pitch',
+                environment: 'All-Weather 4G • LED Floodlights',
+                dimensions: '38m × 20m • 5v5',
+                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                accent: 'from-teal-800 to-slate-950',
+                badge: '5v5 • 250 EGP/hr'
+            }
+        };
+
+        let PITCHES = [
+            { id: 'pitch-1', name: 'Pitch One', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 },
+            { id: 'pitch-2', name: 'Pitch Two', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 },
+            { id: 'pitch-3', name: 'Pitch Three', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 }
+        ];
+
+        const ADDONS = [
+            { id: 'ball', name: 'Match Ball', price: 25, desc: 'Ready on the pitch at kick-off' },
+            { id: 'bibs', name: 'Team Bibs (10x)', price: 20, desc: 'Two 5-player sets' },
+            { id: 'water', name: 'Water Pack (10x)', price: 50, desc: 'Chilled bottles for the squad' },
+            { id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match' }
+        ];
+
+        const HOURS = Array.from({ length: 13 }, (_, i) => i + 15);
+
+        function generateNext7Days() {
+            const days = [];
+            const baseDate = new Date(Date.now() - 4 * 3600000);
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(baseDate);
+                d.setDate(baseDate.getDate() + i);
+                const iso = d.toISOString().split('T')[0];
+                const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+                const monthDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                days.push({ iso, dayName, monthDay, fullLabel: `${dayName}, ${monthDay}` });
+            }
+            return days;
+        }
+
+        const DATES = generateNext7Days();
+        const LOCAL_PASS_STORAGE_KEY = 'arenapitch_saved_passes_v1';
+
+        let state = {
+            selectedPitchId: 'pitch-1',
+            selectedDateIso: DATES[0].iso,
+            selectedHour: null,
+            duration: 1,
+            selectedAddons: [],
+            isAdminMode: false,
+            staffAuthenticated: false,
+            lastConfirmedBooking: null,
+            lockedHalfSlots: new Set(),
+            lockDetailsByHalfSlot: new Map(),
+            locksByPitch: new Map(),
+            savedPasses: [],
+            adminBookings: []
+        };
+
+        function loadSavedPasses() {
+            try {
+                const raw = localStorage.getItem(LOCAL_PASS_STORAGE_KEY);
+                state.savedPasses = raw ? JSON.parse(raw) : [];
+            } catch {
+                state.savedPasses = [];
+            }
+            updateBookingsBadge();
+        }
+
+        function savePassLocally(booking) {
+            state.savedPasses = [booking, ...state.savedPasses.filter((b) => b.passCode !== booking.passCode)];
+            localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
+            updateBookingsBadge();
+        }
+
+        function getPitchById(id) {
+            return PITCHES.find((p) => p.id === id) || PITCHES[0];
+        }
+
+        function getPitchMeta(id) {
+            return PITCH_META[id] || {
+                formatLabel: 'Match Pitch',
+                environment: 'LED Stadium Floodlights',
+                dimensions: 'Pro Pitch',
+                amenities: ['Locker Rooms'],
+                accent: 'from-emerald-600 to-teal-800',
+                badge: 'Available'
+            };
+        }
+
+        function isPeakHour(hour) {
+            return hour >= 18;
+        }
+
+        function clock(hour, min) {
+            const h = hour % 24;
+            const period = currentLang === 'ar' ? (h < 12 ? 'ص' : 'م') : (h < 12 ? 'AM' : 'PM');
+            return `${h % 12 || 12}:${min} ${period}`;
+        }
+
+        function formatHour(hour) {
+            return clock(hour, '00');
+        }
+
+        function formatTimeRange(startHour, duration) {
+            const endHourFloat = Number(startHour) + Number(duration);
+            const endH = Math.floor(endHourFloat);
+            const endM = (endHourFloat % 1) === 0.5 ? '30' : '00';
+            return `${formatHour(Number(startHour))} – ${clock(endH, endM)}`;
+        }
+
+        function calculatePitchPrice(pitch, startHour, duration) {
+            if (startHour === null || startHour === undefined) return 0;
+            const dur = Number(duration);
+            const rate = Number(pitch?.off_peak_rate || PITCH_HOURLY_RATE_EGP);
+            return rate * dur;
+        }
+
+        function calculatePrepayment(grandTotal) {
+            if (!grandTotal || grandTotal <= 0) return 0;
+            return Math.min(PREPAYMENT_EGP, grandTotal);
+        }
+
+        function isSlotRangeAvailable(startHour, duration) {
+            const h = Number(startHour);
+            const dur = Number(duration);
+            const endHour = h + dur;
+            if (endHour > 28) return false;
+
+            for (let slot = h; slot < endHour; slot += 0.5) {
+                if (state.lockedHalfSlots.has(slot)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        async function loadPitchesFromDB() {
+            const rows = await PitchAPI.getPitches();
+            if (rows && rows.length > 0) {
+                PITCHES = rows.slice(0, 3).map((r, idx) => ({
+                    ...r,
+                    name: DEFAULT_PITCH_NAMES[idx] || r.name || `Pitch ${idx + 1}`,
+                    format: '5v5',
+                    surface: '4G Turf',
+                    off_peak_rate: PITCH_HOURLY_RATE_EGP,
+                    peak_rate: PITCH_HOURLY_RATE_EGP,
+                    prepayment: PREPAYMENT_EGP
+                }));
+                if (!PITCHES.some((p) => p.id === state.selectedPitchId)) {
+                    state.selectedPitchId = PITCHES[0].id;
+                }
+            }
+        }
+
+        async function refreshActiveSlots() {
+            const all = await Promise.all(PITCHES.map((p) => PitchAPI.getUnavailableSlots(p.id, state.selectedDateIso)));
+            state.locksByPitch = new Map(PITCHES.map((p, i) => [p.id, all[i]]));
+            const locks = state.locksByPitch.get(state.selectedPitchId) || [];
+            const slotSet = new Set();
+            const detailMap = new Map();
+
+            for (const row of locks) {
+                const half = Number(row.half_hour_slot);
+                slotSet.add(half);
+                detailMap.set(half, row);
+            }
+
+            state.lockedHalfSlots = slotSet;
+            state.lockDetailsByHalfSlot = detailMap;
+
+            if (state.selectedHour !== null && !isSlotRangeAvailable(state.selectedHour, state.duration)) {
+                state.selectedHour = null;
+            }
+
+            renderTimeSlotsGrid();
+        }
+
+        function renderSyncBadge() {
+            const el = document.getElementById('live-sync-status');
+            if (!el) return;
+            if (isSupabaseConfigured) {
+                el.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Live availability</span>
+                `;
+            } else {
+                el.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>Paste Anon Key in index.html to go live</span>
+                `;
+            }
+        }
+
+        function renderHeroSearchOptions() {
+            const heroDateSelect = document.getElementById('hero-date-select');
+            heroDateSelect.innerHTML = DATES.map((d) => `<option value="${d.iso}">${d.fullLabel}</option>`).join('');
+        }
+
+        function renderPitchCards(filterFormat = 'all') {
+            const grid = document.getElementById('pitch-cards-grid');
+            const filtered = filterFormat === 'all' ? PITCHES : PITCHES.filter((p) => p.format === filterFormat);
+
+            grid.innerHTML = filtered.map((pitch) => {
+                const meta = getPitchMeta(pitch.id);
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-40 bg-gradient-to-br ${meta.accent} p-4 flex flex-col justify-between text-white overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 200 120" preserveAspectRatio="none">
+                                <rect x="8" y="8" width="184" height="104" fill="none" stroke="white" stroke-width="2"/>
+                                <line x1="100" y1="8" x2="100" y2="112" stroke="white" stroke-width="2"/>
+                                <circle cx="100" cy="60" r="18" fill="none" stroke="white" stroke-width="2"/>
+                            </svg>
+                            <div class="relative flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-xs text-xs font-extrabold tracking-wide">${tr(meta.formatLabel)}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold">${tr(meta.badge)}</span>
+                            </div>
+                            <div class="relative">
+                                <span dir="ltr" class="text-[11px] text-emerald-200 font-medium block w-fit">${meta.dimensions}</span>
+                                <h3 class="font-display font-extrabold text-lg leading-tight mt-0.5">${trPitchName(pitch.name)}</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-2 text-xs text-slate-600">
+                                    <i data-lucide="layers" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span class="font-medium">${tr(pitch.surface)}</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-600">
+                                    <i data-lucide="sun" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>${tr(meta.environment)}</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${meta.amenities.map((a) => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${tr(a)}</span>`).join('')}
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100">
+                                <div class="flex items-center justify-between text-xs mb-3">
+                                    <div>
+                                        <span class="text-slate-400 block">${tr('Hourly Rate')}</span>
+                                        <span class="font-display font-extrabold text-base text-slate-900">${formatEGP(pitch.off_peak_rate)}<span class="text-xs font-normal text-slate-500">${tr('/hr')}</span></span>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="text-emerald-700 font-semibold block">${tr('Prepayment')}</span>
+                                        <span class="font-display font-extrabold text-base text-emerald-700">${formatEGP(PREPAYMENT_EGP)}</span>
+                                    </div>
+                                </div>
+                                <button onclick="selectPitchAndScroll('${pitch.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span>${tr('Check Live Slots')}</span>
+                                    <i data-lucide="${currentLang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderBookingPitchTabs() {
+            const container = document.getElementById('booking-pitch-tabs');
+            container.innerHTML = PITCHES.map((p) => {
+                const isSelected = p.id === state.selectedPitchId;
+                return `
+                    <button type="button" ${state.selectedHour !== null && !freePitches(state.selectedHour).some((x) => x.id === p.id) ? 'disabled' : ''} onclick="selectPitch('${p.id}')" class="disabled:opacity-40 disabled:cursor-not-allowed p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                        isSelected
+                            ? 'border-emerald-600 bg-emerald-50/70 shadow-xs'
+                            : 'border-slate-200 bg-white hover:border-slate-300'
+                    }">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${p.format}</span>
+                            <span class="text-xs font-bold text-slate-700">${formatEGP(p.off_peak_rate)}/hr</span>
+                        </div>
+                        <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${trPitchName(p.name).split('—')[0].trim()}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const activePitch = getPitchById(state.selectedPitchId);
+            document.getElementById('selected-pitch-badge').textContent = `${activePitch.format} • ${activePitch.surface}`;
+        }
+
+        function renderDateStrip() {
+            const container = document.getElementById('date-picker-strip');
+            container.innerHTML = DATES.map((d) => {
+                const isSelected = d.iso === state.selectedDateIso;
+                return `
+                    <button type="button" onclick="selectDate('${d.iso}')" class="py-2.5 px-2 rounded-xl border-2 text-center transition-all cursor-pointer ${
+                        isSelected
+                            ? 'border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                            : 'border-slate-200 bg-white hover:border-emerald-300 text-slate-800'
+                    }">
+                        <span class="block text-[11px] font-bold uppercase ${isSelected ? 'text-emerald-100' : 'text-slate-400'}">${d.dayName}</span>
+                        <span class="block font-display font-extrabold text-xs sm:text-sm mt-0.5">${d.monthDay}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function hasPassed(dateIso, hour) {
+            const [y, m, d] = dateIso.split('-').map(Number);
+            return new Date(y, m - 1, d, hour) <= new Date();
+        }
+
+        function freePitches(hour) {
+            const end = hour + state.duration;
+            if (end > 28 || hasPassed(state.selectedDateIso, hour)) return [];
+            return PITCHES.filter((p) => !(state.locksByPitch?.get(p.id) || [])
+                .some((r) => Number(r.half_hour_slot) >= hour && Number(r.half_hour_slot) < end));
+        }
+
+        function renderTimeSlotsGrid() {
+            const grid = document.getElementById('time-slots-grid');
+            const pitch = getPitchById(state.selectedPitchId);
+
+            grid.innerHTML = HOURS.map((hour) => {
+                const free = freePitches(hour).length;
+                const available = free > 0;
+                const isSelected = state.selectedHour === hour;
+                const peak = isPeakHour(hour);
+                const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
+
+                if (!available) {
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > 28 ? 'Not enough time' : 'Fully booked';
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm line-through">${formatHour(hour)}</span>
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold mt-1.5 truncate">${reason}</span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <button type="button" onclick="selectTimeSlot(${hour})" class="p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                        isSelected
+                            ? 'border-emerald-600 bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 scale-[1.02]'
+                            : peak
+                                ? 'border-amber-300/90 bg-amber-50/50 hover:border-amber-500 text-slate-900'
+                                : 'border-emerald-200 bg-white hover:border-emerald-500 text-slate-900'
+                    }">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-display font-extrabold text-sm">${formatHour(hour)}</span>
+                            <span class="text-[10px] font-bold ${isSelected ? 'text-emerald-100' : 'text-emerald-600'}">${currentLang === 'ar' ? `متاح ${free} من ${PITCHES.length}` : `${free} of ${PITCHES.length} free`}</span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline justify-between w-full">
+                            <span class="font-bold text-xs ${isSelected ? 'text-white' : 'text-slate-700'}">${formatEGP(slotPrice)}</span>
+                            <span class="text-[10px] ${isSelected ? 'text-emerald-100' : 'text-slate-400'}">100 EGP prepay</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+            renderBookingPitchTabs();
+            updateSummaryUI();
+        }
+
+        function renderAddonsGrid() {
+            const grid = document.getElementById('addons-grid');
+            grid.innerHTML = ADDONS.map((addon) => {
+                const checked = state.selectedAddons.includes(addon.id);
+                return `
+                    <label onclick="toggleAddon('${addon.id}')" class="p-3.5 rounded-xl border-2 flex items-center justify-between gap-3 cursor-pointer transition-all ${
+                        checked ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
+                    }">
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 rounded-md flex items-center justify-center border ${
+                                checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'
+                            }">
+                                ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                            </div>
+                            <div>
+                                <div class="font-bold text-xs sm:text-sm text-slate-900">${currentLang === 'ar' && ADDON_AR[addon.id] ? ADDON_AR[addon.id].name : addon.name}</div>
+                                <div class="text-[11px] text-slate-500">${currentLang === 'ar' && ADDON_AR[addon.id] ? ADDON_AR[addon.id].desc : addon.desc}</div>
+                            </div>
+                        </div>
+                        <span class="font-display font-extrabold text-sm text-emerald-700 shrink-0">+${formatEGP(addon.price)}</span>
+                    </label>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function updateSummaryUI() {
+            const pitch = getPitchById(state.selectedPitchId);
+            const dateObj = DATES.find((d) => d.iso === state.selectedDateIso) || DATES[0];
+
+            document.getElementById('summary-pitch-name').textContent = trPitchName(pitch.name);
+            document.getElementById('summary-date').textContent = dateObj.fullLabel;
+            document.getElementById('summary-duration').textContent = currentLang === 'ar' ? (state.duration === 1 ? 'ساعة واحدة' : `${state.duration} ساعات`) : (state.duration === 1 ? '1 Hour' : `${state.duration} Hours`);
+
+            const pitchCost = calculatePitchPrice(pitch, state.selectedHour, state.duration);
+            const addonsCost = state.selectedAddons.reduce((sum, id) => {
+                const item = ADDONS.find((a) => a.id === id);
+                return sum + (item ? item.price : 0);
+            }, 0);
+            const grandTotal = pitchCost + addonsCost;
+
+            const prepayAmount = state.selectedHour !== null ? calculatePrepayment(grandTotal) : 0;
+            const remainingBalance = Math.max(0, grandTotal - prepayAmount);
+
+            if (state.selectedHour !== null) {
+                document.getElementById('summary-time').textContent = formatTimeRange(state.selectedHour, state.duration);
+                document.getElementById('summary-pitch-cost').textContent = formatEGP(pitchCost);
+                document.getElementById('proceed-checkout-btn').disabled = false;
+            } else {
+                document.getElementById('summary-time').textContent = 'Select a time slot';
+                document.getElementById('summary-pitch-cost').textContent = formatEGP(0);
+                document.getElementById('proceed-checkout-btn').disabled = true;
+            }
+
+            const addonsListEl = document.getElementById('summary-addons-list');
+            if (state.selectedAddons.length > 0) {
+                addonsListEl.innerHTML = state.selectedAddons.map((id) => {
+                    const item = ADDONS.find((a) => a.id === id);
+                    return `
+                        <div class="flex justify-between text-xs text-slate-300">
+                            <span>+ ${item.name}</span>
+                            <span>${formatEGP(item.price)}</span>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                addonsListEl.innerHTML = '';
+            }
+
+            document.getElementById('summary-total').textContent = formatEGP(grandTotal);
+            document.getElementById('summary-prepayment').textContent = formatEGP(prepayAmount);
+            document.getElementById('summary-remaining-note').textContent =
+                state.selectedHour === null ? 'Remaining balance paid at pitch' : remainingBalance > 0 ? `${formatEGP(remainingBalance)} remaining at pitch` : 'Paid in full';
+
+            const playerCount = parseInt(document.getElementById('split-players-range').value, 10);
+            document.getElementById('split-player-count').textContent = `${playerCount} players`;
+            const perPlayer = grandTotal / playerCount;
+            document.getElementById('split-per-player').innerHTML = `${formatEGP(perPlayer)} <span class="text-xs font-normal text-slate-400">/ player</span>`;
+        }
+
+        function filterPitchCards(format) {
+            document.querySelectorAll('.filter-pill').forEach((btn) => {
+                if (btn.dataset.filter === format) {
+                    btn.className = 'filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition-all cursor-pointer shrink-0';
+                } else {
+                    btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all cursor-pointer shrink-0';
+                }
+            });
+            renderPitchCards(format);
+        }
+
+        async function selectPitch(pitchId) {
+            state.selectedPitchId = pitchId;
+            const pitch = getPitchById(pitchId);
+            const slider = document.getElementById('split-players-range');
+            if (pitch.format === '5v5') slider.value = 10;
+            if (pitch.format === '7v7') slider.value = 14;
+            if (pitch.format === '11v11') slider.value = 22;
+
+            renderBookingPitchTabs();
+            await refreshActiveSlots();
+        }
+
+        async function selectPitchAndScroll(pitchId) {
+            await selectPitch(pitchId);
+            document.getElementById('booking-engine').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function selectDate(dateIso) {
+            state.selectedDateIso = dateIso;
+            state.selectedHour = null;
+            renderDateStrip();
+            await refreshActiveSlots();
+        }
+
+        function setDuration(hours) {
+            state.duration = hours;
+            if (state.selectedHour !== null && !isSlotRangeAvailable(state.selectedHour, state.duration)) {
+                state.selectedHour = null;
+            }
+            document.querySelectorAll('.dur-btn').forEach((btn) => {
+                if (parseFloat(btn.dataset.dur) === hours) {
+                    btn.className = 'dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                }
+            });
+            renderTimeSlotsGrid();
+        }
+
+        function selectTimeSlot(hour) {
+            const free = freePitches(hour);
+            if (!free.length) return;
+            if (!free.some((p) => p.id === state.selectedPitchId)) state.selectedPitchId = free[0].id;
+            const rows = state.locksByPitch.get(state.selectedPitchId) || [];
+            state.lockedHalfSlots = new Set(rows.map((r) => Number(r.half_hour_slot)));
+            state.lockDetailsByHalfSlot = new Map(rows.map((r) => [Number(r.half_hour_slot), r]));
+            state.selectedHour = hour;
+            renderBookingPitchTabs();
+            renderTimeSlotsGrid();
+        }
+
+        function toggleAddon(addonId) {
+            if (state.selectedAddons.includes(addonId)) {
+                state.selectedAddons = state.selectedAddons.filter((id) => id !== addonId);
+            } else {
+                state.selectedAddons.push(addonId);
+            }
+            renderAddonsGrid();
+            updateSummaryUI();
+        }
+
+        async function handleQuickSearch(e) {
+            e.preventDefault();
+            const dateIso = document.getElementById('hero-date-select').value;
+            const format = document.getElementById('hero-format-select').value;
+            const timeWindow = document.getElementById('hero-time-select').value;
+
+            state.selectedDateIso = dateIso;
+            if (format !== 'all') {
+                const matchingPitch = PITCHES.find((p) => p.format === format);
+                if (matchingPitch) state.selectedPitchId = matchingPitch.id;
+            }
+
+            renderBookingPitchTabs();
+            renderDateStrip();
+            await refreshActiveSlots();
+
+            const candidateHours = HOURS.filter((h) => {
+                if (timeWindow === 'morning') return h < 18;
+                if (timeWindow === 'evening') return h >= 18;
+                return true;
+            });
+
+            const firstOpen = candidateHours.find((h) => freePitches(h).length > 0);
+            state.selectedHour = null;
+            if (firstOpen !== undefined) selectTimeSlot(firstOpen);
+            else renderTimeSlotsGrid();
+
+            document.getElementById('booking-engine').scrollIntoView({ behavior: 'smooth' });
+            showToast(firstOpen !== undefined ? `Found open slot at ${formatHour(firstOpen)}!` : 'Showing schedule for selected filters.', 'success');
+        }
+
+        function openCheckoutModal() {
+            if (state.selectedHour === null) return;
+            const pitch = getPitchById(state.selectedPitchId);
+            const dateObj = DATES.find((d) => d.iso === state.selectedDateIso);
+            const pitchCost = calculatePitchPrice(pitch, state.selectedHour, state.duration);
+            const addonsCost = state.selectedAddons.reduce((sum, id) => sum + ADDONS.find((a) => a.id === id).price, 0);
+            const total = pitchCost + addonsCost;
+
+            document.getElementById('modal-recap-pitch').textContent = pitch.name;
+            document.getElementById('modal-recap-datetime').textContent = `${dateObj.fullLabel} • ${formatTimeRange(state.selectedHour, state.duration)}`;
+            const prepay = calculatePrepayment(total);
+            document.getElementById('modal-recap-total').textContent = formatEGP(prepay);
+            document.getElementById('modal-recap-subtitle').textContent = `Prepayment • Total ${formatEGP(total)}`;
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            if (state.selectedHour === null) return;
+
+            const submitBtn = document.getElementById('checkout-submit-btn');
+            submitBtn.disabled = true;
+
+            const pitch = getPitchById(state.selectedPitchId);
+            const dateObj = DATES.find((d) => d.iso === state.selectedDateIso);
+            const pitchCost = calculatePitchPrice(pitch, state.selectedHour, state.duration);
+            const addonObjects = state.selectedAddons.map((id) => ADDONS.find((a) => a.id === id));
+            const total = pitchCost + addonObjects.reduce((s, a) => s + a.price, 0);
+
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const customerName = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+
+            const result = await PitchAPI.createBooking({
+                pitchId: pitch.id,
+                date: dateObj.iso,
+                startHour: state.selectedHour,
+                duration: state.duration,
+                name: customerName,
+                phone,
+                email: null,
+                extras: addonObjects.map((a) => a.name),
+                total,
+                paymentMethod,
+                status: 'confirmed'
+            });
+
+            submitBtn.disabled = false;
+
+            if (!result.ok) {
+                showToast(result.message, 'info');
+                if (result.conflict) {
+                    closeCheckoutModal();
+                    await refreshActiveSlots();
+                }
+                return;
+            }
+
+            const confirmedRecord = {
+                bookingId: result.bookingId,
+                passCode: result.passCode,
+                pitchId: pitch.id,
+                pitchName: pitch.name,
+                format: pitch.format,
+                dateIso: dateObj.iso,
+                dateLabel: dateObj.fullLabel,
+                startHour: state.selectedHour,
+                duration: state.duration,
+                addons: addonObjects.map((a) => a.name),
+                total,
+                customerName,
+                phone,
+                email: null,
+                paymentMethod,
+                status: 'Pending'
+            };
+
+            savePassLocally(confirmedRecord);
+            state.lastConfirmedBooking = confirmedRecord;
+            state.selectedHour = null;
+            closeCheckoutModal();
+            await refreshActiveSlots();
+            showConfirmationModal(confirmedRecord);
+        }
+
+        function showConfirmationModal(booking) {
+            document.getElementById('conf-code').textContent = booking.passCode;
+            document.getElementById('conf-details').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-400">Pitch:</span><span class="font-bold text-slate-900">${booking.pitchName} (${booking.format})</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Date & Time:</span><span class="font-bold text-slate-900">${booking.dateLabel}, ${formatTimeRange(booking.startHour, booking.duration)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Organizer:</span><span class="font-bold text-slate-900">${booking.customerName}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Prepayment:</span><span class="font-bold text-emerald-700">${formatEGP(calculatePrepayment(booking.total))} (${booking.paymentMethod})</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Total Match Cost:</span><span class="font-bold text-slate-900">${formatEGP(booking.total)}</span></div>
+            `;
+
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeConfirmationAndOpenBookings() {
+            closeConfirmationModal();
+            openMyBookings();
+        }
+
+        function copyTextToClipboard(text) {
+            navigator.clipboard?.writeText(text).catch(() => {});
+            showToast(`Copied "${text}" to clipboard!`, 'success');
+        }
+
+        function copyConfirmedCode() {
+            if (state.lastConfirmedBooking) {
+                copyTextToClipboard(state.lastConfirmedBooking.passCode);
+            }
+        }
+
+        function downloadReceiptText() {
+            const b = state.lastConfirmedBooking;
+            if (!b) return;
+            const content = [
+                '=========================================',
+                '       IL CAPITANO BOOKING RECEIPT        ',
+                '=========================================',
+                `Pass Code         : ${b.passCode}`,
+                `Status            : ${b.status.toUpperCase()}`,
+                `Pitch             : ${b.pitchName} (${b.format})`,
+                `Date              : ${b.dateLabel}`,
+                `Kick-Off Window   : ${formatTimeRange(b.startHour, b.duration)}`,
+                `Add-ons           : ${b.addons?.length ? b.addons.join(', ') : 'None'}`,
+                `Organizer         : ${b.customerName} (${b.phone})`,
+                `Payment Method    : ${b.paymentMethod}`,
+                `Prepayment Due    : ${formatEGP(calculatePrepayment(b.total))}`,
+                `Total Match Cost  : ${formatEGP(b.total)}`,
+                '-----------------------------------------',
+                'Rule: No metal studs allowed on 4G turf.',
+                '========================================='
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `IlCapitano-Pass-${b.passCode}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Receipt downloaded!', 'success');
+        }
+
+        function updateBookingsBadge() {
+            const activeCount = state.savedPasses.filter((b) => b.status !== 'Cancelled').length;
+            document.getElementById('bookings-badge').textContent = activeCount;
+        }
+
+        async function syncSavedPassesStatusFromDB() {
+            if (!db || state.savedPasses.length === 0) return;
+            const updated = await Promise.all(state.savedPasses.map(async (b) => {
+                const { data, error } = await db.rpc('lookup_booking', { p_code: b.passCode });
+                if (error || !data) return b;
+                const nextStatus = data.status === 'cancelled' ? 'Cancelled' : data.status === 'pending' ? 'Pending' : 'Confirmed';
+                return { ...b, status: nextStatus, total: Number(data.total_amount ?? b.total) };
+            }));
+            state.savedPasses = updated;
+            localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
+            updateBookingsBadge();
+        }
+
+        async function openMyBookings() {
+            renderMyBookingsList();
+            document.getElementById('my-bookings-drawer').classList.remove('hidden');
+            await syncSavedPassesStatusFromDB();
+            renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
+        }
+
+        function closeMyBookings() {
+            document.getElementById('my-bookings-drawer').classList.add('hidden');
+        }
+
+        async function handlePassCodeLookup(e) {
+            e.preventDefault();
+            const codeInput = document.getElementById('pass-code-lookup-input');
+            const code = codeInput.value.trim().toUpperCase();
+            if (!code) return;
+
+            const localMatch = state.savedPasses.find((b) => b.passCode.toUpperCase() === code);
+            if (localMatch) {
+                state.lastConfirmedBooking = localMatch;
+                renderMyBookingsList(localMatch.passCode);
+                showToast(`Found pass ${code}`, 'success');
+                return;
+            }
+
+            if (!db) {
+                showToast('Pass not found in this browser.', 'info');
+                return;
+            }
+
+            const { data, error } = await db.rpc('lookup_booking', { p_code: code });
+            if (error || !data) {
+                showToast(`No booking found for ${code}`, 'info');
+                return;
+            }
+
+            const pitch = getPitchById(data.pitch_id);
+            const mapped = {
+                passCode: data.pass_code,
+                pitchId: data.pitch_id,
+                pitchName: pitch.name,
+                format: pitch.format,
+                dateIso: data.booking_date,
+                dateLabel: data.booking_date,
+                startHour: Number(data.start_hour),
+                duration: Number(data.duration_hours),
+                addons: Array.isArray(data.extras) ? data.extras : [],
+                total: Number(data.total_amount),
+                paymentMethod: data.payment_method,
+                status: data.status === 'cancelled' ? 'Cancelled' : data.status === 'pending' ? 'Pending' : 'Confirmed'
+            };
+            savePassLocally(mapped);
+            renderMyBookingsList(mapped.passCode);
+            showToast(`Loaded pass ${code}`, 'success');
+        }
+
+        function renderMyBookingsList(highlightCode = null) {
+            const list = document.getElementById('my-bookings-list');
+            if (state.savedPasses.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-x" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800">No Saved Passes Yet</h4>
+                        <p class="text-xs text-slate-500 mt-1">Complete a booking or enter a pass code above.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            list.innerHTML = state.savedPasses.map((b) => {
+                const isCancelled = b.status === 'Cancelled';
+                const isHighlighted = highlightCode && b.passCode === highlightCode;
+                return `
+                    <div class="bg-white rounded-2xl p-4 border ${isHighlighted ? 'border-emerald-500 ring-2 ring-emerald-500/20' : isCancelled ? 'border-slate-200 opacity-65' : 'border-emerald-200 shadow-xs'}">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                                ${b.passCode}
+                            </span>
+                            <span class="text-xs font-bold ${isCancelled ? 'text-rose-600' : 'text-emerald-600'}">
+                                ${b.status}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-slate-900">${b.pitchName}</h4>
+                        <p class="text-xs text-slate-600 mt-0.5">${b.dateLabel} • <strong>${formatTimeRange(b.startHour, b.duration)}</strong></p>
+                        ${b.addons?.length ? `<p class="text-[11px] text-slate-500 mt-1">Extras: ${b.addons.join(', ')}</p>` : ''}
+
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(calculatePrepayment(b.total))} prepay <span class="text-xs font-normal text-slate-500">(${formatEGP(b.total)} total)</span></span>
+                            <button type="button" data-copy-code="${String(b.passCode).replace(/"/g, '&quot;')}" onclick="copyTextToClipboard(this.dataset.copyCode)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copy Pass
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        async function toggleAdminMode() {
+            state.isAdminMode = !state.isAdminMode;
+            const publicView = document.getElementById('public-view');
+            const adminView = document.getElementById('admin-view');
+            const toggleLabel = document.getElementById('admin-toggle-label');
+            const toggleBtn = document.getElementById('admin-toggle-btn');
+
+            const mobileNav = document.getElementById('mobile-nav-links');
+            if (state.isAdminMode) {
+                if (mobileNav) mobileNav.classList.add('hidden');
+                publicView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                toggleLabel.textContent = 'Public View';
+                toggleBtn.classList.add('border-amber-400', 'text-amber-300');
+                initAdminSelectors();
+                await syncStaffSessionUI();
+            } else {
+                if (mobileNav) mobileNav.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                publicView.classList.remove('hidden');
+                toggleLabel.textContent = 'Staff View';
+                toggleBtn.classList.remove('border-amber-400', 'text-amber-300');
+                await refreshActiveSlots();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function syncStaffSessionUI() {
+            const session = await PitchAPI.getStaffSession().catch(() => null);
+            state.staffAuthenticated = Boolean(session);
+
+            const loginPanel = document.getElementById('staff-login-panel');
+            const workspace = document.getElementById('staff-workspace');
+            const signOutBtn = document.getElementById('staff-signout-btn');
+            const statusText = document.getElementById('staff-auth-status');
+
+            if (state.staffAuthenticated) {
+                loginPanel.classList.add('hidden');
+                workspace.classList.remove('hidden');
+                signOutBtn.classList.remove('hidden');
+                statusText.textContent = `Signed in as ${session.user.email}`;
+                await renderAdminPanel();
+            } else {
+                loginPanel.classList.remove('hidden');
+                workspace.classList.add('hidden');
+                signOutBtn.classList.add('hidden');
+                statusText.textContent = 'Sign in with your staff account to manage blocks, walk-ins, and reservations.';
+            }
+        }
+
+        async function handleStaffLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('staff-email-input').value.trim();
+            const password = document.getElementById('staff-password-input').value;
+            try {
+                await PitchAPI.signInStaff(email, password);
+                showToast('Signed in to Staff Console.', 'success');
+                await syncStaffSessionUI();
+            } catch (err) {
+                showToast(err.message, 'info');
+            }
+        }
+
+        async function handleStaffSignOut() {
+            await PitchAPI.signOutStaff().catch(() => {});
+            showToast('Signed out of Staff Console.', 'info');
+            await syncStaffSessionUI();
+        }
+
+        function initAdminSelectors() {
+            const pitchOpts = PITCHES.map((p) => `<option value="${p.id}">${p.name} (${p.format})</option>`).join('');
+            const dateOpts = DATES.map((d) => `<option value="${d.iso}">${d.fullLabel}</option>`).join('');
+
+            const adminPitch = document.getElementById('admin-pitch-select');
+            const adminDate = document.getElementById('admin-date-select');
+            if (!adminPitch.innerHTML) adminPitch.innerHTML = pitchOpts;
+            if (!adminDate.innerHTML) adminDate.innerHTML = dateOpts;
+
+            document.getElementById('walkin-pitch').innerHTML = pitchOpts;
+            document.getElementById('walkin-date').innerHTML = dateOpts;
+            populateWalkInHours();
+        }
+
+        async function populateWalkInHours() {
+            const pitchId = document.getElementById('walkin-pitch').value;
+            const dateIso = document.getElementById('walkin-date').value;
+            const hourSelect = document.getElementById('walkin-hour');
+
+            const locks = await PitchAPI.getUnavailableSlots(pitchId, dateIso).catch(() => []);
+            const lockedSet = new Set(locks.map((r) => Number(r.half_hour_slot)));
+
+            const openHours = HOURS.filter((h) => !lockedSet.has(h) && !lockedSet.has(h + 0.5));
+            if (openHours.length === 0) {
+                hourSelect.innerHTML = `<option value="">No open slots</option>`;
+            } else {
+                hourSelect.innerHTML = openHours
+                    .map((h) => `<option value="${h}">${formatHour(h)} (${isPeakHour(h) ? 'Peak' : 'Off-Peak'})</option>`)
+                    .join('');
+            }
+        }
+
+        async function renderAdminPanel() {
+            if (!state.staffAuthenticated || !db) return;
+
+            const pitchId = document.getElementById('admin-pitch-select').value;
+            const dateIso = document.getElementById('admin-date-select').value;
+
+            const [locks, dayBookings] = await Promise.all([
+                PitchAPI.getUnavailableSlots(pitchId, dateIso),
+                PitchAPI.getBookingsForDate(dateIso)
+            ]);
+
+            state.adminBookings = dayBookings;
+
+            const lockedSet = new Set(locks.map((r) => Number(r.half_hour_slot)));
+            const lockMap = new Map(locks.map((r) => [Number(r.half_hour_slot), r]));
+
+            const confirmedBookings = dayBookings.filter((b) => b.status !== 'cancelled');
+            const dayRevenue = confirmedBookings.reduce((sum, b) => sum + (b.status === 'pending' ? 0 : Number(b.total_amount || 0)), 0);
+            const blockedHalfSlots = locks.filter((r) => r.lock_type === 'maintenance').length;
+            const totalHalfSlots = HOURS.length * 2;
+            const occupancyPct = Math.round((lockedSet.size / totalHalfSlots) * 100);
+
+            document.getElementById('admin-stat-revenue').textContent = formatEGP(dayRevenue);
+            document.getElementById('admin-stat-bookings').textContent = confirmedBookings.length;
+            document.getElementById('admin-stat-occupancy').textContent = `${occupancyPct}%`;
+            document.getElementById('admin-stat-blocked').textContent = blockedHalfSlots;
+
+            const grid = document.getElementById('admin-slots-grid');
+            grid.innerHTML = HOURS.map((hour) => {
+                const lock = lockMap.get(hour) || lockMap.get(hour + 0.5);
+
+                if (!lock && hasPassed(dateIso, hour)) {
+                    return `<div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400"><span class="font-bold text-sm">${formatHour(hour)}</span><span class="block text-[11px] mt-1">Time passed</span></div>`;
+                }
+
+                if (!lock) {
+                    return `
+                        <button onclick="toggleMaintenanceHour('${pitchId}', '${dateIso}', ${hour}, true)" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900">${formatHour(hour)}</span>
+                                <span class="text-[10px] font-bold text-emerald-600 group-hover:hidden">OPEN</span>
+                                <span class="text-[10px] font-bold text-rose-600 hidden group-hover:inline">BLOCK</span>
+                            </div>
+                            <span class="block text-[11px] text-slate-500 mt-1">Click to block</span>
+                        </button>
+                    `;
+                }
+
+                if (lock.lock_type === 'maintenance') {
+                    return `
+                        <button onclick="toggleMaintenanceHour('${pitchId}', '${dateIso}', ${hour}, false)" class="p-3 rounded-xl border border-rose-300 bg-rose-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-rose-900">${formatHour(hour)}</span>
+                                <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>
+                            </div>
+                            <span class="block text-[11px] font-semibold text-rose-700 mt-1 truncate">${lock.note || 'Maintenance'} (Reopen)</span>
+                        </button>
+                    `;
+                }
+
+                return `
+                    <div class="p-3 rounded-xl border border-blue-200 bg-blue-50/70 text-left">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-blue-950">${formatHour(hour)}</span>
+                            <span class="text-[10px] font-extrabold text-blue-700">BOOKED</span>
+                        </div>
+                        <span class="block text-[11px] text-blue-800 mt-1 truncate">Reserved</span>
+                    </div>
+                `;
+            }).join('');
+
+            const bookingsList = document.getElementById('admin-bookings-list');
+            const otherBookings = dayBookings.filter((b) => b.status !== 'pending');
+            if (otherBookings.length === 0) {
+                bookingsList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No confirmed or cancelled reservations for this date.</p>`;
+            } else {
+                bookingsList.innerHTML = otherBookings.map((b) => {
+                    const isCancelled = b.status === 'cancelled';
+                    const safeId = String(b.id).replace(/"/g, '&quot;');
+                    return `
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-bold text-xs text-slate-900">${b.pass_code}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isCancelled ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${b.status}</span>
+                                </div>
+                                <div class="text-xs font-bold text-slate-800 mt-0.5">${b.customer_name} • ${b.customer_phone}</div>
+                                <div class="text-[11px] text-slate-500">${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))}</div>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-display font-extrabold text-sm text-slate-900 block">${formatEGP(b.total_amount)}</span>
+                                ${!isCancelled ? `<button type="button" data-booking-id="${safeId}" onclick="handleStaffCancelBooking(this.dataset.bookingId)" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer mt-1">Cancel</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            await renderPendingList();
+            lucide.createIcons();
+        }
+
+        async function renderPendingList() {
+            if (!db) return;
+            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const { data, error } = await db.from('bookings').select('*').eq('status', 'pending').order('created_at', { ascending: true });
+            const rows = error ? [] : (data || []);
+            document.getElementById('admin-pending-count').textContent = rows.length;
+            const list = document.getElementById('admin-pending-list');
+            if (rows.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-600 py-3 text-center">No bookings are waiting for payment.</p>';
+                return;
+            }
+            list.innerHTML = rows.map((b) => {
+                const day = DATES.find((d) => d.iso === b.booking_date);
+                const left = Math.round((new Date(b.created_at).getTime() + 3600000 - Date.now()) / 60000);
+                const safeId = esc(b.id);
+                return `
+                    <div class="p-3 rounded-xl border border-amber-300 bg-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-bold text-xs text-slate-900">${esc(b.pass_code)}</span>
+                            <span class="text-[11px] font-bold text-amber-700">${left > 0 ? `Releases in ${left} min` : 'Releasing soon'}</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mt-1">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
+                        <div class="text-[11px] text-slate-600">${day ? day.fullLabel : esc(b.booking_date)} • ${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))} • ${getPitchById(b.pitch_id).name}</div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(b.total_amount)}</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" data-booking-id="${safeId}" onclick="confirmPayment(this.dataset.bookingId)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
+                                <button type="button" data-booking-id="${safeId}" onclick="handleStaffCancelBooking(this.dataset.bookingId)" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Cancel</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function confirmPayment(id) {
+            if (!db) return;
+            const { data, error } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', id).eq('status', 'pending').select('id');
+            showToast(error || !data?.length ? 'Could not confirm this booking.' : 'Payment confirmed.', error || !data?.length ? 'info' : 'success');
+            await renderAdminPanel();
+        }
+
+        async function toggleMaintenanceHour(pitchId, dateIso, hour, shouldBlock) {
+            try {
+                await PitchAPI.setMaintenanceBlock(pitchId, dateIso, hour, shouldBlock, 'Maintenance block');
+                showToast(
+                    shouldBlock ? `Blocked ${formatHour(hour)} for maintenance.` : `Reopened ${formatHour(hour)}.`,
+                    'success'
+                );
+                await populateWalkInHours();
+                await renderAdminPanel();
+            } catch (err) {
+                showToast(err.message, 'info');
+            }
+        }
+
+        async function handleStaffCancelBooking(bookingId) {
+            try {
+                const cancelledBooking = state.adminBookings.find((b) => b.id === bookingId);
+                await PitchAPI.cancelBooking(bookingId);
+
+                if (cancelledBooking?.pass_code) {
+                    state.savedPasses = state.savedPasses.map((p) =>
+                        p.passCode === cancelledBooking.pass_code ? { ...p, status: 'Cancelled' } : p
+                    );
+                    localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
+                    updateBookingsBadge();
+                }
+
+                await refreshActiveSlots();
+                showToast('Booking cancelled and slot lock released.', 'info');
+                await populateWalkInHours();
+                await renderAdminPanel();
+            } catch (err) {
+                showToast(err.message, 'info');
+            }
+        }
+
+        async function handleWalkInBooking(e) {
+            e.preventDefault();
+            const pitchId = document.getElementById('walkin-pitch').value;
+            const dateIso = document.getElementById('walkin-date').value;
+            const hourStr = document.getElementById('walkin-hour').value;
+            const name = document.getElementById('walkin-name').value.trim();
+
+            if (!hourStr) {
+                showToast('No open slot selected.', 'info');
+                return;
+            }
+
+            const hour = Number(hourStr);
+            const pitch = getPitchById(pitchId);
+            const price = calculatePitchPrice(pitch, hour, 1);
+
+            const res = await PitchAPI.createBooking({
+                pitchId,
+                date: dateIso,
+                startHour: hour,
+                duration: 1,
+                name: `${name} (Walk-In)`,
+                phone: 'Front Desk',
+                email: null,
+                extras: [],
+                total: price,
+                paymentMethod: 'Paid at Desk',
+                status: 'walk_in'
+            });
+
+            if (!res.ok) {
+                showToast(res.message, 'info');
+                return;
+            }
+
+            document.getElementById('walkin-name').value = '';
+            showToast(`Walk-in booked (${res.passCode}) at ${formatHour(hour)}!`, 'success');
+            await populateWalkInHours();
+            await renderAdminPanel();
+        }
+
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            answer.classList.toggle('hidden');
+            if (icon) {
+                icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-slate-900 border-emerald-500/50 text-white' : 'bg-slate-800 border-amber-400/50 text-white';
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold animate-fade-up ${bgClass}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-amber-400'} shrink-0"></span>
+                <span></span>
+            `;
+            toast.lastElementChild.textContent = String(message ?? '');
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        Object.assign(AR_TEXT, {
+            'Today': 'اليوم', 'Tomorrow': 'غداً', 'OPEN': 'متاح', 'Booked': 'محجوز', 'Maintenance': 'صيانة',
+            '100 EGP prepay': 'مقدم 100 جنيه', 'Venue Rules': 'قوانين الملعب', 'Refund Policy': 'سياسة الاسترداد',
+            'Staff Portal': 'دخول الإدارة', 'Allowed Footwear:': 'الأحذية المسموحة:', 'Arrival Window:': 'موعد الحضور:',
+            'Metal/screw-in studs are strictly prohibited.': 'الأحذية ذات المسامير المعدنية ممنوعة تماماً.',
+            'AG (Artificial Ground), TF (Turf), or molded FG rubber studs only.': 'أحذية النجيل الصناعي (AG أو TF) أو FG بمسامير مطاطية فقط.',
+            'Please check in at reception 15 minutes before kick-off with your booking pass code.': 'يرجى الحضور للاستقبال قبل المباراة بـ15 دقيقة ومعك كود الحجز.',
+            'Awaiting Payment': 'بانتظار الدفع', 'No bookings are waiting for payment.': 'لا توجد حجوزات بانتظار الدفع.',
+            'No confirmed or cancelled reservations for this date.': 'لا توجد حجوزات مؤكدة أو ملغية في هذا اليوم.',
+            'Releasing soon': 'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.': 'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.',
+            'Fully booked': 'محجوز بالكامل', 'Time passed': 'انتهى الوقت', 'Not enough time': 'الوقت لا يكفي',
+            'Send payment by InstaPay or wallet to:': 'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:',
+            'Account name:': 'اسم صاحب الحساب:',
+            'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.': 'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.',
+            'VENUE OPERATIONS CONSOLE': 'لوحة تشغيل الملعب', 'Staff Authentication': 'دخول الموظفين',
+            'Use your staff email and password.': 'استخدم بريد وكلمة مرور الموظف.', 'Staff Email': 'البريد الإلكتروني',
+            'Password': 'كلمة المرور', 'Sign In to Staff Console': 'تسجيل الدخول',
+            'Sign in with your staff account to manage blocks, walk-ins, and reservations.': 'سجّل الدخول لإدارة الحجوزات والإغلاقات.',
+            'Selected Date Revenue': 'إيراد اليوم المحدد', 'Confirmed and walk-in only': 'المؤكد والمباشر فقط',
+            'Active Reservations': 'الحجوزات النشطة', 'On selected date': 'في اليوم المحدد',
+            'Pitch Slot Locks': 'نسبة الإشغال', 'For selected pitch & date': 'للملعب واليوم المحدد',
+            'Blocked / Maintenance': 'مغلق / صيانة', 'Half-hour maintenance locks': 'أنصاف ساعات الصيانة',
+            'Master Pitch Slot Control': 'التحكم في المواعيد',
+            'Click an open hour to block for maintenance, or click a maintenance block to reopen it.': 'اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.',
+            'BLOCK': 'إغلاق', 'Click to block': 'اضغط للإغلاق', 'BOOKED': 'محجوز', 'Reserved': 'محجوز',
+            'Maintenance block (Reopen)': 'صيانة (إعادة فتح)', 'Register Walk-In / Phone Booking': 'تسجيل حجز مباشر أو هاتفي',
+            'Reserves the slot on the public schedule right away.': 'يحجز الموعد فوراً في الجدول.',
+            'Pitch': 'الملعب', 'Available Time': 'الوقت المتاح', 'No open slots': 'لا توجد مواعيد',
+            'Customer / Team Name': 'اسم العميل أو الفريق', '+ Lock Walk-In Slot': '+ حجز الموعد',
+            'Confirmed & Cancelled Reservations': 'حجوزات اليوم المحدد',
+            'pending': 'معلق', 'confirmed': 'مؤكد', 'cancelled': 'ملغي', 'walk_in': 'مباشر',
+            'Pending': 'معلق', 'Confirmed': 'مؤكد', 'Cancelled': 'ملغي',
+            'Confirm payment': 'تأكيد الدفع', 'Cancel': 'إلغاء',
+            'Pitch:': 'الملعب:', 'Date & Time:': 'التاريخ والوقت:', 'Organizer:': 'المنظم:',
+            'Prepayment:': 'المقدم:', 'Total Match Cost:': 'الإجمالي:', 'Copy Pass': 'نسخ الكود',
+            'No Saved Passes Yet': 'لا توجد حجوزات محفوظة',
+            'Complete a booking or enter a pass code above.': 'أكمل حجزاً أو أدخل كود الحجز بالأعلى.',
+            'Signed in to Staff Console.': 'تم تسجيل الدخول.', 'Signed out of Staff Console.': 'تم تسجيل الخروج.',
+            'Booking cancelled and slot lock released.': 'تم إلغاء الحجز وفتح الموعد.',
+            'Payment confirmed.': 'تم تأكيد الدفع.', 'Could not confirm this booking.': 'تعذر تأكيد الحجز.',
+            'Receipt downloaded!': 'تم تحميل الإيصال.', 'No open slot selected.': 'لم يتم اختيار موعد.',
+            'Showing schedule for selected filters.': 'عرض المواعيد حسب اختيارك.',
+            'That time slot was just booked by another player. Please pick another time.': 'تم حجز هذا الموعد للتو، اختر موعداً آخر.',
+            'You already have 3 bookings awaiting payment.': 'لديك 3 حجوزات في انتظار الدفع.',
+            'Please enter a valid phone number.': 'أدخل رقم هاتف صحيح.',
+            'That time is outside the booking window.': 'هذا الموعد خارج فترة الحجز.',
+            'Too many bookings right now. Please try again in a few minutes.': 'يوجد ضغط على الحجز، حاول بعد دقائق.',
+            'Live availability': 'المواعيد مباشرة', '5v5 • 4G Turf': 'خماسي • عشب 4G', 'Paid in full': 'مدفوع بالكامل'
+        });
+
+        window.arPattern = (raw) => {
+            const t = raw.replace(/\s+/g, ' ');
+            if (AR_TEXT[t]) return AR_TEXT[t];
+            const rules = [
+                [/^Releases in (\d+) min$/, 'يُلغى بعد $1 دقيقة'],
+                [/^Signed in as (.*)/, 'مسجل الدخول: $1'],
+                [/^\+ Match Ball$/, '+ كرة مباراة'],
+                [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
+                [/^\+ Water Pack.*/, '+ عبوات مياه'],
+                [/^\+ Match Referee$/, '+ حكم مباراة'],
+                [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + { One: 'الأول', Two: 'الثاني', Three: 'الثالث' }[n]],
+                [/^(.*) \((Off-)?Peak\)$/, '$1'],
+                [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
+                [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Match Ball', 'كرة').replace('Team Bibs (10x)', 'أطقم').replace('Water Pack (10x)', 'مياه').replace('Match Referee', 'حكم')],
+                [/^(.*) \(100 EGP Prepayment.*\)$/, '$1 (إنستا باي / محفظة)'],
+                [/^(.*) \(Full Payment\)$/, '$1 (دفع كامل)'],
+                [/^(.*) prepay$/, 'المقدم $1'],
+                [/^\((.*) total\)$/, '(الإجمالي $1)'],
+                [/^Found open slot at (.*)!$/, 'يوجد موعد متاح $1'],
+                [/^(?:Loaded|Found) pass (.*)/, 'تم العثور على الحجز $1'],
+                [/^No booking found for (.*)/, 'لا يوجد حجز بالكود $1'],
+                [/^Blocked (.*) for maintenance\.$/, 'تم إغلاق $1 للصيانة'],
+                [/^Reopened (.*)\.$/, 'تم فتح $1'],
+                [/^Walk-in booked \((.*)\) at (.*)!$/, 'تم الحجز $1 الساعة $2'],
+                [/^Copied "(.*)" to clipboard!$/, 'تم نسخ $1']
+            ];
+            const hit = rules.find(([r]) => r.test(t));
+            return hit ? t.replace(hit[0], hit[1]) : null;
+        };
+
+        (() => {
+            const pad = (n) => String(n).padStart(2, '0');
+            const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            DATES.forEach((day, i) => {
+                const d = new Date(Date.now() - 4 * 3600000);
+                d.setDate(d.getDate() + i);
+                day.iso = localIso(d);
+            });
+            state.selectedDateIso = DATES[0].iso;
+
+            const baseAvailable = isSlotRangeAvailable;
+            isSlotRangeAvailable = (hour, duration) => {
+                const passed = hasPassed(state.selectedDateIso, Number(hour));
+                return !passed && baseAvailable(hour, duration);
+            };
+
+            const baseRange = formatTimeRange;
+            formatTimeRange = (s, d) => baseRange(s, d).replace('– 24:', '– 00:');
+
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                if (node.parentElement.tagName !== 'SCRIPT') {
+                    node.nodeValue = node.nodeValue.replace(/Il Capitano/g, 'Il Capitano');
+                }
+            }
+            AR_TEXT['Il Capitano Sports Complex'] = 'مجمع إل كابيتانو الرياضي';
+
+            const faqAr = [
+                'الإلغاء مجاني حتى 12 ساعة قبل المباراة. تواصل مع الملعب ومعك كود الحجز للإلغاء أو تغيير الموعد. الإلغاء المتأخر يُفقدك المقدم ما لم يُحجز الموعد مرة أخرى.',
+                'نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية.',
+                'نعم. اختر مقدم 100 جنيه وادفع الباقي في الاستقبال قبل المباراة.',
+                'يمكنك إضافة الكرة والأطقم والمياه والحكم أثناء الحجز، أو استئجارها من الاستقبال حسب المتاح.'
+            ];
+            document.querySelectorAll('.faq-answer').forEach((el, i) => {
+                const en = el.textContent.trim().replace(/\s+/g, ' ');
+                el.textContent = en;
+                AR_TEXT[en] = faqAr[i];
+            });
+
+            const ph = {
+                'e.g., Rovers FC': 'مثال: فريق النجوم',
+                'e.g., Karim Mohamed': 'مثال: كريم محمد',
+                'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز'
+            };
+            new MutationObserver(() => {
+                document.querySelectorAll('input[placeholder]').forEach((el) => {
+                    el.dataset.en = el.dataset.en || el.placeholder;
+                    el.placeholder = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
+                });
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        })();
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            state.isAdminMode = false;
+            state.staffAuthenticated = false;
+            if (db) {
+                await db.auth.signOut().catch(() => {});
+            }
+            loadSavedPasses();
+            renderSyncBadge();
+            renderHeroSearchOptions();
+
+            if (isSupabaseConfigured) {
+                try {
+                    await loadPitchesFromDB();
+                } catch (err) {
+                    console.warn('Could not load pitches from Supabase:', err.message);
+                }
+            }
+
+            renderPitchCards('all');
+            renderBookingPitchTabs();
+            renderDateStrip();
+            renderAddonsGrid();
+
+            if (isSupabaseConfigured) {
+                try {
+                    await refreshActiveSlots();
+                } catch (err) {
+                    console.warn('Could not load slot locks:', err.message);
+                    renderTimeSlotsGrid();
+                }
+
+                PitchAPI.subscribeToSlotChanges(async () => {
+                    await refreshActiveSlots();
+                    await syncSavedPassesStatusFromDB();
+                    renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
+                    if (state.isAdminMode && state.staffAuthenticated) {
+                        await renderAdminPanel();
+                    }
+                });
+            } else {
+                renderTimeSlotsGrid();
+            }
+
+            applyLanguageToDOM();
+            lucide.createIcons();
+        });
+
+        setInterval(() => {
+            if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel();
+        }, 60000);
+    </script>
+
+    <script>
+    // Extras merged from the live index.html
+    (() => {
+        const esc = (v) => typeof v === 'string'
+            ? v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : v;
+
+        // Escape customer-typed text before it is rendered as HTML
+        const baseBookings = PitchAPI.getBookingsForDate;
+        PitchAPI.getBookingsForDate = async (date) => (await baseBookings.call(PitchAPI, date)).map((b) => ({
+            ...b,
+            customer_name: esc(b.customer_name),
+            customer_phone: esc(b.customer_phone),
+            pass_code: esc(b.pass_code),
+            status: esc(b.status)
+        }));
+        const baseSlots = PitchAPI.getUnavailableSlots;
+        PitchAPI.getUnavailableSlots = async (p, d) =>
+            (await baseSlots.call(PitchAPI, p, d)).map((r) => ({ ...r, note: esc(r.note) }));
+        const baseConfirm = showConfirmationModal;
+        showConfirmationModal = (b) => baseConfirm({
+            ...b, customerName: esc(b.customerName), paymentMethod: esc(b.paymentMethod)
+        });
+        const baseList = renderMyBookingsList;
+        renderMyBookingsList = (code) => {
+            const original = state.savedPasses;
+            state.savedPasses = original.map((b) => ({ ...b, addons: (b.addons || []).map(esc) }));
+            try { baseList(code); } finally { state.savedPasses = original; }
+        };
+    })();
+
+    // Arabic: day and month names, player counts, remaining-at-pitch text
+    (() => {
+        const words = { Today:'اليوم', Tomorrow:'غداً', Sat:'السبت', Sun:'الأحد', Mon:'الاثنين', Tue:'الثلاثاء', Wed:'الأربعاء', Thu:'الخميس', Fri:'الجمعة',
+            Jan:'يناير', Feb:'فبراير', Mar:'مارس', Apr:'أبريل', May:'مايو', Jun:'يونيو', Jul:'يوليو', Aug:'أغسطس', Sep:'سبتمبر', Oct:'أكتوبر', Nov:'نوفمبر', Dec:'ديسمبر' };
+        const translate = (t) => AR_TEXT[t]
+            || (/^(Today|Tomorrow|Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(t) ? t.replace(/[A-Za-z]+/g, (w) => words[w] || w) : null)
+            || (/^\d+ players$/.test(t) ? t.replace('players', 'لاعبين') : null)
+            || window.arPattern?.(t)
+            || (t === '/ player' ? '/ لاعب' : null)
+            || (t.endsWith(' remaining at pitch') ? 'الباقي في الملعب: ' + t.replace(' remaining at pitch', '') : null);
+        const run = () => {
+            if (currentLang !== 'ar') return;
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                if (n.parentElement.tagName === 'SCRIPT') continue;
+                const t = n.nodeValue.trim();
+                const out = t && translate(t);
+                if (out && out !== t) {
+                    n._origText = n._origText || n.nodeValue;
+                    n.nodeValue = n.nodeValue.replace(t, out);
+                }
+            }
+        };
+        new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
+    })();
+    </script>
+</body>
+</html>
