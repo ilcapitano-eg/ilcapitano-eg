@@ -103,11 +103,11 @@
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 h-16 sm:h-20">
                 <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                         <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="4" width="20" height="16" rx="2"/>
                             <line x1="12" y1="4" x2="12" y2="20"/>
@@ -117,7 +117,7 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="font-display font-extrabold text-xl tracking-tight text-white">Il <span class="text-emerald-400">Capitano</span></span>
+                        <span class="font-display font-extrabold text-base sm:text-xl whitespace-nowrap tracking-tight text-white">Il <span class="text-emerald-400">Capitano</span></span>
                         <span class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">5v5 Pitch Complex</span>
                     </div>
                 </a>
@@ -131,29 +131,29 @@
                 </nav>
 
                 <!-- Action Buttons & Mode Switcher -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                     <!-- Language Toggle (EN / عربي) -->
                     <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-emerald-300 transition-all cursor-pointer shrink-0" title="Switch language between English and Arabic">
-                        <i data-lucide="languages" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <i data-lucide="languages" class="hidden sm:block w-4 h-4 text-emerald-400 shrink-0"></i>
                         <span id="lang-toggle-label">عربي</span>
                     </button>
 
                     <!-- Staff / Admin Toggle -->
-                    <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-all cursor-pointer" title="Switch between Public Player View and Venue Staff Dashboard">
+                    <button id="admin-toggle-btn" aria-label="Staff View" onclick="toggleAdminMode()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-all cursor-pointer" title="Switch between Public Player View and Venue Staff Dashboard">
                         <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0"></i>
-                        <span id="admin-toggle-label">Staff View</span>
+                        <span id="admin-toggle-label" class="hidden sm:inline">Staff View</span>
                     </button>
 
                     <!-- My Bookings Drawer Trigger -->
-                    <button onclick="openMyBookings()" class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+                    <button onclick="openMyBookings()" aria-label="My Bookings" class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
                         <i data-lucide="ticket" class="w-4 h-4 shrink-0"></i>
-                        <span>My Bookings</span>
+                        <span class="hidden sm:inline">My Bookings</span>
                         <span id="bookings-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-extrabold leading-none text-emerald-950 bg-white rounded-full">0</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Mobile Section Quick-Jump Bar -->
+            <!-- Mobile Section Quick-Jump Bar (gives mobile exact same nav access as desktop) -->
             <nav id="mobile-nav-links" aria-label="Mobile sections" class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-slate-800/80 text-xs font-semibold text-slate-300">
                 <a href="#pitches" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">Our Pitches</a>
                 <a href="#booking-engine" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">Live Schedule</a>
@@ -163,10 +163,14 @@
         </div>
     </header>
 
-    <!-- PUBLIC PLAYER VIEW -->
+    <!-- ===================================================================== -->
+    <!-- PUBLIC PLAYER VIEW                                                    -->
+    <!-- ===================================================================== -->
     <main id="public-view">
+
         <!-- 1. HERO SECTION WITH QUICK-SEARCH BAR -->
         <section class="relative pitch-pattern text-white overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-emerald-900/60">
+            <!-- Decorative Glows -->
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -187,6 +191,7 @@
                 <!-- Quick Search Bar Card -->
                 <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-2xl shadow-slate-950/60 border border-white/20 text-slate-900">
                     <form id="quick-search-form" onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <!-- Date Select -->
                         <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Match Date</label>
                             <div class="flex items-center gap-2">
@@ -195,6 +200,7 @@
                             </div>
                         </div>
 
+                        <!-- Pitch Format Select -->
                         <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Format / Pitch</label>
                             <div class="flex items-center gap-2">
@@ -206,6 +212,7 @@
                             </div>
                         </div>
 
+                        <!-- Time Window Select -->
                         <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Time Window</label>
                             <div class="flex items-center gap-2">
@@ -218,6 +225,7 @@
                             </div>
                         </div>
 
+                        <!-- Submit Search -->
                         <button type="submit" class="w-full h-full min-h-[54px] bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="search" class="w-4 h-4"></i>
                             <span>Find Open Slots</span>
@@ -239,6 +247,8 @@
                         </div>
                         <span>LED Stadium Floodlights</span>
                     </div>
+                    
+                    
                 </div>
             </div>
         </section>
@@ -252,6 +262,7 @@
                     <p class="text-slate-600 text-sm sm:text-base mt-1">Select a pitch format to filter or jump straight to its live schedule.</p>
                 </div>
 
+                <!-- Format Filter Pills -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="pitch-filter-pills">
                     <button onclick="filterPitchCards('all')" data-filter="all" class="filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition-all cursor-pointer shrink-0">
                         All 5v5 Pitches (3)
@@ -262,7 +273,10 @@
                 </div>
             </div>
 
-            <div id="pitch-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <!-- Pitch Cards Grid -->
+            <div id="pitch-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated by JS -->
+            </div>
         </section>
 
         <!-- 3. INTERACTIVE REAL-TIME BOOKING ENGINE -->
@@ -281,7 +295,10 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- LEFT COLUMN (7 cols): Pitch Selector, Date Strip, Slot Grid & Add-ons -->
                     <div class="lg:col-span-7 space-y-6">
+
+                        <!-- Step 2: Select Date (Next 7 Days) -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
@@ -290,9 +307,12 @@
                                 </h3>
                                 <span class="text-xs text-slate-500 font-medium">Next 7 Days</span>
                             </div>
-                            <div id="date-picker-strip" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+                            <div id="date-picker-strip" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                                <!-- Populated via JS -->
+                            </div>
                         </div>
 
+                        <!-- Step 3: Duration & Time Slot Grid -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
@@ -300,6 +320,7 @@
                                     Choose Kick-Off Time
                                 </h3>
 
+                                <!-- Duration Selector -->
                                 <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
                                     <button type="button" onclick="setDuration(1)" data-dur="1" class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">1 Hr</button>
                                     <button type="button" onclick="setDuration(1.5)" data-dur="1.5" class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">1.5 Hrs</button>
@@ -307,6 +328,7 @@
                                 </div>
                             </div>
 
+                            <!-- Legend -->
                             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded bg-white border-2 border-emerald-500"></span>
@@ -326,9 +348,13 @@
                                 </div>
                             </div>
 
-                            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                            <!-- Time Slots Grid -->
+                            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <!-- Populated via JS -->
+                            </div>
                         </div>
 
+                        <!-- Step 1: Select Pitch -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
@@ -337,18 +363,24 @@
                                 </h3>
                                 <span id="selected-pitch-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5v5 • 4G Turf</span>
                             </div>
-                            <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                            <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <!-- Populated via JS -->
+                            </div>
                         </div>
 
+                        <!-- Step 4: Matchday Add-ons -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2 mb-4">
                                 <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
                                 Optional Matchday Extras
                             </h3>
-                            <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                            <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Populated via JS -->
+                            </div>
                         </div>
                     </div>
 
+                    <!-- RIGHT COLUMN (5 cols): Sticky Booking Summary, Split Calculator & Checkout Trigger -->
                     <div class="lg:col-span-5 lg:sticky lg:top-24">
                         <div class="bg-slate-950 text-white rounded-2xl p-6 shadow-xl border border-slate-800">
                             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
@@ -361,6 +393,7 @@
                                 </div>
                             </div>
 
+                            <!-- Selected Details -->
                             <div class="py-4 space-y-3 text-sm border-b border-slate-800">
                                 <div class="flex justify-between">
                                     <span class="text-slate-400">Date</span>
@@ -378,9 +411,12 @@
                                     <span class="text-slate-400">Pitch Rental</span>
                                     <span id="summary-pitch-cost" class="font-semibold text-white">0 EGP</span>
                                 </div>
-                                <div id="summary-addons-list" class="space-y-1.5 pt-1"></div>
+                                <div id="summary-addons-list" class="space-y-1.5 pt-1">
+                                    <!-- Dynamic add-ons lines -->
+                                </div>
                             </div>
 
+                            <!-- Split-Payment Calculator -->
                             <div class="py-4 border-b border-slate-800">
                                 <div class="flex items-center justify-between mb-2">
                                     <label for="split-players-range" class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -396,6 +432,7 @@
                                 </div>
                             </div>
 
+                            <!-- Total, Prepayment & Checkout CTA -->
                             <div class="pt-5">
                                 <div class="flex items-baseline justify-between mb-2">
                                     <span class="text-slate-300 font-medium">Total Match Cost</span>
@@ -430,31 +467,32 @@
         <!-- 6. VENUE LOCATION, RULES & FAQ -->
         <section id="venue-info" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Venue Location & Hours -->
                 <div class="lg:col-span-6 space-y-6">
                     <div>
                         <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">The Venue</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Il Capitano Sports Complex</h2>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Il Capitano</h2>
                         <p class="text-slate-600 text-sm sm:text-base mt-2">Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.</p>
+                        
                     </div>
 
+                    <!-- Venue Rules Box -->
                     <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-5">
                         <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2 mb-3">
                             <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
-                            Pitch & Footwear Regulations
+                            Pitch Rules
                         </h3>
                         <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
                             <li class="flex items-start gap-2">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                                <span><strong>Allowed Footwear:</strong> AG (Artificial Ground), TF (Turf), or molded FG rubber studs only. <strong>Metal/screw-in studs are strictly prohibited.</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
                                 <span><strong>Arrival Window:</strong> Please check in at reception 15 minutes before kick-off with your booking pass code.</span>
                             </li>
+                            
                         </ul>
                     </div>
                 </div>
 
+                <!-- FAQ Accordion -->
                 <div id="faq" class="lg:col-span-6">
                     <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Got Questions?</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-6">Frequently Asked Questions</h2>
@@ -466,7 +504,7 @@
                                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
                             </button>
                             <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.
+                                You can cancel or reschedule free of charge up to <strong>12 hours</strong> prior to your match kick-off directly from the "My Bookings" tab. Cancellations within 12 hours forfeit any deposit paid unless your slot is re-booked.
                             </div>
                         </div>
 
@@ -486,7 +524,7 @@
                                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
                             </button>
                             <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Yes. Choose a 100 EGP prepayment at checkout, and pay the remaining balance at reception before kick-off.
+                                Absolutely. At checkout, select <strong>"Pay at Venue (20% Deposit)"</strong> to lock your pitch immediately, and your teammates can pay their share by cash at reception before kick-off.
                             </div>
                         </div>
 
@@ -505,9 +543,12 @@
         </section>
     </main>
 
-    <!-- 5. ADMIN / VENUE MANAGER DASHBOARD VIEW -->
-    <section id="admin-view" class="hidden min-h-[calc(100vh-80px)] bg-slate-100 py-8 sm:py-12">
+    <!-- ===================================================================== -->
+    <!-- 5. ADMIN / VENUE MANAGER DASHBOARD VIEW (TOGGLEABLE)                  -->
+    <!-- ===================================================================== -->
+    <section id="admin-view" class="hidden min-h-[calc(100dvh-80px)] bg-slate-100 py-8 sm:py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Admin Header Banner -->
             <div class="bg-slate-900 text-white rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
                 <div>
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">
@@ -528,6 +569,7 @@
                 </div>
             </div>
 
+            <!-- Staff Login Card (shown when not signed in to Supabase Auth) -->
             <div id="staff-login-panel" class="max-w-md mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-8">
                 <h2 class="font-display font-bold text-lg text-slate-900 mb-1">Staff Authentication</h2>
                 <p class="text-xs text-slate-500 mb-4">Use your staff email and password.</p>
@@ -546,7 +588,9 @@
                 </form>
             </div>
 
+            <!-- Authenticated Staff Workspace -->
             <div id="staff-workspace" class="hidden">
+                <!-- KPI Stats Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                         <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">
@@ -585,7 +629,9 @@
                     </div>
                 </div>
 
+                <!-- Admin Control Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Slot Master Control (7 cols) -->
                     <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
                             <div>
@@ -598,10 +644,14 @@
                             </div>
                         </div>
 
-                        <div id="admin-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                        <div id="admin-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <!-- Populated via JS -->
+                        </div>
                     </div>
 
+                    <!-- Add Walk-In Booking & Recent Log (5 cols) -->
                     <div class="lg:col-span-5 space-y-6">
+                        <!-- Quick Walk-In Form -->
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
                             <h2 class="font-display font-bold text-lg text-slate-900 mb-1">Register Walk-In / Phone Booking</h2>
                             <p class="text-xs text-slate-500 mb-4">Reserves the slot on the public schedule right away.</p>
@@ -633,6 +683,7 @@
                             </form>
                         </div>
 
+                        <!-- Awaiting payment -->
                         <div class="bg-amber-50 rounded-2xl p-6 border-2 border-amber-300 shadow-sm">
                             <div class="flex items-center justify-between mb-3">
                                 <h2 class="font-display font-bold text-lg text-slate-900">Awaiting Payment</h2>
@@ -641,9 +692,12 @@
                             <div id="admin-pending-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
                         </div>
 
+                        <!-- Master Booking Feed -->
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
                             <h2 class="font-display font-bold text-lg text-slate-900 mb-3">Confirmed & Cancelled Reservations</h2>
-                            <div id="admin-bookings-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                            <div id="admin-bookings-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                                <!-- Populated via JS -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -658,7 +712,7 @@
                 <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-extrabold">IC</div>
                 <span class="font-display font-bold text-white text-lg">Il <span class="text-emerald-400">Capitano</span></span>
             </div>
-            <p class="text-xs text-center sm:text-left">© 2026 Il Capitano Sports Complex. 4G Turf Pitches. All rights reserved.</p>
+            <p class="text-xs text-center sm:text-left">© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.</p>
             <div class="flex items-center gap-4 text-xs">
                 <a href="#venue-info" class="hover:text-white transition-colors">Venue Rules</a>
                 <a href="#faq" class="hover:text-white transition-colors">Refund Policy</a>
@@ -667,9 +721,12 @@
         </div>
     </footer>
 
-    <!-- CHECKOUT MODAL -->
+    <!-- ===================================================================== -->
+    <!-- CHECKOUT MODAL                                                        -->
+    <!-- ===================================================================== -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
+            <!-- Modal Header -->
             <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Final Step</span>
@@ -681,6 +738,7 @@
             </div>
 
             <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="p-6 space-y-5">
+                <!-- Compact Match Recap -->
                 <div class="bg-emerald-950 text-white rounded-2xl p-4 flex items-center justify-between">
                     <div>
                         <div id="modal-recap-pitch" class="font-display font-bold text-base text-emerald-300">Pitch One</div>
@@ -692,6 +750,7 @@
                     </div>
                 </div>
 
+                <!-- Player Contact Inputs -->
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Organizer Full Name *</label>
@@ -699,11 +758,14 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
-                        <input id="checkout-phone" type="tel" required placeholder="+20 100 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                            <input id="checkout-phone" type="tel" required placeholder="+20 100 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                        </div>
                     </div>
                 </div>
 
+                <!-- Payment Method Selection -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-2">Select Payment Option</label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -733,10 +795,11 @@
                     <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
                 </div>
 
+                <!-- Venue Rules Checkbox -->
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                     <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
                     <span class="text-xs text-slate-600 leading-relaxed">
-                        I agree to Il Capitano venue rules: <strong>no metal studs</strong> on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.
+                        I agree to Il Capitano venue rules: 15-minute early arrival and the 12-hour cancellation policy.
                     </span>
                 </label>
 
@@ -748,9 +811,11 @@
         </div>
     </div>
 
-    <!-- INSTANT CONFIRMATION & PASS MODAL -->
+    <!-- ===================================================================== -->
+    <!-- INSTANT CONFIRMATION & PASS MODAL                                     -->
+    <!-- ===================================================================== -->
     <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
             <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 p-6 text-center text-white">
                 <div class="w-14 h-14 rounded-full bg-white text-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
@@ -760,6 +825,7 @@
             </div>
 
             <div class="p-6 space-y-4">
+                <!-- Digital Pass Box -->
                 <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center">
                     <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Booking Reference & Entry Code</span>
                     <div id="conf-code" class="font-mono font-extrabold text-2xl text-slate-900 tracking-wider mt-1">AP-84920</div>
@@ -772,14 +838,16 @@
                     <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
                 </div>
 
-                <div id="conf-details" class="text-xs space-y-2 text-slate-600 bg-slate-50 p-4 rounded-xl"></div>
+                <div id="conf-details" class="text-xs space-y-2 text-slate-600 bg-slate-50 p-4 rounded-xl">
+                    <!-- Populated via JS -->
+                </div>
 
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button onclick="copyConfirmedCode()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                    <button onclick="copyConfirmedCode()" class="min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         <span>Copy Pass Code</span>
                     </button>
-                    <button onclick="downloadReceiptText()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                    <button onclick="downloadReceiptText()" class="min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download Receipt</span>
                     </button>
@@ -792,7 +860,9 @@
         </div>
     </div>
 
-    <!-- MY BOOKINGS SLIDE-OVER DRAWER -->
+    <!-- ===================================================================== -->
+    <!-- MY BOOKINGS SLIDE-OVER DRAWER                                         -->
+    <!-- ===================================================================== -->
     <div id="my-bookings-drawer" class="fixed inset-0 z-50 hidden">
         <div onclick="closeMyBookings()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs"></div>
 
@@ -805,12 +875,13 @@
                         <p class="text-xs text-slate-400">Look up by pass code or view saved passes</p>
                     </div>
                 </div>
-                <button onclick="closeMyBookings()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center gap-1 text-xs font-bold text-slate-200 cursor-pointer">
+                <button onclick="closeMyBookings()" class="min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center gap-1 text-xs font-bold text-slate-200 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                     <span>Close</span>
                 </button>
             </div>
 
+            <!-- Pass Code Lookup Bar -->
             <div class="p-4 bg-white border-b border-slate-200">
                 <form onsubmit="handlePassCodeLookup(event)" class="flex gap-2">
                     <input id="pass-code-lookup-input" type="text" placeholder="Enter pass code (e.g., AP-84920)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase outline-none focus:border-emerald-500">
@@ -820,17 +891,25 @@
                 </form>
             </div>
 
-            <div id="my-bookings-list" class="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50"></div>
+            <div id="my-bookings-list" class="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50">
+                <!-- Populated via JS -->
+            </div>
 
             <div class="p-4 bg-white border-t border-slate-200">
-                <button onclick="closeMyBookings(); document.getElementById('booking-engine').scrollIntoView({behavior: 'smooth'});" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors cursor-pointer">
+                <button onclick="closeMyBookings(); document.getElementById('booking-engine').scrollIntoView({behavior: 'smooth'});" class="min-h-[44px] inline-flex items-center justify-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors cursor-pointer">
                     + Book Another Match
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- SUPABASE CONNECTOR & APPLICATION LOGIC                                -->
+    <!-- ===================================================================== -->
     <script>
+        // ---------------------------------------------------------------------
+        // A. SUPABASE CONFIGURATION (Replace SUPABASE_ANON_KEY with your public key)
+        // ---------------------------------------------------------------------
         const SUPABASE_URL = 'https://tvivavmtvxmiqkojieaa.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_iSk-nUTtSHvnz9S_kvfhYg_zOSX1WSw';
 
@@ -1028,6 +1107,10 @@
             }
         };
 
+        
+        // ---------------------------------------------------------------------
+        // AR / EN TRANSLATION SYSTEM
+        // ---------------------------------------------------------------------
         let currentLang = 'en';
 
         const AR_TEXT = {
@@ -1054,6 +1137,8 @@
             'Find Open Slots': 'ابحث عن المواعيد المتاحة',
             '4G Turf': 'عشب 4G',
             'LED Stadium Floodlights': 'كشافات LED قوية',
+            'Free Gated Parking': 'مواقف سيارات مجانية',
+            'Sports Cafe': 'دُش وكافيه رياضي',
             'Our Surfaces': 'أرضياتنا',
             'Explore Our Pitches': 'استكشف ملاعبنا',
             'Select a pitch format to filter or jump straight to its live schedule.': 'اختر فئة الملعب للتصفية أو الانتقال مباشرة إلى جدول المواعيد الحية.',
@@ -1091,9 +1176,13 @@
             'Remaining balance paid at pitch': 'الباقي يُدفع في الملعب',
             'Proceed to Checkout': 'إتمام الحجز',
             'Free cancellation up to 12 hours before kick-off': 'إلغاء مجاني حتى 12 ساعة قبل بداية المباراة',
-            'The Venue': 'الملعب',
-            'Il Capitano Sports Complex': 'مجمع أرينا بيتش الرياضي',
-            'Pitch & Footwear Regulations': 'قوانين الملعب والأحذية',
+            'Find Us': 'موقعنا',
+            'Il Capitano': 'مجمع أرينا بيتش الرياضي',
+            'Conveniently located with 120+ free secure parking spots, spectator lounges, and freshly brewed coffee at the pitchside cafe.': 'موقع مميز يضم أكثر من 120 موقفاً مجانياً آمناً للسيارات، مناطق جلوس للمشجعين، وكافيه بجوار الملعب.',
+            '742 Champions Boulevard, Sports District': '742 شارع الأبطال، المنطقة الرياضية',
+            'Gate B Entrance • Free Parking for Players': 'مدخل بوابة B • مواقف مجانية للاعبين',
+            'Open in Google Maps': 'فتح في خرائط جوجل',
+            'Pitch Rules': 'قوانين الملعب',
             'Got Questions?': 'لديك أسئلة؟',
             'Frequently Asked Questions': 'الأسئلة الشائعة',
             'What is your cancellation and rescheduling policy?': 'ما هي سياسة الإلغاء وتعديل المواعيد؟',
@@ -1104,14 +1193,18 @@
             'Final Step': 'الخطوة الأخيرة',
             'Organizer Full Name *': 'اسم المنظم الكامل *',
             'Phone / WhatsApp *': 'رقم الهاتف / واتساب *',
+            'Email for Receipt *': 'البريد الإلكتروني للإيصال *',
             'Select Payment Option': 'اختر طريقة الدفع',
             '100 EGP Prepay': 'مقدم 100 جنيه',
             'InstaPay / E-Wallet': 'إنستا باي / محفظة إلكترونية',
+            '100 EGP Card': 'بطاقة 100 جنيه',
+            'Rest Paid at Pitch': 'الباقي في الملعب',
             'Pay Full Now': 'دفع كامل الآن',
             'No Balance at Pitch': 'بدون متبقي في الملعب',
             'Hold My Slot': 'احجز موعدي مؤقتاً',
             'Slot Held!': 'تم حجز الموعد مؤقتاً!',
             'Awaiting payment verification': 'في انتظار التحقق من الدفع',
+            'Show your pass code at reception': 'اعرض هذا التصريح الرقمي عند استقبال بوابة B',
             'Booking Reference & Entry Code': 'رقم الحجز وكود الدخول',
             'Copy Pass Code': 'نسخ كود التصريح',
             'Download Receipt': 'تحميل الإيصال',
@@ -1126,11 +1219,15 @@
             'Sign Out': 'تسجيل الخروج',
             '5v5 Pitch': 'ملعب خماسي 5v5',
             '5v5 • 250 EGP/hr': '250 جنيه/ساعة',
+            '4G Turf': 'عشب 4G',
+            'Hybrid Pro Grass': 'عشب هجين احترافي',
             'LED Floodlights': 'كشافات LED',
             'Floodlit Turf • Fast Play': 'عشب بكشافات • لعب سريع',
             'All-Weather 4G • LED Floodlights': 'عشب 4G لجميع الأجواء • كشافات LED',
             'EGP Prepayment 100': 'مقدم 100 جنيه',
             'Locker Rooms': 'غرف تبديل ملابس',
+            'Free Parking': 'مواقف سيارات مجانية',
+            'Showers': 'دُش استحمام',
             'Hourly Rate': 'سعر الساعة',
             'Prepayment': 'المقدم',
             'Check Live Slots': 'عرض المواعيد المتاحة',
@@ -1170,23 +1267,22 @@
                 langBtnLabel.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
             }
 
+            // Translate visible text nodes safely without duplicating or losing originals
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             let node;
             while ((node = walker.nextNode())) {
                 const parentTag = node.parentElement?.tagName;
                 if (!parentTag || ['SCRIPT', 'STYLE'].includes(parentTag)) continue;
-                if (!node._origText) node._origText = node.nodeValue;
-                const base = node._origText;
-                const trimmed = base.trim();
+                const trimmed = node.nodeValue.trim();
                 if (!trimmed) continue;
 
                 if (currentLang === 'ar') {
-                    const mapped = AR_TEXT[trimmed] || window.arPattern?.(trimmed);
-                    if (mapped) {
-                        node.nodeValue = base.replace(trimmed, mapped);
+                    if (AR_TEXT[trimmed]) {
+                        if (!node._origText) node._origText = node.nodeValue;
+                        node.nodeValue = node._origText.replace(trimmed, AR_TEXT[trimmed]);
                     }
-                } else {
-                    node.nodeValue = base;
+                } else if (node._origText) {
+                    node.nodeValue = node._origText;
                 }
             }
 
@@ -1202,6 +1298,17 @@
             renderAddonsGrid();
             updateSummaryUI();
             renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
+            if (currentLang === 'ar') {
+                const walker2 = document.createTreeWalker(document.getElementById('pitch-cards-grid') || document.body, NodeFilter.SHOW_TEXT);
+                let n2;
+                while ((n2 = walker2.nextNode())) {
+                    const t = n2.nodeValue.trim();
+                    if (t && AR_TEXT[t]) {
+                        if (!n2._origText) n2._origText = n2.nodeValue;
+                        n2.nodeValue = n2._origText.replace(t, AR_TEXT[t]);
+                    }
+                }
+            }
             lucide.createIcons();
         }
 
@@ -1211,6 +1318,9 @@
             showToast(currentLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English', 'success');
         }
 
+        // ---------------------------------------------------------------------
+        // B. UI METADATA & STATE
+        // ---------------------------------------------------------------------
         const CURRENCY = 'EGP';
         const PREPAYMENT_EGP = 100;
         const PITCH_HOURLY_RATE_EGP = 250;
@@ -1218,44 +1328,71 @@
         function formatEGP(amount) {
             const num = Number(amount || 0);
             const formatted = Number.isInteger(num) ? String(num) : num.toFixed(2);
-            return currentLang === 'ar'
-                ? `\u2067${formatted} جنيه\u2069`
-                : `\u2066${formatted} ${CURRENCY}\u2069`;
+            const unit = currentLang === 'ar' ? 'جنيه' : CURRENCY;
+            return `<span dir="ltr" class="inline-block">${formatted} ${unit}</span>`;
         }
 
-        const DEFAULT_PITCH_NAMES = ['Pitch One', 'Pitch Two', 'Pitch Three'];
+        const DEFAULT_PITCH_NAMES = [
+            'Pitch One',
+            'Pitch Two',
+            'Pitch Three'
+        ];
 
         const PITCH_META = {
             'pitch-1': {
                 formatLabel: '5v5 Pitch',
                 environment: 'LED Floodlights',
-                dimensions: '38m × 20m • 5v5',
-                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                dimensions: '5v5',
+                amenities: ['EGP Prepayment 100'],
                 accent: 'from-emerald-600 to-teal-800',
                 badge: '5v5 • 250 EGP/hr'
             },
             'pitch-2': {
                 formatLabel: '5v5 Pitch',
                 environment: 'Floodlit Turf • Fast Play',
-                dimensions: '38m × 20m • 5v5',
-                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                dimensions: '5v5',
+                amenities: ['EGP Prepayment 100'],
                 accent: 'from-emerald-700 to-slate-900',
                 badge: '5v5 • 250 EGP/hr'
             },
             'pitch-3': {
                 formatLabel: '5v5 Pitch',
                 environment: 'All-Weather 4G • LED Floodlights',
-                dimensions: '38m × 20m • 5v5',
-                amenities: ['Locker Rooms', 'EGP Prepayment 100'],
+                dimensions: '5v5',
+                amenities: ['EGP Prepayment 100'],
                 accent: 'from-teal-800 to-slate-950',
                 badge: '5v5 • 250 EGP/hr'
             }
         };
 
         let PITCHES = [
-            { id: 'pitch-1', name: 'Pitch One', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 },
-            { id: 'pitch-2', name: 'Pitch Two', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 },
-            { id: 'pitch-3', name: 'Pitch Three', format: '5v5', surface: '4G Turf', off_peak_rate: 250, peak_rate: 250, prepayment: 100 }
+            {
+                id: 'pitch-1',
+                name: 'Pitch One',
+                format: '5v5',
+                surface: '4G Turf',
+                off_peak_rate: 250,
+                peak_rate: 250,
+                prepayment: 100
+            },
+            {
+                id: 'pitch-2',
+                name: 'Pitch Two',
+                format: '5v5',
+                surface: '4G Turf',
+                off_peak_rate: 250,
+                peak_rate: 250,
+                prepayment: 100
+            },
+            {
+                id: 'pitch-3',
+                name: 'Pitch Three',
+                format: '5v5',
+                surface: '4G Turf',
+                off_peak_rate: 250,
+                peak_rate: 250,
+                prepayment: 100
+            }
         ];
 
         const ADDONS = [
@@ -1265,11 +1402,12 @@
             { id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match' }
         ];
 
+        // Operating hours: 3 PM to 4 AM (hours 24-27 are after midnight)
         const HOURS = Array.from({ length: 13 }, (_, i) => i + 15);
 
         function generateNext7Days() {
             const days = [];
-            const baseDate = new Date(Date.now() - 4 * 3600000);
+            const baseDate = new Date(Date.now() - 4 * 3600000); // the day ends at 4 AM
             for (let i = 0; i < 7; i++) {
                 const d = new Date(baseDate);
                 d.setDate(baseDate.getDate() + i);
@@ -1293,10 +1431,12 @@
             isAdminMode: false,
             staffAuthenticated: false,
             lastConfirmedBooking: null,
+            // Set of locked 0.5h slots as numbers (e.g., 18, 18.5, 19) for active pitch+date
             lockedHalfSlots: new Set(),
             lockDetailsByHalfSlot: new Map(),
-            locksByPitch: new Map(),
+            // Saved passes in localStorage for the current browser
             savedPasses: [],
+            // Staff bookings list for selected date
             adminBookings: []
         };
 
@@ -1325,7 +1465,7 @@
                 formatLabel: 'Match Pitch',
                 environment: 'LED Stadium Floodlights',
                 dimensions: 'Pro Pitch',
-                amenities: ['Locker Rooms'],
+                amenities: [],
                 accent: 'from-emerald-600 to-teal-800',
                 badge: 'Available'
             };
@@ -1378,6 +1518,9 @@
             return true;
         }
 
+        // ---------------------------------------------------------------------
+        // C. LIVE DATA LOADING FROM SUPABASE
+        // ---------------------------------------------------------------------
         async function loadPitchesFromDB() {
             const rows = await PitchAPI.getPitches();
             if (rows && rows.length > 0) {
@@ -1419,6 +1562,9 @@
             renderTimeSlotsGrid();
         }
 
+        // ---------------------------------------------------------------------
+        // D. RENDERING UI
+        // ---------------------------------------------------------------------
         function renderSyncBadge() {
             const el = document.getElementById('live-sync-status');
             if (!el) return;
@@ -1490,7 +1636,7 @@
                                         <span class="font-display font-extrabold text-base text-emerald-700">${formatEGP(PREPAYMENT_EGP)}</span>
                                     </div>
                                 </div>
-                                <button onclick="selectPitchAndScroll('${pitch.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <button onclick="selectPitchAndScroll('${pitch.id}')" class="min-h-[44px] inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                                     <span>${tr('Check Live Slots')}</span>
                                     <i data-lucide="${currentLang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -1559,6 +1705,7 @@
             const pitch = getPitchById(state.selectedPitchId);
 
             grid.innerHTML = HOURS.map((hour) => {
+                const lockRow = state.lockDetailsByHalfSlot.get(hour) || state.lockDetailsByHalfSlot.get(hour + 0.5);
                 const free = freePitches(hour).length;
                 const available = free > 0;
                 const isSelected = state.selectedHour === hour;
@@ -1683,6 +1830,9 @@
             document.getElementById('split-per-player').innerHTML = `${formatEGP(perPlayer)} <span class="text-xs font-normal text-slate-400">/ player</span>`;
         }
 
+        // ---------------------------------------------------------------------
+        // E. INTERACTIVE HANDLERS
+        // ---------------------------------------------------------------------
         function filterPitchCards(format) {
             document.querySelectorAll('.filter-pill').forEach((btn) => {
                 if (btn.dataset.filter === format) {
@@ -1786,6 +1936,9 @@
             showToast(firstOpen !== undefined ? `Found open slot at ${formatHour(firstOpen)}!` : 'Showing schedule for selected filters.', 'success');
         }
 
+        // ---------------------------------------------------------------------
+        // F. CHECKOUT & CONFIRMATION FLOW (ATOMIC SUPABASE RPC)
+        // ---------------------------------------------------------------------
         function openCheckoutModal() {
             if (state.selectedHour === null) return;
             const pitch = getPitchById(state.selectedPitchId);
@@ -1827,6 +1980,7 @@
             const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
             const customerName = document.getElementById('checkout-name').value.trim();
             const phone = document.getElementById('checkout-phone').value.trim();
+            const email = null;
 
             const result = await PitchAPI.createBooking({
                 pitchId: pitch.id,
@@ -1835,7 +1989,7 @@
                 duration: state.duration,
                 name: customerName,
                 phone,
-                email: null,
+                email,
                 extras: addonObjects.map((a) => a.name),
                 total,
                 paymentMethod,
@@ -1867,7 +2021,7 @@
                 total,
                 customerName,
                 phone,
-                email: null,
+                email,
                 paymentMethod,
                 status: 'Pending'
             };
@@ -1935,7 +2089,6 @@
                 `Prepayment Due    : ${formatEGP(calculatePrepayment(b.total))}`,
                 `Total Match Cost  : ${formatEGP(b.total)}`,
                 '-----------------------------------------',
-                'Rule: No metal studs allowed on 4G turf.',
                 '========================================='
             ].join('\n');
 
@@ -1949,6 +2102,9 @@
             showToast('Receipt downloaded!', 'success');
         }
 
+        // ---------------------------------------------------------------------
+        // G. MY BOOKINGS DRAWER
+        // ---------------------------------------------------------------------
         function updateBookingsBadge() {
             const activeCount = state.savedPasses.filter((b) => b.status !== 'Cancelled').length;
             document.getElementById('bookings-badge').textContent = activeCount;
@@ -1956,15 +2112,28 @@
 
         async function syncSavedPassesStatusFromDB() {
             if (!db || state.savedPasses.length === 0) return;
-            const updated = await Promise.all(state.savedPasses.map(async (b) => {
-                const { data, error } = await db.rpc('lookup_booking', { p_code: b.passCode });
-                if (error || !data) return b;
-                const nextStatus = data.status === 'cancelled' ? 'Cancelled' : data.status === 'pending' ? 'Pending' : 'Confirmed';
-                return { ...b, status: nextStatus, total: Number(data.total_amount ?? b.total) };
-            }));
-            state.savedPasses = updated;
-            localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
-            updateBookingsBadge();
+            const codes = state.savedPasses.map((b) => b.passCode).filter(Boolean);
+            if (codes.length === 0) return;
+
+            const { data, error } = await db
+                .from('bookings')
+                .select('pass_code, status')
+                .in('pass_code', codes);
+
+            if (!error && Array.isArray(data)) {
+                const statusByCode = new Map(data.map((r) => [r.pass_code, r.status]));
+                let changed = false;
+                state.savedPasses = state.savedPasses.map((b) => {
+                    const remoteStatus = statusByCode.get(b.passCode);
+                    const nextStatus = remoteStatus === 'cancelled' ? 'Cancelled' : (remoteStatus ? 'Confirmed' : b.status);
+                    if (nextStatus !== b.status) changed = true;
+                    return { ...b, status: nextStatus };
+                });
+                if (changed) {
+                    localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
+                    updateBookingsBadge();
+                }
+            }
         }
 
         async function openMyBookings() {
@@ -1997,7 +2166,12 @@
                 return;
             }
 
-            const { data, error } = await db.rpc('lookup_booking', { p_code: code });
+            const { data, error } = await db
+                .from('bookings')
+                .select('id, pass_code, pitch_id, booking_date, start_hour, duration_hours, customer_name, extras, total_amount, payment_method, status')
+                .eq('pass_code', code)
+                .maybeSingle();
+
             if (error || !data) {
                 showToast(`No booking found for ${code}`, 'info');
                 return;
@@ -2005,6 +2179,7 @@
 
             const pitch = getPitchById(data.pitch_id);
             const mapped = {
+                bookingId: data.id,
                 passCode: data.pass_code,
                 pitchId: data.pitch_id,
                 pitchName: pitch.name,
@@ -2015,8 +2190,9 @@
                 duration: Number(data.duration_hours),
                 addons: Array.isArray(data.extras) ? data.extras : [],
                 total: Number(data.total_amount),
+                customerName: data.customer_name,
                 paymentMethod: data.payment_method,
-                status: data.status === 'cancelled' ? 'Cancelled' : data.status === 'pending' ? 'Pending' : 'Confirmed'
+                status: data.status === 'cancelled' ? 'Cancelled' : 'Confirmed'
             };
             savePassLocally(mapped);
             renderMyBookingsList(mapped.passCode);
@@ -2058,7 +2234,7 @@
 
                         <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                             <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(calculatePrepayment(b.total))} prepay <span class="text-xs font-normal text-slate-500">(${formatEGP(b.total)} total)</span></span>
-                            <button type="button" data-copy-code="${String(b.passCode).replace(/"/g, '&quot;')}" onclick="copyTextToClipboard(this.dataset.copyCode)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            <button onclick="copyTextToClipboard('${b.passCode}')" class="min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer">
                                 <i data-lucide="copy" class="w-3 h-3"></i> Copy Pass
                             </button>
                         </div>
@@ -2068,6 +2244,9 @@
             lucide.createIcons();
         }
 
+        // ---------------------------------------------------------------------
+        // H. STAFF / ADMIN DASHBOARD (SUPABASE AUTH + SLOT_LOCKS + BOOKINGS)
+        // ---------------------------------------------------------------------
         async function toggleAdminMode() {
             state.isAdminMode = !state.isAdminMode;
             const publicView = document.getElementById('public-view');
@@ -2170,7 +2349,7 @@
         }
 
         async function renderAdminPanel() {
-            if (!state.staffAuthenticated || !db) return;
+            if (!state.staffAuthenticated) return;
 
             const pitchId = document.getElementById('admin-pitch-select').value;
             const dateIso = document.getElementById('admin-date-select').value;
@@ -2198,7 +2377,9 @@
 
             const grid = document.getElementById('admin-slots-grid');
             grid.innerHTML = HOURS.map((hour) => {
-                const lock = lockMap.get(hour) || lockMap.get(hour + 0.5);
+                const lockA = lockMap.get(hour);
+                const lockB = lockMap.get(hour + 0.5);
+                const lock = lockA || lockB;
 
                 if (!lock && hasPassed(dateIso, hour)) {
                     return `<div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400"><span class="font-bold text-sm">${formatHour(hour)}</span><span class="block text-[11px] mt-1">Time passed</span></div>`;
@@ -2247,7 +2428,6 @@
             } else {
                 bookingsList.innerHTML = otherBookings.map((b) => {
                     const isCancelled = b.status === 'cancelled';
-                    const safeId = String(b.id).replace(/"/g, '&quot;');
                     return `
                         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
                             <div>
@@ -2260,7 +2440,8 @@
                             </div>
                             <div class="text-right">
                                 <span class="font-display font-extrabold text-sm text-slate-900 block">${formatEGP(b.total_amount)}</span>
-                                ${!isCancelled ? `<button type="button" data-booking-id="${safeId}" onclick="handleStaffCancelBooking(this.dataset.bookingId)" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer mt-1">Cancel</button>` : ''}
+                                ${b.status === 'pending' ? `<button onclick="confirmPayment('${b.id}')" class="min-h-[44px] inline-flex items-center justify-center block text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer mt-1">Confirm payment</button>` : ''}
+                                ${!isCancelled ? `<button onclick="handleStaffCancelBooking('${b.id}')" class="min-h-[44px] inline-flex items-center justify-center text-[11px] font-bold text-rose-600 hover:underline cursor-pointer mt-1">Cancel</button>` : ''}
                             </div>
                         </div>
                     `;
@@ -2272,8 +2453,7 @@
         }
 
         async function renderPendingList() {
-            if (!db) return;
-            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const { data, error } = await db.from('bookings').select('*').eq('status', 'pending').order('created_at', { ascending: true });
             const rows = error ? [] : (data || []);
             document.getElementById('admin-pending-count').textContent = rows.length;
@@ -2285,7 +2465,6 @@
             list.innerHTML = rows.map((b) => {
                 const day = DATES.find((d) => d.iso === b.booking_date);
                 const left = Math.round((new Date(b.created_at).getTime() + 3600000 - Date.now()) / 60000);
-                const safeId = esc(b.id);
                 return `
                     <div class="p-3 rounded-xl border border-amber-300 bg-white">
                         <div class="flex items-center justify-between gap-2">
@@ -2297,19 +2476,12 @@
                         <div class="flex items-center justify-between mt-2">
                             <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(b.total_amount)}</span>
                             <div class="flex items-center gap-3">
-                                <button type="button" data-booking-id="${safeId}" onclick="confirmPayment(this.dataset.bookingId)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
-                                <button type="button" data-booking-id="${safeId}" onclick="handleStaffCancelBooking(this.dataset.bookingId)" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Cancel</button>
+                                <button onclick="confirmPayment('${esc(b.id)}')" class="min-h-[44px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
+                                <button onclick="handleStaffCancelBooking('${esc(b.id)}')" class="min-h-[44px] inline-flex items-center justify-center text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Cancel</button>
                             </div>
                         </div>
                     </div>`;
             }).join('');
-        }
-
-        async function confirmPayment(id) {
-            if (!db) return;
-            const { data, error } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', id).eq('status', 'pending').select('id');
-            showToast(error || !data?.length ? 'Could not confirm this booking.' : 'Payment confirmed.', error || !data?.length ? 'info' : 'success');
-            await renderAdminPanel();
         }
 
         async function toggleMaintenanceHour(pitchId, dateIso, hour, shouldBlock) {
@@ -2389,6 +2561,9 @@
             await renderAdminPanel();
         }
 
+        // ---------------------------------------------------------------------
+        // I. FAQ, TOASTS & BOOTSTRAP
+        // ---------------------------------------------------------------------
         function toggleFaq(btn) {
             const answer = btn.nextElementSibling;
             const icon = btn.querySelector('svg');
@@ -2405,9 +2580,8 @@
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold animate-fade-up ${bgClass}`;
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-amber-400'} shrink-0"></span>
-                <span></span>
+                <span>${message}</span>
             `;
-            toast.lastElementChild.textContent = String(message ?? '');
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
@@ -2416,140 +2590,8 @@
             }, 3400);
         }
 
-        Object.assign(AR_TEXT, {
-            'Today': 'اليوم', 'Tomorrow': 'غداً', 'OPEN': 'متاح', 'Booked': 'محجوز', 'Maintenance': 'صيانة',
-            '100 EGP prepay': 'مقدم 100 جنيه', 'Venue Rules': 'قوانين الملعب', 'Refund Policy': 'سياسة الاسترداد',
-            'Staff Portal': 'دخول الإدارة', 'Allowed Footwear:': 'الأحذية المسموحة:', 'Arrival Window:': 'موعد الحضور:',
-            'Metal/screw-in studs are strictly prohibited.': 'الأحذية ذات المسامير المعدنية ممنوعة تماماً.',
-            'AG (Artificial Ground), TF (Turf), or molded FG rubber studs only.': 'أحذية النجيل الصناعي (AG أو TF) أو FG بمسامير مطاطية فقط.',
-            'Please check in at reception 15 minutes before kick-off with your booking pass code.': 'يرجى الحضور للاستقبال قبل المباراة بـ15 دقيقة ومعك كود الحجز.',
-            'Awaiting Payment': 'بانتظار الدفع', 'No bookings are waiting for payment.': 'لا توجد حجوزات بانتظار الدفع.',
-            'No confirmed or cancelled reservations for this date.': 'لا توجد حجوزات مؤكدة أو ملغية في هذا اليوم.',
-            'Releasing soon': 'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.': 'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.',
-            'Fully booked': 'محجوز بالكامل', 'Time passed': 'انتهى الوقت', 'Not enough time': 'الوقت لا يكفي',
-            'Send payment by InstaPay or wallet to:': 'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:',
-            'Account name:': 'اسم صاحب الحساب:',
-            'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.': 'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.',
-            'VENUE OPERATIONS CONSOLE': 'لوحة تشغيل الملعب', 'Staff Authentication': 'دخول الموظفين',
-            'Use your staff email and password.': 'استخدم بريد وكلمة مرور الموظف.', 'Staff Email': 'البريد الإلكتروني',
-            'Password': 'كلمة المرور', 'Sign In to Staff Console': 'تسجيل الدخول',
-            'Sign in with your staff account to manage blocks, walk-ins, and reservations.': 'سجّل الدخول لإدارة الحجوزات والإغلاقات.',
-            'Selected Date Revenue': 'إيراد اليوم المحدد', 'Confirmed and walk-in only': 'المؤكد والمباشر فقط',
-            'Active Reservations': 'الحجوزات النشطة', 'On selected date': 'في اليوم المحدد',
-            'Pitch Slot Locks': 'نسبة الإشغال', 'For selected pitch & date': 'للملعب واليوم المحدد',
-            'Blocked / Maintenance': 'مغلق / صيانة', 'Half-hour maintenance locks': 'أنصاف ساعات الصيانة',
-            'Master Pitch Slot Control': 'التحكم في المواعيد',
-            'Click an open hour to block for maintenance, or click a maintenance block to reopen it.': 'اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.',
-            'BLOCK': 'إغلاق', 'Click to block': 'اضغط للإغلاق', 'BOOKED': 'محجوز', 'Reserved': 'محجوز',
-            'Maintenance block (Reopen)': 'صيانة (إعادة فتح)', 'Register Walk-In / Phone Booking': 'تسجيل حجز مباشر أو هاتفي',
-            'Reserves the slot on the public schedule right away.': 'يحجز الموعد فوراً في الجدول.',
-            'Pitch': 'الملعب', 'Available Time': 'الوقت المتاح', 'No open slots': 'لا توجد مواعيد',
-            'Customer / Team Name': 'اسم العميل أو الفريق', '+ Lock Walk-In Slot': '+ حجز الموعد',
-            'Confirmed & Cancelled Reservations': 'حجوزات اليوم المحدد',
-            'pending': 'معلق', 'confirmed': 'مؤكد', 'cancelled': 'ملغي', 'walk_in': 'مباشر',
-            'Pending': 'معلق', 'Confirmed': 'مؤكد', 'Cancelled': 'ملغي',
-            'Confirm payment': 'تأكيد الدفع', 'Cancel': 'إلغاء',
-            'Pitch:': 'الملعب:', 'Date & Time:': 'التاريخ والوقت:', 'Organizer:': 'المنظم:',
-            'Prepayment:': 'المقدم:', 'Total Match Cost:': 'الإجمالي:', 'Copy Pass': 'نسخ الكود',
-            'No Saved Passes Yet': 'لا توجد حجوزات محفوظة',
-            'Complete a booking or enter a pass code above.': 'أكمل حجزاً أو أدخل كود الحجز بالأعلى.',
-            'Signed in to Staff Console.': 'تم تسجيل الدخول.', 'Signed out of Staff Console.': 'تم تسجيل الخروج.',
-            'Booking cancelled and slot lock released.': 'تم إلغاء الحجز وفتح الموعد.',
-            'Payment confirmed.': 'تم تأكيد الدفع.', 'Could not confirm this booking.': 'تعذر تأكيد الحجز.',
-            'Receipt downloaded!': 'تم تحميل الإيصال.', 'No open slot selected.': 'لم يتم اختيار موعد.',
-            'Showing schedule for selected filters.': 'عرض المواعيد حسب اختيارك.',
-            'That time slot was just booked by another player. Please pick another time.': 'تم حجز هذا الموعد للتو، اختر موعداً آخر.',
-            'You already have 3 bookings awaiting payment.': 'لديك 3 حجوزات في انتظار الدفع.',
-            'Please enter a valid phone number.': 'أدخل رقم هاتف صحيح.',
-            'That time is outside the booking window.': 'هذا الموعد خارج فترة الحجز.',
-            'Too many bookings right now. Please try again in a few minutes.': 'يوجد ضغط على الحجز، حاول بعد دقائق.',
-            'Live availability': 'المواعيد مباشرة', '5v5 • 4G Turf': 'خماسي • عشب 4G', 'Paid in full': 'مدفوع بالكامل'
-        });
-
-        window.arPattern = (raw) => {
-            const t = raw.replace(/\s+/g, ' ');
-            if (AR_TEXT[t]) return AR_TEXT[t];
-            const rules = [
-                [/^Releases in (\d+) min$/, 'يُلغى بعد $1 دقيقة'],
-                [/^Signed in as (.*)/, 'مسجل الدخول: $1'],
-                [/^\+ Match Ball$/, '+ كرة مباراة'],
-                [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
-                [/^\+ Water Pack.*/, '+ عبوات مياه'],
-                [/^\+ Match Referee$/, '+ حكم مباراة'],
-                [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + { One: 'الأول', Two: 'الثاني', Three: 'الثالث' }[n]],
-                [/^(.*) \((Off-)?Peak\)$/, '$1'],
-                [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
-                [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Match Ball', 'كرة').replace('Team Bibs (10x)', 'أطقم').replace('Water Pack (10x)', 'مياه').replace('Match Referee', 'حكم')],
-                [/^(.*) \(100 EGP Prepayment.*\)$/, '$1 (إنستا باي / محفظة)'],
-                [/^(.*) \(Full Payment\)$/, '$1 (دفع كامل)'],
-                [/^(.*) prepay$/, 'المقدم $1'],
-                [/^\((.*) total\)$/, '(الإجمالي $1)'],
-                [/^Found open slot at (.*)!$/, 'يوجد موعد متاح $1'],
-                [/^(?:Loaded|Found) pass (.*)/, 'تم العثور على الحجز $1'],
-                [/^No booking found for (.*)/, 'لا يوجد حجز بالكود $1'],
-                [/^Blocked (.*) for maintenance\.$/, 'تم إغلاق $1 للصيانة'],
-                [/^Reopened (.*)\.$/, 'تم فتح $1'],
-                [/^Walk-in booked \((.*)\) at (.*)!$/, 'تم الحجز $1 الساعة $2'],
-                [/^Copied "(.*)" to clipboard!$/, 'تم نسخ $1']
-            ];
-            const hit = rules.find(([r]) => r.test(t));
-            return hit ? t.replace(hit[0], hit[1]) : null;
-        };
-
-        (() => {
-            const pad = (n) => String(n).padStart(2, '0');
-            const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-            DATES.forEach((day, i) => {
-                const d = new Date(Date.now() - 4 * 3600000);
-                d.setDate(d.getDate() + i);
-                day.iso = localIso(d);
-            });
-            state.selectedDateIso = DATES[0].iso;
-
-            const baseAvailable = isSlotRangeAvailable;
-            isSlotRangeAvailable = (hour, duration) => {
-                const passed = hasPassed(state.selectedDateIso, Number(hour));
-                return !passed && baseAvailable(hour, duration);
-            };
-
-            const baseRange = formatTimeRange;
-            formatTimeRange = (s, d) => baseRange(s, d).replace('– 24:', '– 00:');
-
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            let node;
-            while ((node = walker.nextNode())) {
-                if (node.parentElement.tagName !== 'SCRIPT') {
-                    node.nodeValue = node.nodeValue.replace(/Il Capitano/g, 'Il Capitano');
-                }
-            }
-            AR_TEXT['Il Capitano Sports Complex'] = 'مجمع إل كابيتانو الرياضي';
-
-            const faqAr = [
-                'الإلغاء مجاني حتى 12 ساعة قبل المباراة. تواصل مع الملعب ومعك كود الحجز للإلغاء أو تغيير الموعد. الإلغاء المتأخر يُفقدك المقدم ما لم يُحجز الموعد مرة أخرى.',
-                'نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية.',
-                'نعم. اختر مقدم 100 جنيه وادفع الباقي في الاستقبال قبل المباراة.',
-                'يمكنك إضافة الكرة والأطقم والمياه والحكم أثناء الحجز، أو استئجارها من الاستقبال حسب المتاح.'
-            ];
-            document.querySelectorAll('.faq-answer').forEach((el, i) => {
-                const en = el.textContent.trim().replace(/\s+/g, ' ');
-                el.textContent = en;
-                AR_TEXT[en] = faqAr[i];
-            });
-
-            const ph = {
-                'e.g., Rovers FC': 'مثال: فريق النجوم',
-                'e.g., Karim Mohamed': 'مثال: كريم محمد',
-                'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز'
-            };
-            new MutationObserver(() => {
-                document.querySelectorAll('input[placeholder]').forEach((el) => {
-                    el.dataset.en = el.dataset.en || el.placeholder;
-                    el.placeholder = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
-                });
-            }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-        })();
-
         window.addEventListener('DOMContentLoaded', async () => {
+            // Always start a new visit as a regular member; clear any prior staff session
             state.isAdminMode = false;
             state.staffAuthenticated = false;
             if (db) {
@@ -2595,68 +2637,209 @@
             applyLanguageToDOM();
             lucide.createIcons();
         });
-
-        setInterval(() => {
-            if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel();
-        }, 60000);
     </script>
+<!-- Il Capitano fixes: paste this whole block just before </body>, AFTER your main <script> -->
+<script>
+(() => {
+    const esc = (v) => typeof v === 'string'
+        ? v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : v;
 
-    <script>
-    // Extras merged from the live index.html
-    (() => {
-        const esc = (v) => typeof v === 'string'
-            ? v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : v;
+    // 1. Prices: plain text (no more visible <span> tags), kept left-to-right in Arabic
+    formatEGP = (amount) => {
+        const n = Number(amount || 0);
+        const value = Number.isInteger(n) ? String(n) : n.toFixed(2);
+        return currentLang === 'ar' ? `\u2067${value} جنيه\u2069` : `\u2066${value} EGP\u2069`;
+    };
 
-        // Escape customer-typed text before it is rendered as HTML
-        const baseBookings = PitchAPI.getBookingsForDate;
-        PitchAPI.getBookingsForDate = async (date) => (await baseBookings.call(PitchAPI, date)).map((b) => ({
-            ...b,
-            customer_name: esc(b.customer_name),
-            customer_phone: esc(b.customer_phone),
-            pass_code: esc(b.pass_code),
-            status: esc(b.status)
+    // 2. Dates: use the local calendar day, not UTC
+    const pad = (n) => String(n).padStart(2, '0');
+    const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    DATES.forEach((day, i) => {
+        const d = new Date(Date.now() - 4 * 3600000);
+        d.setDate(d.getDate() + i);
+        day.iso = localIso(d);
+    });
+    state.selectedDateIso = DATES[0].iso;
+
+    // 3. Players can't pick a kick-off time that has already passed
+    const baseAvailable = isSlotRangeAvailable;
+    isSlotRangeAvailable = (hour, duration) => {
+        const passed = hasPassed(state.selectedDateIso, Number(hour));
+        return !passed && baseAvailable(hour, duration);
+    };
+
+    // 4. Show midnight as 00:00 instead of 24:00
+    const baseRange = formatTimeRange;
+    formatTimeRange = (s, d) => baseRange(s, d).replace('– 24:', '– 00:');
+
+    // 5. Security: stop customer-typed text from running as code
+    const baseBookings = PitchAPI.getBookingsForDate;
+    PitchAPI.getBookingsForDate = async (date) => (await baseBookings(date)).map((b) => ({
+        ...b,
+        customer_name: esc(b.customer_name),
+        customer_phone: esc(b.customer_phone),
+        pass_code: esc(b.pass_code),
+        status: esc(b.status)
+    }));
+    const baseSlots = PitchAPI.getUnavailableSlots;
+    PitchAPI.getUnavailableSlots = async (p, d) =>
+        (await baseSlots(p, d)).map((r) => ({ ...r, note: esc(r.note) }));
+    const baseConfirm = showConfirmationModal;
+    showConfirmationModal = (b) => baseConfirm({
+        ...b, customerName: esc(b.customerName), paymentMethod: esc(b.paymentMethod)
+    });
+    const baseList = renderMyBookingsList;
+    renderMyBookingsList = (code) => {
+        const original = state.savedPasses;
+        state.savedPasses = original.map((b) => ({ ...b, addons: (b.addons || []).map(esc) }));
+        try { baseList(code); } finally { state.savedPasses = original; }
+    };
+    const baseToast = showToast;
+    showToast = (message, type) => baseToast(esc(message), type);
+
+    // 6. Copy: correct deposit and cancellation answers, one brand name
+    const answers = document.querySelectorAll('.faq-answer');
+    if (answers[0]) answers[0].textContent = 'Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.';
+    if (answers[2]) answers[2].textContent = 'Yes. Choose a 100 EGP prepayment at checkout, and pay the remaining balance at reception before kick-off.';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        if (node.parentElement.tagName !== 'SCRIPT') {
+            node.nodeValue = node.nodeValue.replace(/ArenaPitch/g, 'Il Capitano');
+        }
+    }
+    AR_TEXT['Il Capitano Sports Complex'] = 'مجمع إل كابيتانو الرياضي';
+})();
+</script>
+
+<!-- Paste just before </body>, after the earlier fixes block -->
+<script>
+(() => {
+    const label = (s) => s === 'cancelled' ? 'Cancelled' : s === 'pending' ? 'Pending' : 'Confirmed';
+    const find = async (code) => {
+        const { data, error } = await db.rpc('lookup_booking', { p_code: code });
+        if (error) throw error;
+        return data;
+    };
+
+    syncSavedPassesStatusFromDB = async () => {
+        if (!db) return;
+        const updated = await Promise.all(state.savedPasses.map(async (b) => {
+            const row = await find(b.passCode).catch(() => null);
+            return row ? { ...b, status: label(row.status), total: Number(row.total_amount) } : b;
         }));
-        const baseSlots = PitchAPI.getUnavailableSlots;
-        PitchAPI.getUnavailableSlots = async (p, d) =>
-            (await baseSlots.call(PitchAPI, p, d)).map((r) => ({ ...r, note: esc(r.note) }));
-        const baseConfirm = showConfirmationModal;
-        showConfirmationModal = (b) => baseConfirm({
-            ...b, customerName: esc(b.customerName), paymentMethod: esc(b.paymentMethod)
-        });
-        const baseList = renderMyBookingsList;
-        renderMyBookingsList = (code) => {
-            const original = state.savedPasses;
-            state.savedPasses = original.map((b) => ({ ...b, addons: (b.addons || []).map(esc) }));
-            try { baseList(code); } finally { state.savedPasses = original; }
-        };
-    })();
+        const byCode = new Map(updated.map((b) => [b.passCode, b]));
+        state.savedPasses = state.savedPasses.map((b) => byCode.get(b.passCode) || b);
+        localStorage.setItem(LOCAL_PASS_STORAGE_KEY, JSON.stringify(state.savedPasses));
+        updateBookingsBadge();
+    };
 
-    // Arabic: day and month names, player counts, remaining-at-pitch text
-    (() => {
-        const words = { Today:'اليوم', Tomorrow:'غداً', Sat:'السبت', Sun:'الأحد', Mon:'الاثنين', Tue:'الثلاثاء', Wed:'الأربعاء', Thu:'الخميس', Fri:'الجمعة',
-            Jan:'يناير', Feb:'فبراير', Mar:'مارس', Apr:'أبريل', May:'مايو', Jun:'يونيو', Jul:'يوليو', Aug:'أغسطس', Sep:'سبتمبر', Oct:'أكتوبر', Nov:'نوفمبر', Dec:'ديسمبر' };
-        const translate = (t) => AR_TEXT[t]
-            || (/^(Today|Tomorrow|Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(t) ? t.replace(/[A-Za-z]+/g, (w) => words[w] || w) : null)
-            || (/^\d+ players$/.test(t) ? t.replace('players', 'لاعبين') : null)
-            || window.arPattern?.(t)
-            || (t === '/ player' ? '/ لاعب' : null)
-            || (t.endsWith(' remaining at pitch') ? 'الباقي في الملعب: ' + t.replace(' remaining at pitch', '') : null);
-        const run = () => {
-            if (currentLang !== 'ar') return;
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            let n;
-            while ((n = walker.nextNode())) {
-                if (n.parentElement.tagName === 'SCRIPT') continue;
-                const t = n.nodeValue.trim();
-                const out = t && translate(t);
-                if (out && out !== t) {
-                    n._origText = n._origText || n.nodeValue;
-                    n.nodeValue = n.nodeValue.replace(t, out);
-                }
+    handlePassCodeLookup = async (e) => {
+        e.preventDefault();
+        const code = document.getElementById('pass-code-lookup-input').value.trim().toUpperCase();
+        if (!code || !db) return;
+        const row = await find(code).catch(() => null);
+        if (!row) return showToast(`No booking found for ${code}`, 'info');
+        const pitch = getPitchById(row.pitch_id);
+        savePassLocally({
+            passCode: row.pass_code, pitchId: row.pitch_id,
+            pitchName: pitch.name, format: pitch.format,
+            dateIso: row.booking_date, dateLabel: row.booking_date,
+            startHour: Number(row.start_hour), duration: Number(row.duration_hours),
+            addons: row.extras || [], total: Number(row.total_amount),
+            paymentMethod: row.payment_method, status: label(row.status)
+        });
+        renderMyBookingsList(row.pass_code);
+        showToast(`Loaded pass ${code}`, 'success');
+    };
+})();
+</script>
+
+<script>
+async function confirmPayment(id) {
+    const { data, error } = await db.from('bookings').update({ status: 'confirmed' }).eq('id', id).eq('status', 'pending').select('id');
+    showToast(error || !data?.length ? 'Could not confirm this booking.' : 'Payment confirmed.', error || !data?.length ? 'info' : 'success');
+    await renderAdminPanel();
+}
+Object.assign(AR_TEXT, {
+  'Today':'اليوم','Tomorrow':'غداً','OPEN':'متاح','Booked':'محجوز','Maintenance':'صيانة','100 EGP prepay':'مقدم 100 جنيه',
+  'Venue Rules':'قوانين الملعب','Refund Policy':'سياسة الاسترداد','Staff Portal':'دخول الإدارة','Allowed Footwear:':'الأحذية المسموحة:',
+  'Arrival Window:':'موعد الحضور:','Weather Guarantee:':'ضمان الطقس:','Metal/screw-in studs are strictly prohibited.':'الأحذية ذات المسامير المعدنية ممنوعة تماماً.',
+  'AG (Artificial Ground), TF (Turf), or molded FG rubber studs only.':'أحذية النجيل الصناعي (AG أو TF) أو FG بمسامير مطاطية فقط.',
+  'Please check in at reception 15 minutes before kick-off with your booking pass code.':'يرجى الحضور للاستقبال قبل المباراة بـ15 دقيقة ومعك كود الحجز.',
+  'In case of severe lightning or unplayable storm conditions, bookings receive an instant 100% reschedule credit.':'في حالة البرق أو العواصف يحق لك إعادة جدولة الحجز بكامل قيمته.'
+});
+</script>
+<script>
+Object.assign(AR_TEXT, { 'Awaiting Payment':'بانتظار الدفع', 'No bookings are waiting for payment.':'لا توجد حجوزات بانتظار الدفع.', 'No confirmed or cancelled reservations for this date.':'لا توجد حجوزات مؤكدة أو ملغية في هذا اليوم.', 'Releasing soon':'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
+ 'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.':'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.' });
+</script>
+<script>
+Object.assign(AR_TEXT, {"I agree to Il Capitano venue rules: 15-minute early arrival and the 12-hour cancellation policy.": "أوافق على قوانين إل كابيتانو: الحضور قبل 15 دقيقة وسياسة الإلغاء قبل 12 ساعة.", "VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "Confirmed & Cancelled Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
+window.arPattern = (raw) => {
+    const t = raw.replace(/\s+/g, ' ');
+    if (AR_TEXT[t]) return AR_TEXT[t];
+    const rules = [
+        [/^Releases in (\d+) min$/, 'يُلغى بعد $1 دقيقة'],
+        [/^Signed in as (.*)/, 'مسجل الدخول: $1'], [/^\+ Match Ball$/, '+ كرة مباراة'], [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
+        [/^\+ Water Pack.*/, '+ عبوات مياه'], [/^\+ Match Referee$/, '+ حكم مباراة'],
+        [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + { One: 'الأول', Two: 'الثاني', Three: 'الثالث' }[n]],
+        [/^(.*) \((Off-)?Peak\)$/, '$1'], [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
+        [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Match Ball', 'كرة').replace('Team Bibs (10x)', 'أطقم').replace('Water Pack (10x)', 'مياه').replace('Match Referee', 'حكم')],
+        [/^(.*) \(100 EGP Prepayment.*\)$/, '$1 (إنستا باي / محفظة)'], [/^(.*) \(Full Payment\)$/, '$1 (دفع كامل)'],
+        [/^(.*) prepay$/, 'المقدم $1'], [/^\((.*) total\)$/, '(الإجمالي $1)'],
+        [/^Found open slot at (.*)!$/, 'يوجد موعد متاح $1'], [/^(?:Loaded|Found) pass (.*)/, 'تم العثور على الحجز $1'],
+        [/^No booking found for (.*)/, 'لا يوجد حجز بالكود $1'], [/^Blocked (.*) for maintenance\.$/, 'تم إغلاق $1 للصيانة'],
+        [/^Reopened (.*)\.$/, 'تم فتح $1'], [/^Walk-in booked \((.*)\) at (.*)!$/, 'تم الحجز $1 الساعة $2'], [/^Copied "(.*)" to clipboard!$/, 'تم نسخ $1']
+    ];
+    const hit = rules.find(([r]) => r.test(t));
+    return hit ? t.replace(hit[0], hit[1]) : null;
+};
+(() => {
+    const ph = { 'e.g., Rovers FC': 'مثال: فريق النجوم', 'e.g., Karim Mohamed': 'مثال: كريم محمد', 'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز' };
+    new MutationObserver(() => document.querySelectorAll('input[placeholder]').forEach((el) => {
+        el.dataset.en = el.dataset.en || el.placeholder;
+        el.placeholder = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
+    })).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+<script>
+(() => {
+    const words = { Today:'اليوم', Tomorrow:'غداً', Sat:'السبت', Sun:'الأحد', Mon:'الاثنين', Tue:'الثلاثاء', Wed:'الأربعاء', Thu:'الخميس', Fri:'الجمعة',
+        Jan:'يناير', Feb:'فبراير', Mar:'مارس', Apr:'أبريل', May:'مايو', Jun:'يونيو', Jul:'يوليو', Aug:'أغسطس', Sep:'سبتمبر', Oct:'أكتوبر', Nov:'نوفمبر', Dec:'ديسمبر' };
+    Object.assign(AR_TEXT, { 'Live availability':'المواعيد مباشرة', '5v5 • 4G Turf':'خماسي • عشب 4G', 'Paid in full':'مدفوع بالكامل' });
+    const faq = ['الإلغاء مجاني حتى 12 ساعة قبل المباراة. تواصل مع الملعب ومعك كود الحجز للإلغاء أو تغيير الموعد. الإلغاء المتأخر يُفقدك المقدم ما لم يُحجز الموعد مرة أخرى.',
+        'نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية.',
+        'نعم. اختر مقدم 100 جنيه وادفع الباقي في الاستقبال قبل المباراة.',
+        'يمكنك إضافة الكرة والأطقم والمياه والحكم أثناء الحجز، أو استئجارها من الاستقبال حسب المتاح.'];
+    document.querySelectorAll('.faq-answer').forEach((el, i) => {
+        const en = el.textContent.trim().replace(/\s+/g, ' ');
+        el.textContent = en;
+        AR_TEXT[en] = faq[i];
+    });
+    const translate = (t) => AR_TEXT[t]
+        || (/^(Today|Tomorrow|Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(t) ? t.replace(/[A-Za-z]+/g, (w) => words[w] || w) : null)
+        || (/^\d+ players$/.test(t) ? t.replace('players', 'لاعبين') : null)
+        || window.arPattern?.(t)
+        || (t === '/ player' ? '/ لاعب' : null)
+        || (t.endsWith(' remaining at pitch') ? 'الباقي في الملعب: ' + t.replace(' remaining at pitch', '') : null);
+    const run = () => {
+        if (currentLang !== 'ar') return;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+            if (n.parentElement.tagName === 'SCRIPT') continue;
+            const t = n.nodeValue.trim();
+            const out = t && translate(t);
+            if (out && out !== t) {
+                n._origText = n.nodeValue;
+                n.nodeValue = n.nodeValue.replace(t, out);
             }
-        };
-        new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
-    })();
-    </script>
+        }
+    };
+    new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<script>setInterval(() => { if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel(); }, 60000);</script>
 </body>
 </html>
