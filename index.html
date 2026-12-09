@@ -687,9 +687,18 @@
                             </form>
                         </div>
 
+                        <!-- Awaiting payment -->
+                        <div class="bg-amber-50 rounded-2xl p-6 border-2 border-amber-300 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-display font-bold text-lg text-slate-900">Awaiting Payment</h2>
+                                <span id="admin-pending-count" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500 text-white">0</span>
+                            </div>
+                            <div id="admin-pending-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+                        </div>
+
                         <!-- Master Booking Feed -->
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                            <h2 class="font-display font-bold text-lg text-slate-900 mb-3">Reservations for Selected Date</h2>
+                            <h2 class="font-display font-bold text-lg text-slate-900 mb-3">Confirmed & Cancelled Reservations</h2>
                             <div id="admin-bookings-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                                 <!-- Populated via JS -->
                             </div>
@@ -2419,10 +2428,11 @@
             }).join('');
 
             const bookingsList = document.getElementById('admin-bookings-list');
-            if (dayBookings.length === 0) {
-                bookingsList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No reservations recorded for this date.</p>`;
+            const otherBookings = dayBookings.filter((b) => b.status !== 'pending');
+            if (otherBookings.length === 0) {
+                bookingsList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No confirmed or cancelled reservations for this date.</p>`;
             } else {
-                bookingsList.innerHTML = dayBookings.map((b) => {
+                bookingsList.innerHTML = otherBookings.map((b) => {
                     const isCancelled = b.status === 'cancelled';
                     return `
                         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
@@ -2444,7 +2454,40 @@
                 }).join('');
             }
 
+            await renderPendingList();
             lucide.createIcons();
+        }
+
+        async function renderPendingList() {
+            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const { data, error } = await db.from('bookings').select('*').eq('status', 'pending').order('created_at', { ascending: true });
+            const rows = error ? [] : (data || []);
+            document.getElementById('admin-pending-count').textContent = rows.length;
+            const list = document.getElementById('admin-pending-list');
+            if (rows.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-600 py-3 text-center">No bookings are waiting for payment.</p>';
+                return;
+            }
+            list.innerHTML = rows.map((b) => {
+                const day = DATES.find((d) => d.iso === b.booking_date);
+                const left = Math.round((new Date(b.created_at).getTime() + 3600000 - Date.now()) / 60000);
+                return `
+                    <div class="p-3 rounded-xl border border-amber-300 bg-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-bold text-xs text-slate-900">${esc(b.pass_code)}</span>
+                            <span class="text-[11px] font-bold text-amber-700">${left > 0 ? `Releases in ${left} min` : 'Releasing soon'}</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mt-1">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
+                        <div class="text-[11px] text-slate-600">${day ? day.fullLabel : esc(b.booking_date)} • ${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))} • ${getPitchById(b.pitch_id).name}</div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(b.total_amount)}</span>
+                            <div class="flex items-center gap-3">
+                                <button onclick="confirmPayment('${esc(b.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
+                                <button onclick="handleStaffCancelBooking('${esc(b.id)}')" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Cancel</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
         }
 
         async function toggleMaintenanceHour(pitchId, dateIso, hour, shouldBlock) {
@@ -2734,15 +2777,16 @@ Object.assign(AR_TEXT, {
 });
 </script>
 <script>
-Object.assign(AR_TEXT, { 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
+Object.assign(AR_TEXT, { 'Awaiting Payment':'بانتظار الدفع', 'No bookings are waiting for payment.':'لا توجد حجوزات بانتظار الدفع.', 'No confirmed or cancelled reservations for this date.':'لا توجد حجوزات مؤكدة أو ملغية في هذا اليوم.', 'Releasing soon':'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
  'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.':'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.' });
 </script>
 <script>
-Object.assign(AR_TEXT, {"VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "Reservations for Selected Date": "حجوزات اليوم المحدد", "No reservations recorded for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano Sports Complex. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
+Object.assign(AR_TEXT, {"VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "Confirmed & Cancelled Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano Sports Complex. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
 window.arPattern = (raw) => {
     const t = raw.replace(/\s+/g, ' ');
     if (AR_TEXT[t]) return AR_TEXT[t];
     const rules = [
+        [/^Releases in (\d+) min$/, 'يُلغى بعد $1 دقيقة'],
         [/^Signed in as (.*)/, 'مسجل الدخول: $1'], [/^\+ Match Ball$/, '+ كرة مباراة'], [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
         [/^\+ Water Pack.*/, '+ عبوات مياه'], [/^\+ Match Referee$/, '+ حكم مباراة'],
         [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + { One: 'الأول', Two: 'الثاني', Three: 'الثالث' }[n]],
@@ -2802,5 +2846,6 @@ window.arPattern = (raw) => {
     new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
+<script>setInterval(() => { if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel(); }, 60000);</script>
 </body>
 </html>
