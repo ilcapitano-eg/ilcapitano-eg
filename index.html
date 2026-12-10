@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <title>Il Capitano | 5v5 Pitch Reservations</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -2844,7 +2844,9 @@ window.arPattern = (raw) => {
 <script>setInterval(() => { if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel(); }, 60000);</script>
 <!-- Mobile upgrades: tap-friendly CSS, sticky booking bar, staff tap-to-call, optional directions button -->
 <style>
-    html { -webkit-tap-highlight-color: transparent; }
+    html { -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    body { overflow-x: clip; max-width: 100%; }
+    #toast-container { max-width: min(24rem, 100vw); }
     button, a, select, label, summary { touch-action: manipulation; }
     button:active:not(:disabled) { transform: scale(.97); }
     section[id] { scroll-margin-top: 7.5rem; }
