@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <title>Il Capitano | 5v5 Pitch Reservations</title>
+    <meta name="description" content="Book 5v5 4G turf pitches in Damietta online. 250 EGP/hr, 100 EGP prepayment.">
+    <meta property="og:title" content="Il Capitano | 5v5 Pitch Reservations">
+    <meta property="og:description" content="Live availability and instant slot hold.">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -3643,6 +3646,184 @@ try { Object.assign(AR_TEXT, {
         'On a computer you can also drag the image here or paste it with Ctrl+V.': 'على الكمبيوتر يمكنك سحب الصورة هنا أو لصقها بـ Ctrl+V.'
     }); } catch (e) {}
     try { lucide.createIcons(); } catch (e) {}
+})();
+</script>
+
+<!-- ===================================================================== -->
+<!-- IL CAPITANO PATCH (merged): keep as the LAST script before </body>    -->
+<!-- ===================================================================== -->
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const ar = () => document.documentElement.lang === 'ar';
+    const toast = (m, t = 'success') => { try { showToast(m, t); } catch (e) {} };
+
+    // ---- CONFIG ----
+    const TURNSTILE_SITEKEY = ''; // fill ONLY after saving turnstile_secret in the vault
+    const CONTACT_WA = '';        // venue WhatsApp, international digits, e.g. '201001234567'
+
+    // Sign out this device only (default signs out every device)
+    if (db) { const so = db.auth.signOut.bind(db.auth); db.auth.signOut = (o) => so(o || { scope: 'local' }); }
+
+    Object.assign(AR_TEXT, {
+        'Il Capitano': 'مجمع إل كابيتانو الرياضي',
+        'Booked Value': 'قيمة الحجوزات', 'Pitch rules': 'قوانين الملعب',
+        'WhatsApp the venue': 'تواصل معنا عبر واتساب',
+        'This account is not staff.': 'هذا الحساب ليس حساب موظف.',
+        'Please complete the human check.': 'أكمل التحقق أولاً.',
+        'Booking is not available. Please contact the venue.': 'الحجز غير متاح. تواصل مع الملعب.'
+    });
+
+    // Arabic-Indic digits -> 0-9 in phone field
+    const ph = $('checkout-phone');
+    ph.addEventListener('input', () => {
+        ph.value = ph.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776);
+    });
+
+    // Rules + contact in "Good to know"
+    const how = [...document.querySelectorAll('#venue-info h4')].find((h) => h.textContent.includes('How booking works'));
+    if (how) {
+        const box = document.createElement('div');
+        box.innerHTML = '<h4 class="font-display font-bold text-slate-900 text-sm mb-2">Pitch rules</h4>' +
+            '<ul class="space-y-1.5 text-sm text-slate-700 mb-4"><li><strong>Allowed Footwear:</strong> <span>AG (Artificial Ground), TF (Turf), or molded FG rubber studs only.</span> <span>Metal/screw-in studs are strictly prohibited.</span></li>' +
+            '<li><strong>Arrival Window:</strong> <span>Please check in at reception 15 minutes before kick-off with your booking pass code.</span></li></ul>' +
+            (CONTACT_WA ? `<a href="https://wa.me/${CONTACT_WA.replace(/\D/g, '')}" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[48px] mb-4 px-5 rounded-xl bg-emerald-600 text-white font-bold text-sm">WhatsApp the venue</a>` : '');
+        how.parentElement.before(box);
+    }
+
+    // Checkout recap follows the chosen payment option
+    const total = () => calculatePitchPrice(getPitchById(state.selectedPitchId), state.selectedHour, state.duration)
+        + state.selectedAddons.reduce((s, id) => s + ADDONS.find((a) => a.id === id).price, 0);
+    const syncPay = () => {
+        if (state.selectedHour === null) return;
+        const full = document.querySelector('input[name="paymentMethod"]:checked')?.value === 'Full Payment';
+        const t = total(), amt = full ? t : calculatePrepayment(t);
+        $('modal-recap-total').textContent = formatEGP(amt);
+        $('modal-recap-subtitle').textContent = ar()
+            ? (full ? 'دفع كامل' : 'المقدم') + ' • الإجمالي ' + formatEGP(t)
+            : (full ? 'Full payment' : 'Prepayment') + ' • Total ' + formatEGP(t);
+        let n = $('pay-amount');
+        if (!n) {
+            n = document.createElement('p'); n.id = 'pay-amount'; n.className = 'font-extrabold text-sm';
+            document.querySelector('#checkout-form p.font-mono').parentElement.children[0].after(n);
+        }
+        n.textContent = (ar() ? 'المبلغ المطلوب تحويله الآن: ' : 'Amount to send now: ') + formatEGP(amt);
+    };
+    const oc = openCheckoutModal;
+    window.openCheckoutModal = function () { oc(); syncPay(); };
+    document.querySelectorAll('input[name="paymentMethod"]').forEach((r) => r.addEventListener('change', syncPay));
+
+    // Human check (only when TURNSTILE_SITEKEY is set)
+    let tsId = null, tsToken = '';
+    if (TURNSTILE_SITEKEY) {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+        s.onload = () => {
+            const d = document.createElement('div'); d.id = 'ts-box';
+            $('checkout-submit-btn').before(d);
+            tsId = turnstile.render(d, { sitekey: TURNSTILE_SITEKEY, callback: (t) => { tsToken = t; }, 'expired-callback': () => { tsToken = ''; } });
+        };
+        document.head.appendChild(s);
+    }
+
+    PitchAPI.createBooking = async (p) => {
+        if (!db) return { ok: false, conflict: false, message: 'Supabase is not configured.' };
+        if (TURNSTILE_SITEKEY && !state.staffAuthenticated && !tsToken) return { ok: false, conflict: false, message: 'Please complete the human check.' };
+        const { data, error } = await db.rpc('create_pitch_booking', {
+            p_pitch_id: p.pitchId, p_booking_date: p.date, p_start_hour: Number(p.startHour),
+            p_duration_hours: Number(p.duration), p_customer_name: p.name.trim(), p_customer_phone: p.phone.trim(),
+            p_customer_email: p.email ? p.email.trim() : null, p_extras: p.extras ?? [], p_total_amount: Number(p.total),
+            p_payment_method: p.paymentMethod, p_status: p.status ?? 'confirmed', p_turnstile_token: tsToken || null
+        });
+        if (TURNSTILE_SITEKEY && tsId !== null) { tsToken = ''; try { turnstile.reset(tsId); } catch (e) {} }
+        if (error) {
+            const conflict = error.message?.includes('SLOT_TAKEN') || error.code === '23505';
+            return { ok: false, conflict, message: conflict ? 'That time slot was just booked by another player. Please pick another time.' : error.message };
+        }
+        return { ok: true, bookingId: data.booking_id, passCode: data.pass_code };
+    };
+
+    // Staff: real staff check, atomic cancel/confirm via RPC
+    const isStaff = async () => { const { data, error } = await db.rpc('is_staff'); return !error && data === true; };
+    const gs = PitchAPI.getStaffSession;
+    PitchAPI.getStaffSession = async () => { const s = await gs(); return s && (await isStaff()) ? s : null; };
+    const si = PitchAPI.signInStaff;
+    PitchAPI.signInStaff = async (e, p) => {
+        const u = await si(e, p);
+        if (!(await isStaff())) { await db.auth.signOut(); throw new Error('This account is not staff.'); }
+        return u;
+    };
+    PitchAPI.cancelBooking = async (id) => {
+        const { error } = await db.rpc('cancel_booking', { p_booking_id: id });
+        if (error) throw new Error(error.message);
+        return { cancelled: true };
+    };
+    window.confirmPayment = async (id) => {
+        let date = null;
+        try { const { data } = await db.from('bookings').select('booking_date').eq('id', id).maybeSingle(); date = data && data.booking_date; } catch (e) {}
+        const { error } = await db.rpc('confirm_payment', { p_booking_id: id });
+        toast(error ? error.message : 'Payment confirmed.', error ? 'info' : 'success');
+        const sel = $('admin-date-select');
+        if (!error && date && sel && sel.value !== date && [...sel.options].some((o) => o.value === date)) {
+            sel.value = date; toast('Showing ' + date + ', where this booking now appears.', 'info');
+        }
+        await renderAdminPanel();
+    };
+
+    // Language is remembered (Arabic browsers start in Arabic)
+    try { const l = localStorage.getItem('ic_lang') || (navigator.language || '').slice(0, 2); if (l === 'ar') currentLang = 'ar'; } catch (e) {}
+    const tl = toggleLanguage;
+    window.toggleLanguage = function () { tl(); try { localStorage.setItem('ic_lang', currentLang); } catch (e) {} };
+
+    // Staff tiles: honest labels and counts
+    document.querySelectorAll('#admin-view span').forEach((s) => { if (s.textContent.trim() === 'Selected Date Revenue') s.textContent = 'Booked Value'; });
+    const prev = window.renderAdminPanel;
+    window.renderAdminPanel = async function () {
+        const r = await prev.apply(this, arguments);
+        try {
+            $('admin-stat-bookings').textContent = (state.adminBookings || []).filter((b) => b.status !== 'cancelled' && b.status !== 'pending').length;
+            const c = $('today-card'); // undo double-escaped names
+            if (c) c.innerHTML = c.innerHTML.replace(/&amp;(amp|lt|gt);/g, '&$1;');
+        } catch (e) {}
+        return r;
+    };
+
+    // Screenshot picker: same types as the checkout one
+    window.pickScreenshotFor = (code) => {
+        const i = document.createElement('input');
+        i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp';
+        i.onchange = async () => {
+            const f = i.files[0]; if (!f) return;
+            toast(ar() ? 'جاري الإرسال...' : 'Sending screenshot...');
+            try { await sendScreenshot(code, f); toast(ar() ? 'تم إرسال الصورة' : 'Screenshot sent to staff!'); }
+            catch (e) { toast(e.message, 'info'); }
+        };
+        i.click();
+    };
+
+    // Walk-ins: choose 1 / 1.5 / 2 hours
+    const wh = $('walkin-hour');
+    if (wh) {
+        const d = document.createElement('div');
+        d.innerHTML = '<label class="block text-xs font-bold text-slate-700 mb-1">Duration</label>' +
+            '<select id="walkin-dur" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"><option value="1">1 Hr</option><option value="1.5">1.5 Hrs</option><option value="2">2 Hrs</option></select>';
+        wh.parentElement.parentElement.after(d);
+    }
+    window.handleWalkInBooking = async (e) => {
+        e.preventDefault();
+        const pitchId = $('walkin-pitch').value, date = $('walkin-date').value, h = $('walkin-hour').value;
+        const name = $('walkin-name').value.trim(), dur = Number($('walkin-dur')?.value || 1);
+        if (!h) { toast('No open slot selected.', 'info'); return; }
+        const hour = Number(h);
+        const res = await PitchAPI.createBooking({
+            pitchId, date, startHour: hour, duration: dur, name: `${name} (Walk-In)`, phone: 'Front Desk', email: null,
+            extras: [], total: calculatePitchPrice(getPitchById(pitchId), hour, dur), paymentMethod: 'Paid at Desk', status: 'walk_in'
+        });
+        if (!res.ok) { toast(res.message, 'info'); return; }
+        $('walkin-name').value = '';
+        toast(`Walk-in booked (${res.passCode}) at ${formatHour(hour)}!`);
+        await populateWalkInHours(); await renderAdminPanel();
+    };
 })();
 </script>
 </body>
