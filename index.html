@@ -2387,7 +2387,7 @@
 
                 if (!lock) {
                     return `
-                        <button onclick="toggleMaintenanceHour('${pitchId}', '${dateIso}', ${hour}, true)" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
+                        <button onclick="openBlockChooser('${pitchId}', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-slate-900">${formatHour(hour)}</span>
                                 <span class="text-[10px] font-bold text-emerald-600 group-hover:hidden">OPEN</span>
@@ -2422,7 +2422,8 @@
             }).join('');
 
             const bookingsList = document.getElementById('admin-bookings-list');
-            const otherBookings = dayBookings.filter((b) => b.status !== 'pending');
+            const otherBookings = dayBookings.filter((b) => b.status !== 'pending')
+                .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
             if (otherBookings.length === 0) {
                 bookingsList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No confirmed or cancelled reservations for this date.</p>`;
             } else {
@@ -2455,7 +2456,7 @@
         async function renderPendingList() {
             const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const { data, error } = await db.from('bookings').select('*').eq('status', 'pending').order('created_at', { ascending: true });
-            const rows = error ? [] : (data || []);
+            const rows = (error ? [] : (data || [])).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
             document.getElementById('admin-pending-count').textContent = rows.length;
             const list = document.getElementById('admin-pending-list');
             if (rows.length === 0) {
@@ -2841,5 +2842,166 @@ window.arPattern = (raw) => {
 })();
 </script>
 <script>setInterval(() => { if (state.isAdminMode && state.staffAuthenticated) renderAdminPanel(); }, 60000);</script>
+<!-- Mobile upgrades: tap-friendly CSS, sticky booking bar, staff tap-to-call, optional directions button -->
+<style>
+    html { -webkit-tap-highlight-color: transparent; }
+    button, a, select, label, summary { touch-action: manipulation; }
+    button:active:not(:disabled) { transform: scale(.97); }
+    section[id] { scroll-margin-top: 7.5rem; }
+    @media (max-width: 640px) {
+        input, select, textarea { font-size: 16px !important; } /* stops iOS zoom-on-focus */
+    }
+    @media (max-width: 1023px) {
+        #toast-container { bottom: 5.5rem; }
+        body.has-book-bar { padding-bottom: 5.5rem; }
+    }
+</style>
+<div id="mobile-book-bar" class="hidden fixed inset-x-0 bottom-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 text-white px-4 pt-3" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
+    <div class="flex items-center gap-3 max-w-xl mx-auto">
+        <div class="min-w-0 flex-1">
+            <div id="mbb-line1" class="text-xs text-slate-400 truncate"></div>
+            <div id="mbb-line2" class="font-display font-extrabold text-base truncate"></div>
+        </div>
+        <button type="button" id="mbb-btn" onclick="openCheckoutModal()" class="shrink-0 min-h-[48px] px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm"></button>
+    </div>
+</div>
+<script>
+(() => {
+    // Paste your Google Maps share link here to show a "Get directions" button in the venue section.
+    const VENUE_MAPS_URL = '';
+
+    const $ = (id) => document.getElementById(id);
+    const isAr = () => document.documentElement.lang === 'ar';
+    const isHidden = (id) => { const e = $(id); return !e || e.classList.contains('hidden'); };
+
+    // Sticky booking bar (phones and tablets only)
+    const updateBar = () => {
+        const bar = $('mobile-book-bar'), go = $('proceed-checkout-btn');
+        if (!bar || !go) return;
+        const show = window.innerWidth < 1024 && !go.disabled && isHidden('checkout-modal')
+            && isHidden('confirmation-modal') && isHidden('my-bookings-drawer') && isHidden('admin-view');
+        bar.classList.toggle('hidden', !show);
+        document.body.classList.toggle('has-book-bar', show);
+        if (!show) return;
+        const t = (id) => ($(id) ? $(id).textContent.trim() : '');
+        $('mbb-line1').textContent = [t('summary-pitch-name'), t('summary-date'), t('summary-time')].filter(Boolean).join(' • ');
+        $('mbb-line2').textContent = t('summary-total');
+        $('mbb-btn').textContent = isAr() ? 'متابعة' : 'Continue';
+    };
+    setInterval(updateBar, 400);
+
+    // Staff view: tap-to-call and WhatsApp on phone numbers
+    const PHONE = /(\+?\d[\d ()-]{7,18}\d)/;
+    const linkPhones = () => {
+        ['admin-pending-list', 'admin-bookings-list'].forEach((id) => {
+            const root = $(id);
+            if (!root) return;
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach((n) => {
+                if (n.parentElement.closest('a')) return;
+                const m = n.nodeValue.match(PHONE);
+                if (!m) return;
+                const raw = m[1], digits = raw.replace(/\D/g, '');
+                const intl = digits.startsWith('0020') ? digits.slice(2) : digits.startsWith('20') ? digits : digits.startsWith('0') ? '20' + digits.slice(1) : digits;
+                const i = n.nodeValue.indexOf(raw);
+                const call = document.createElement('a');
+                call.href = 'tel:+' + intl; call.textContent = raw;
+                call.className = 'underline decoration-dotted underline-offset-2 py-1';
+                const wa = document.createElement('a');
+                wa.href = 'https://wa.me/' + intl; wa.target = '_blank'; wa.rel = 'noopener';
+                wa.textContent = ' WhatsApp';
+                wa.className = 'text-emerald-700 font-bold py-1';
+                const frag = document.createDocumentFragment();
+                frag.append(document.createTextNode(n.nodeValue.slice(0, i)), call, wa, document.createTextNode(n.nodeValue.slice(i + raw.length)));
+                n.replaceWith(frag);
+            });
+        });
+    };
+    if (typeof renderAdminPanel === 'function') {
+        const orig = renderAdminPanel;
+        window.renderAdminPanel = async function () {
+            const r = await orig.apply(this, arguments);
+            try { linkPhones(); } catch (e) { console.warn(e); }
+            return r;
+        };
+    }
+
+    // Optional directions button (only when VENUE_MAPS_URL is set)
+    if (VENUE_MAPS_URL) {
+        const h = document.querySelector('#venue-info h2');
+        if (h) {
+            const a = document.createElement('a');
+            a.href = VENUE_MAPS_URL; a.target = '_blank'; a.rel = 'noopener';
+            a.className = 'inline-flex items-center justify-center min-h-[48px] mt-4 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm';
+            a.textContent = isAr() ? 'الاتجاهات' : 'Get directions';
+            h.insertAdjacentElement('afterend', a);
+        }
+    }
+})();
+</script>
+
+<script>
+// Staff: choose which pitch(es) to block for an hour
+function openBlockChooser(currentPitchId, dateIso, hour) {
+    const ar = document.documentElement.lang === 'ar';
+    const T = ar
+        ? { title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب', cancel: 'إلغاء', block: 'إغلاق', none: 'اختر ملعباً واحداً على الأقل.' }
+        : { title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All pitches', cancel: 'Cancel', block: 'Block', none: 'Select at least one pitch.' };
+    const opts = [...document.getElementById('admin-pitch-select').options].map((o) => ({ id: o.value, name: o.textContent.trim() }));
+    document.getElementById('block-chooser')?.remove();
+    const wrap = document.createElement('div');
+    wrap.id = 'block-chooser';
+    wrap.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
+    const when = (typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso;
+    wrap.innerHTML = `
+      <div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
+        <h3 class="font-display font-extrabold text-lg text-slate-900">${T.title}</h3>
+        <p class="text-xs text-slate-500 mt-0.5" dir="ltr">${when}</p>
+        <p class="text-sm font-semibold text-slate-700 mt-4 mb-2">${T.sub}</p>
+        <label class="flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm text-slate-900">
+          <input type="checkbox" id="bc-all" class="w-5 h-5 accent-emerald-600"> ${T.all}
+        </label>
+        <div id="bc-list" class="mt-2 space-y-2"></div>
+        <div class="flex gap-3 mt-5">
+          <button type="button" id="bc-cancel" class="flex-1 min-h-[48px] rounded-xl border border-slate-200 font-bold text-sm text-slate-700">${T.cancel}</button>
+          <button type="button" id="bc-go" class="flex-1 min-h-[48px] rounded-xl bg-rose-600 text-white font-bold text-sm">${T.block}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(wrap);
+    const list = wrap.querySelector('#bc-list');
+    opts.forEach((o) => {
+        const row = document.createElement('label');
+        row.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 font-semibold text-sm text-slate-800';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = o.id; cb.className = 'bc-pitch w-5 h-5 accent-emerald-600';
+        cb.checked = o.id === currentPitchId;
+        row.append(cb, document.createTextNode(' ' + o.name));
+        list.appendChild(row);
+    });
+    const boxes = () => [...wrap.querySelectorAll('.bc-pitch')];
+    const all = wrap.querySelector('#bc-all');
+    all.checked = boxes().every((b) => b.checked);
+    all.onchange = () => boxes().forEach((b) => { b.checked = all.checked; });
+    boxes().forEach((b) => { b.onchange = () => { all.checked = boxes().every((x) => x.checked); }; });
+    wrap.querySelector('#bc-cancel').onclick = () => wrap.remove();
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+    wrap.querySelector('#bc-go').onclick = async () => {
+        const picked = boxes().filter((b) => b.checked).map((b) => ({ id: b.value, name: opts.find((o) => o.id === b.value).name }));
+        if (!picked.length) { showToast(T.none, 'info'); return; }
+        const btn = wrap.querySelector('#bc-go'); btn.disabled = true;
+        const ok = [], failed = [];
+        for (const pitch of picked) {
+            try { await PitchAPI.setMaintenanceBlock(pitch.id, dateIso, hour, true, 'Maintenance block'); ok.push(pitch.name); }
+            catch (err) { failed.push(pitch.name); }
+        }
+        wrap.remove();
+        if (ok.length) showToast((ar ? 'تم إغلاق: ' : 'Blocked: ') + ok.join(', '), 'success');
+        if (failed.length) showToast((ar ? 'تعذر الإغلاق (محجوز أو مغلق بالفعل): ' : 'Could not block (already booked or blocked): ') + failed.join(', '), 'info');
+        try { await populateWalkInHours(); await renderAdminPanel(); } catch (e) { console.warn(e); }
+    };
+}
+</script>
 </body>
 </html>
