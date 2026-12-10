@@ -722,7 +722,7 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Customer / Team Name</label>
-                                        <input id="walkin-name" type="text" required placeholder="e.g., Rovers FC" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <input id="walkin-name" type="text" required maxlength="68" placeholder="e.g., Rovers FC" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                                     </div>
                                 </div>
                                 <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer">
@@ -2394,7 +2394,7 @@
             const locks = await PitchAPI.getUnavailableSlots(pitchId, dateIso).catch(() => []);
             const lockedSet = new Set(locks.map((r) => Number(r.half_hour_slot)));
 
-            const openHours = HOURS.filter((h) => !lockedSet.has(h) && !lockedSet.has(h + 0.5));
+            const openHours = HOURS.filter((h) => !lockedSet.has(h) && !lockedSet.has(h + 0.5) && !hasPassed(dateIso, h));
             if (openHours.length === 0) {
                 hourSelect.innerHTML = `<option value="">No open slots</option>`;
             } else {
@@ -2552,7 +2552,8 @@
                 await populateWalkInHours();
                 await renderAdminPanel();
             } catch (err) {
-                showToast(err.message, 'info');
+                showToast(/duplicate|unique/i.test(err.message) ? 'Part of this hour is already booked or blocked.' : err.message, 'info');
+                await renderAdminPanel();
             }
         }
 
@@ -2708,16 +2709,6 @@
         const value = Number.isInteger(n) ? String(n) : n.toFixed(2);
         return currentLang === 'ar' ? `\u2067${value} جنيه\u2069` : `\u2066${value} EGP\u2069`;
     };
-
-    // 2. Dates: use the local calendar day, not UTC
-    const pad = (n) => String(n).padStart(2, '0');
-    const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    DATES.forEach((day, i) => {
-        const d = new Date(Date.now() - 4 * 3600000);
-        d.setDate(d.getDate() + i);
-        day.iso = localIso(d);
-    });
-    state.selectedDateIso = DATES[0].iso;
 
     // 3. Players can't pick a kick-off time that has already passed
     const baseAvailable = isSlotRangeAvailable;
@@ -3138,13 +3129,8 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
         listCard.insertAdjacentElement('beforebegin', sc);
         let t; $('bk-search').oninput = () => { clearTimeout(t); t = setTimeout(() => run(searchBookings), 350); };
 
-        const sel = $('admin-pitch-select').parentElement;
-        const rb = document.createElement('button');
-        rb.type = 'button'; rb.className = BTN + 'bg-rose-600 text-white';
-        rb.textContent = 'Block range / whole day';
-        rb.onclick = openRangeBlock;
-        sel.insertAdjacentElement('afterend', rb);
     }
+    window.openRangeBlock = openRangeBlock;
 
     async function searchBookings() {
         const q = $('bk-search').value.replace(/[,()%*\\]/g, ' ').trim(), out = $('bk-results');
@@ -3317,6 +3303,127 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
     window.renderAdminPanel = async function () {
         const r = await prev.apply(this, arguments);
         try { await renderPinned(); } catch (e) { console.warn(e); }
+        return r;
+    };
+})();
+</script>
+<script>
+// Staff: Blocked Days card (unblock a day / unblock all) + tidy layout
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const BTN = 'min-h-[44px] px-4 rounded-xl font-bold text-sm ';
+    const FULL = HOURS.length * 2;
+    const name = (id) => escapeHtml((PITCHES.find((p) => p.id === id) || { name: id }).name);
+    const label = (iso) => escapeHtml((DATES.find((d) => d.iso === iso) || { fullLabel: iso }).fullLabel);
+
+    function ranges(slots) {
+        const out = []; let start = null, prev = null;
+        [...slots].sort((a, b) => a - b).forEach((h) => {
+            if (start === null || h !== prev + 0.5) { if (start !== null) out.push([start, prev + 0.5]); start = h; }
+            prev = h;
+        });
+        if (start !== null) out.push([start, prev + 0.5]);
+        return out.map(([a, b]) => formatTimeRange(a, b - a)).join(', ');
+    }
+
+    function layout() {
+        if ($('blocks-card')) return;
+        // left column: slot control + blocked days
+        const slotCard = $('admin-slots-grid').closest('.lg\\:col-span-7');
+        const left = document.createElement('div');
+        left.className = 'lg:col-span-7 space-y-6';
+        slotCard.classList.remove('lg:col-span-7');
+        slotCard.insertAdjacentElement('beforebegin', left);
+        left.appendChild(slotCard);
+        const card = document.createElement('div');
+        card.id = 'blocks-card';
+        card.className = 'bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm';
+        card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+                <div><h2 class="font-display font-bold text-lg text-slate-900">Blocked Days</h2>
+                <p class="text-xs text-slate-500">Maintenance blocks for the next 7 days.</p></div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="blk-add" class="${BTN}bg-rose-600 hover:bg-rose-500 text-white">Block range / whole day</button>
+                    <button type="button" id="blk-all" class="hidden ${BTN}border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock all</button>
+                </div>
+            </div>
+            <div id="blk-list" class="space-y-2.5"></div>`;
+        left.appendChild(card);
+        $('blk-add').onclick = () => window.openRangeBlock && window.openRangeBlock();
+        $('blk-all').onclick = () => {
+            const days = [...document.querySelectorAll('#blk-list [data-unblock]')].map((b) => b.dataset.unblock);
+            if (days.length && confirm('Reopen every blocked day?')) unblock(days, 'All blocked days reopened.');
+        };
+        // right column: most urgent first
+        const pending = $('admin-pending-list').closest('.rounded-2xl');
+        pending.parentElement.insertAdjacentElement('afterbegin', pending);
+    }
+
+    async function render() {
+        layout();
+        const { data, error } = await db.from('slot_locks')
+            .select('pitch_id, booking_date, half_hour_slot')
+            .eq('lock_type', 'maintenance')
+            .in('booking_date', DATES.map((d) => d.iso));
+        if (error) throw new Error(error.message);
+        const byDay = new Map();
+        (data || []).forEach((r) => {
+            if (!isIsoDate(r.booking_date)) return;
+            const day = byDay.get(r.booking_date) || new Map();
+            const list = day.get(r.pitch_id) || [];
+            list.push(Number(r.half_hour_slot));
+            day.set(r.pitch_id, list);
+            byDay.set(r.booking_date, day);
+        });
+        const days = DATES.map((d) => d.iso).filter((iso) => byDay.has(iso));
+        $('blk-all').classList.toggle('hidden', days.length < 2);
+        $('blk-list').innerHTML = days.length ? days.map((iso) => {
+            const day = byDay.get(iso);
+            const allClosed = PITCHES.every((p) => (day.get(p.id) || []).length >= FULL);
+            const rows = PITCHES.filter((p) => day.has(p.id)).map((p) => {
+                const slots = day.get(p.id);
+                return `<div class="text-xs text-rose-800 mt-0.5"><span class="font-bold">${name(p.id)}</span> · <span>${slots.length >= FULL ? 'Whole day' : ranges(slots)}</span></div>`;
+            }).join('');
+            return `<div class="p-3 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-extrabold text-rose-900">${label(iso)}</span>
+                    ${allClosed ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">All pitches closed</span>' : ''}</div>
+                    ${rows}
+                </div>
+                <button type="button" data-unblock="${iso}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock</button>
+            </div>`;
+        }).join('') : '<p class="text-xs text-slate-500 py-2 text-center">No blocked days.</p>';
+        $('blk-list').querySelectorAll('[data-unblock]').forEach((b) => {
+            b.onclick = () => unblock([b.dataset.unblock], 'Day reopened.');
+        });
+    }
+
+    async function unblock(days, msg) {
+        document.querySelectorAll('#blocks-card button').forEach((b) => { b.disabled = true; });
+        try {
+            const { error } = await db.from('slot_locks').delete()
+                .eq('lock_type', 'maintenance').in('booking_date', days);
+            if (error) throw new Error(error.message);
+            showToast(msg, 'success');
+        } catch (e) {
+            showToast(e.message || 'Could not unblock.', 'info');
+        }
+        try { await populateWalkInHours(); } catch (e) {}
+        await renderAdminPanel();
+    }
+
+    Object.assign(AR_TEXT, {
+        'Blocked Days': 'الأيام المغلقة', 'Maintenance blocks for the next 7 days.': 'إغلاقات الصيانة خلال 7 أيام قادمة.',
+        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل',
+        'Whole day': 'اليوم كاملاً', 'All pitches closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
+        'Day reopened.': 'تم فتح اليوم.', 'All blocked days reopened.': 'تم فتح كل الأيام المغلقة.',
+        'Part of this hour is already booked or blocked.': 'جزء من هذه الساعة محجوز أو مغلق بالفعل.'
+    });
+
+    const prev = window.renderAdminPanel;
+    window.renderAdminPanel = async function () {
+        const r = await prev.apply(this, arguments);
+        if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } }
         return r;
     };
 })();
