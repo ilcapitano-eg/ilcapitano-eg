@@ -844,6 +844,18 @@
                     <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
                 </div>
 
+                <!-- Payment screenshot (sent to staff right after the slot is held) -->
+                <div id="checkout-shot-box" class="block rounded-xl border-2 border-dashed border-slate-300 bg-white p-3 space-y-2 transition-colors">
+                    <p class="text-xs font-bold text-slate-900">Paid already? Attach your transfer screenshot (optional)</p>
+                    <input id="checkout-shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                    <label for="checkout-shot" class="flex items-center gap-2 w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-slate-600 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-900 shrink-0">Choose image</span>
+                        <span id="checkout-shot-name" dir="auto" class="text-xs text-slate-500 truncate min-w-0">No image chosen</span>
+                    </label>
+                    <p class="text-[11px] text-slate-500">On a computer you can also drag the image here or paste it with Ctrl+V.</p>
+                </div>
+
                 <!-- Venue Rules Checkbox -->
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                     <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
@@ -2104,6 +2116,22 @@
             closeCheckoutModal();
             await refreshActiveSlots();
             showConfirmationModal(confirmedRecord);
+
+            // If a screenshot was attached at checkout, send it now that we have the pass code
+            const shotInput = document.getElementById('checkout-shot');
+            const shotFile = shotInput && shotInput.files[0];
+            if (shotFile) {
+                const shotStatus = document.getElementById('shot-status');
+                shotStatus.textContent = 'Sending your screenshot...';
+                try {
+                    await sendScreenshot(result.passCode, shotFile);
+                    shotStatus.textContent = 'Screenshot sent! Staff will verify your payment.';
+                } catch (err) {
+                    shotStatus.textContent = (err.message || 'Could not send.') + ' You can try again below.';
+                }
+                shotInput.value = '';
+                shotInput.dispatchEvent(new Event('change'));
+            }
 
         }
 
@@ -3564,6 +3592,58 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
 <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
 <script>
 try { Object.assign(AR_TEXT, { 'Pay now:': 'المدفوع الآن:', 'Choose image': 'اختر صورة', 'No image chosen': 'لم يتم اختيار صورة' }); } catch (e) {}
+</script>
+<script>
+try { Object.assign(AR_TEXT, {
+  'Please check your name.': 'تأكد من كتابة الاسم بشكل صحيح.',
+  'Daily booking limit reached for this number.': 'وصلت للحد اليومي للحجز بهذا الرقم.',
+  'Too many booking attempts from this number. Please try again later.': 'محاولات حجز كثيرة من هذا الرقم، حاول لاحقاً.',
+  'Human verification failed.': 'فشل التحقق، حاول مرة أخرى.',
+  'Pitch not available.': 'الملعب غير متاح.',
+  'Invalid date, time or duration.': 'التاريخ أو الوقت أو المدة غير صحيح.',
+  'Invalid extras.': 'الإضافات غير صحيحة.'
+}); } catch (e) {}
+</script>
+<script>
+(() => {
+    const input = document.getElementById('checkout-shot');
+    const box = document.getElementById('checkout-shot-box');
+    const name = document.getElementById('checkout-shot-name');
+    const modal = document.getElementById('checkout-modal');
+    if (!input || !box) return;
+    const OK = ['image/png', 'image/jpeg', 'image/webp'];
+    const ar = () => document.documentElement.lang === 'ar';
+    const show = () => {
+        const f = input.files[0];
+        name.textContent = f ? (f.name || 'screenshot') : (ar() ? 'لم يتم اختيار صورة' : 'No image chosen');
+        box.classList.toggle('border-emerald-500', !!f);
+    };
+    const bad = (f) => !OK.includes(f.type) ? 'Only JPG, PNG or WebP images.' : f.size > 5 * 1024 * 1024 ? 'Image must be under 5 MB.' : '';
+    const setFile = (f) => {
+        if (!f) return;
+        const err = bad(f);
+        if (err) { try { showToast(err, 'error'); } catch (e) {} return; }
+        const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; show();
+    };
+    input.addEventListener('change', () => {
+        const f = input.files[0];
+        if (f && bad(f)) { try { showToast(bad(f), 'error'); } catch (e) {} input.value = ''; }
+        show();
+    });
+    ['dragenter', 'dragover'].forEach((ev) => box.addEventListener(ev, (e) => { e.preventDefault(); box.classList.add('bg-emerald-50'); }));
+    ['dragleave', 'drop'].forEach((ev) => box.addEventListener(ev, (e) => { e.preventDefault(); box.classList.remove('bg-emerald-50'); }));
+    box.addEventListener('drop', (e) => setFile(e.dataTransfer.files[0]));
+    document.addEventListener('paste', (e) => {
+        if (!modal || modal.classList.contains('hidden')) return;
+        const item = [...(e.clipboardData?.items || [])].find((i) => i.kind === 'file' && i.type.startsWith('image/'));
+        if (item) { e.preventDefault(); setFile(item.getAsFile()); }
+    });
+    try { Object.assign(AR_TEXT, {
+        'Paid already? Attach your transfer screenshot (optional)': 'دفعت بالفعل؟ أرفق صورة التحويل (اختياري)',
+        'On a computer you can also drag the image here or paste it with Ctrl+V.': 'على الكمبيوتر يمكنك سحب الصورة هنا أو لصقها بـ Ctrl+V.'
+    }); } catch (e) {}
+    try { lucide.createIcons(); } catch (e) {}
+})();
 </script>
 </body>
 </html>
