@@ -2978,8 +2978,8 @@ window.arPattern = (raw) => {
 function openBlockChooser(currentPitchId, dateIso, hour) {
     const ar = document.documentElement.lang === 'ar';
     const T = ar
-        ? { title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب', cancel: 'إلغاء', block: 'إغلاق', none: 'اختر ملعباً واحداً على الأقل.' }
-        : { title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All pitches', cancel: 'Cancel', block: 'Block', none: 'Select at least one pitch.' };
+        ? { title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب', cancel: 'إلغاء', block: 'تأكيد', none: 'اختر ملعباً واحداً على الأقل.' }
+        : { title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All pitches', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one pitch.' };
     const opts = [...document.getElementById('admin-pitch-select').options].map((o) => ({ id: o.value, name: o.textContent.trim() }));
     document.getElementById('block-chooser')?.remove();
     const wrap = document.createElement('div');
@@ -3021,7 +3021,7 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
     wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
     wrap.querySelector('#bc-go').onclick = async () => {
         const picked = boxes().filter((b) => b.checked).map((b) => ({ id: b.value, name: opts.find((o) => o.id === b.value).name }));
-        if (!picked.length) { showToast(T.none, 'info'); return; }
+        if (!picked.length) { wrap.remove(); return; }
         const btn = wrap.querySelector('#bc-go'); btn.disabled = true;
         const ok = [], failed = [];
         for (const pitch of picked) {
@@ -3204,7 +3204,7 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
             <button type="button" id="rb-day" class="mt-2 ${BTN}text-emerald-700">Whole day (3 PM – 4 AM)</button>
             <label class="mt-2 flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900"><input type="checkbox" id="rb-all" class="w-5 h-5 accent-emerald-600"> All pitches</label>
             <div id="rb-p" class="mt-2 space-y-2"></div>
-            <div class="flex gap-3 mt-5"><button type="button" id="rb-x" class="flex-1 ${BTN}border border-slate-200 text-slate-700">Cancel</button><button type="button" id="rb-go" class="flex-1 ${BTN}bg-rose-600 text-white">Block</button></div></div>`;
+            <div class="flex gap-3 mt-5"><button type="button" id="rb-x" class="flex-1 ${BTN}border border-slate-200 text-slate-700">Cancel</button><button type="button" id="rb-go" class="flex-1 ${BTN}bg-rose-600 text-white">Confirm</button></div></div>`;
         document.body.appendChild(w);
         opts.forEach((o) => { const l = document.createElement('label'); l.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800';
             l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-emerald-600" value="${esc(o.id)}" ${o.id === $('admin-pitch-select').value ? 'checked' : ''}> ${esc(o.name)}`; $('rb-p').appendChild(l); });
@@ -3217,7 +3217,8 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
         $('rb-go').onclick = async () => {
             const from = +$('rb-from').value, to = +$('rb-to').value;
             const pitches = [...w.querySelectorAll('.rb-pitch:checked')].map((c) => c.value);
-            if (to <= from || !pitches.length) { toast('Pick a valid range and at least one pitch.', 'info'); return; }
+            if (!pitches.length) { w.remove(); return; }
+            if (to <= from) { toast('Pick a valid range.', 'info'); return; }
             $('rb-go').disabled = true; let ok = 0, skipped = 0;
             for (const p of pitches) for (let h = from; h < to; h++) {
                 try { await PitchAPI.setMaintenanceBlock(p, dateIso, h, true, 'Maintenance block'); ok++; } catch (e) { skipped++; }
@@ -3437,7 +3438,7 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
 
     Object.assign(AR_TEXT, {
         'Blocked Days': 'الأيام المغلقة', 'Maintenance blocks for the next 7 days.': 'إغلاقات الصيانة خلال 7 أيام قادمة.',
-        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل', 'Unblock this day': 'فتح هذا اليوم',
+        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل', 'Unblock this day': 'فتح هذا اليوم', 'Confirm': 'تأكيد', 'Pick a valid range.': 'اختر فترة صحيحة.',
         'Whole day': 'اليوم كاملاً', 'All pitches closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
         'Day reopened.': 'تم فتح اليوم.', 'All blocked days reopened.': 'تم فتح كل الأيام المغلقة.',
         'Part of this hour is already booked or blocked.': 'جزء من هذه الساعة محجوز أو مغلق بالفعل.'
