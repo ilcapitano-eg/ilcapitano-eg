@@ -890,6 +890,16 @@
                     <!-- Populated via JS -->
                 </div>
 
+                <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+                    <p class="text-xs font-bold text-slate-900">Paid already? Send your transfer screenshot</p>
+                    <input id="shot-input" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-900 file:font-bold file:cursor-pointer">
+                    <button id="shot-btn" onclick="sendConfirmedScreenshot()" class="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-1.5 transition-colors cursor-pointer">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Send screenshot to staff</span>
+                    </button>
+                    <p id="shot-status" class="text-[11px] text-slate-500" aria-live="polite"></p>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                     <button onclick="copyConfirmedCode()" class="min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -2100,6 +2110,8 @@
                 <div class="flex justify-between"><span class="text-slate-400">Total Match Cost:</span><span class="font-bold text-slate-900">${formatEGP(booking.total)}</span></div>
             `;
 
+            document.getElementById('shot-status').textContent = '';
+            document.getElementById('shot-input').value = '';
             const modal = document.getElementById('confirmation-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -2114,6 +2126,75 @@
         function closeConfirmationAndOpenBookings() {
             closeConfirmationModal();
             openMyBookings();
+        }
+
+        // ---- Payment screenshot -> staff Discord (via Edge Function) ----
+        async function shrinkImage(file) {
+            try {
+                const bmp = await createImageBitmap(file);
+                const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * scale);
+                c.height = Math.round(bmp.height * scale);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+                return blob && blob.size < file.size ? blob : file;
+            } catch (e) {
+                return file;
+            }
+        }
+
+        async function sendScreenshot(code, file) {
+            if (!file || !file.type.startsWith('image/')) throw new Error('Please choose an image.');
+            const blob = await shrinkImage(file);
+            if (blob.size > 5 * 1024 * 1024) throw new Error('Image is too large (max 5 MB).');
+            const fd = new FormData();
+            fd.append('pass_code', code);
+            fd.append('file', blob, 'screenshot.jpg');
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/send-screenshot`, {
+                method: 'POST',
+                headers: { apikey: SUPABASE_ANON_KEY },
+                body: fd
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || 'Could not send. Try again.');
+        }
+
+        async function sendConfirmedScreenshot() {
+            const b = state.lastConfirmedBooking;
+            const input = document.getElementById('shot-input');
+            const btn = document.getElementById('shot-btn');
+            const status = document.getElementById('shot-status');
+            if (!b) return;
+            if (!input.files[0]) { status.textContent = 'Choose your screenshot first.'; return; }
+            btn.disabled = true;
+            status.textContent = 'Sending...';
+            try {
+                await sendScreenshot(b.passCode, input.files[0]);
+                status.textContent = 'Sent! Staff will verify your payment.';
+                input.value = '';
+            } catch (e) {
+                status.textContent = e.message;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function pickScreenshotFor(code) {
+            const inp = document.createElement('input');
+            inp.type = 'file';
+            inp.accept = 'image/*';
+            inp.onchange = async () => {
+                if (!inp.files[0]) return;
+                showToast('Sending screenshot...', 'success');
+                try {
+                    await sendScreenshot(code, inp.files[0]);
+                    showToast('Screenshot sent to staff!', 'success');
+                } catch (e) {
+                    showToast(e.message, 'warn');
+                }
+            };
+            inp.click();
         }
 
         function copyTextToClipboard(text) {
@@ -2294,6 +2375,7 @@
                                 <i data-lucide="copy" class="w-3 h-3"></i> Copy Pass
                             </button>
                         </div>
+                        ${isCancelled ? '' : `<button onclick="pickScreenshotFor('${b.passCode}')" class="mt-2 w-full min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold gap-1 cursor-pointer"><i data-lucide="send" class="w-3 h-3"></i> Send payment screenshot</button>`}
                     </div>
                 `;
             }).join('');
@@ -2973,6 +3055,68 @@ window.arPattern = (raw) => {
 })();
 </script>
 
+<script>
+// Staff: choose which pitch(es) to block for an hour
+function openBlockChooser(currentPitchId, dateIso, hour) {
+    const ar = document.documentElement.lang === 'ar';
+    const T = ar
+        ? { title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب', cancel: 'إلغاء', block: 'تأكيد', none: 'اختر ملعباً واحداً على الأقل.' }
+        : { title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All pitches', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one pitch.' };
+    const opts = [...document.getElementById('admin-pitch-select').options].map((o) => ({ id: o.value, name: o.textContent.trim() }));
+    document.getElementById('block-chooser')?.remove();
+    const wrap = document.createElement('div');
+    wrap.id = 'block-chooser';
+    wrap.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
+    if (!isIsoDate(dateIso)) return;
+    const when = escapeHtml((typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso);
+    wrap.innerHTML = `
+      <div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
+        <h3 class="font-display font-extrabold text-lg text-slate-900">${T.title}</h3>
+        <p class="text-xs text-slate-500 mt-0.5" dir="ltr">${when}</p>
+        <p class="text-sm font-semibold text-slate-700 mt-4 mb-2">${T.sub}</p>
+        <label class="flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm text-slate-900">
+          <input type="checkbox" id="bc-all" class="w-5 h-5 accent-emerald-600"> ${T.all}
+        </label>
+        <div id="bc-list" class="mt-2 space-y-2"></div>
+        <div class="flex gap-3 mt-5">
+          <button type="button" id="bc-cancel" class="flex-1 min-h-[48px] rounded-xl border border-slate-200 font-bold text-sm text-slate-700">${T.cancel}</button>
+          <button type="button" id="bc-go" class="flex-1 min-h-[48px] rounded-xl bg-rose-600 text-white font-bold text-sm">${T.block}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(wrap);
+    const list = wrap.querySelector('#bc-list');
+    opts.forEach((o) => {
+        const row = document.createElement('label');
+        row.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 font-semibold text-sm text-slate-800';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = o.id; cb.className = 'bc-pitch w-5 h-5 accent-emerald-600';
+        cb.checked = o.id === currentPitchId;
+        row.append(cb, document.createTextNode(' ' + o.name));
+        list.appendChild(row);
+    });
+    const boxes = () => [...wrap.querySelectorAll('.bc-pitch')];
+    const all = wrap.querySelector('#bc-all');
+    all.checked = boxes().every((b) => b.checked);
+    all.onchange = () => boxes().forEach((b) => { b.checked = all.checked; });
+    boxes().forEach((b) => { b.onchange = () => { all.checked = boxes().every((x) => x.checked); }; });
+    wrap.querySelector('#bc-cancel').onclick = () => wrap.remove();
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+    wrap.querySelector('#bc-go').onclick = async () => {
+        const picked = boxes().filter((b) => b.checked).map((b) => ({ id: b.value, name: opts.find((o) => o.id === b.value).name }));
+        if (!picked.length) { wrap.remove(); return; }
+        const btn = wrap.querySelector('#bc-go'); btn.disabled = true;
+        const ok = [], failed = [];
+        for (const pitch of picked) {
+            try { await PitchAPI.setMaintenanceBlock(pitch.id, dateIso, hour, true, 'Maintenance block'); ok.push(pitch.name); }
+            catch (err) { failed.push(pitch.name); }
+        }
+        wrap.remove();
+        if (ok.length) showToast((ar ? 'تم إغلاق: ' : 'Blocked: ') + ok.join(', '), 'success');
+        if (failed.length) showToast((ar ? 'تعذر الإغلاق (محجوز أو مغلق بالفعل): ' : 'Could not block (already booked or blocked): ') + failed.join(', '), 'info');
+        try { await populateWalkInHours(); await renderAdminPanel(); } catch (e) { console.warn(e); }
+    };
+}
+</script>
 <style>
     html.dark body { background:#020617; color:#e2e8f0; }
     html.dark .bg-white { background:#0f172a !important; }
@@ -3068,6 +3212,7 @@ window.arPattern = (raw) => {
         let t; $('bk-search').oninput = () => { clearTimeout(t); t = setTimeout(() => run(searchBookings), 350); };
 
     }
+    window.openRangeBlock = openRangeBlock;
 
     async function searchBookings() {
         const q = $('bk-search').value.replace(/[,()%*\\]/g, ' ').trim(), out = $('bk-results');
@@ -3124,6 +3269,46 @@ window.arPattern = (raw) => {
             });
             (card.querySelector('.text-right') || card).appendChild(btn);
         });
+    }
+
+    function openRangeBlock() {
+        $('range-block')?.remove();
+        const dateIso = $('admin-date-select').value;
+        const opts = [...$('admin-pitch-select').options].map((o) => ({ id: o.value, name: o.textContent.trim() }));
+        const hours = []; for (let h = 15; h <= 28; h++) hours.push(h);
+        const hopt = (sel) => hours.map((h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${formatHour(h)}</option>`).join('');
+        const w = document.createElement('div');
+        w.id = 'range-block'; w.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70';
+        w.innerHTML = `<div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Block a range</h3><p class="text-xs text-slate-500" dir="ltr">${esc(dateIso)}</p>
+            <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-bold text-slate-700">From<select id="rb-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(15)}</select></label>
+            <label class="text-xs font-bold text-slate-700">Until<select id="rb-to" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(28)}</select></label></div>
+            <button type="button" id="rb-day" class="mt-2 ${BTN}text-emerald-700">Whole day (3 PM – 4 AM)</button>
+            <label class="mt-2 flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900"><input type="checkbox" id="rb-all" class="w-5 h-5 accent-emerald-600"> All pitches</label>
+            <div id="rb-p" class="mt-2 space-y-2"></div>
+            <div class="flex gap-3 mt-5"><button type="button" id="rb-x" class="flex-1 ${BTN}border border-slate-200 text-slate-700">Cancel</button><button type="button" id="rb-go" class="flex-1 ${BTN}bg-rose-600 text-white">Confirm</button></div></div>`;
+        document.body.appendChild(w);
+        opts.forEach((o) => { const l = document.createElement('label'); l.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800';
+            l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-emerald-600" value="${esc(o.id)}" ${o.id === $('admin-pitch-select').value ? 'checked' : ''}> ${esc(o.name)}`; $('rb-p').appendChild(l); });
+        const rbBoxes = () => [...w.querySelectorAll('.rb-pitch')];
+        $('rb-all').onchange = () => rbBoxes().forEach((b) => { b.checked = $('rb-all').checked; });
+        rbBoxes().forEach((b) => { b.onchange = () => { $('rb-all').checked = rbBoxes().every((x) => x.checked); }; });
+        $('rb-day').onclick = () => { $('rb-from').value = 15; $('rb-to').value = 28; };
+        $('rb-x').onclick = () => w.remove();
+        w.addEventListener('click', (e) => { if (e.target === w) w.remove(); });
+        $('rb-go').onclick = async () => {
+            const from = +$('rb-from').value, to = +$('rb-to').value;
+            const pitches = [...w.querySelectorAll('.rb-pitch:checked')].map((c) => c.value);
+            if (!pitches.length) { w.remove(); return; }
+            if (to <= from) { toast('Pick a valid range.', 'info'); return; }
+            $('rb-go').disabled = true; let ok = 0, skipped = 0;
+            for (const p of pitches) for (let h = from; h < to; h++) {
+                try { await PitchAPI.setMaintenanceBlock(p, dateIso, h, true, 'Maintenance block'); ok++; } catch (e) { skipped++; }
+            }
+            w.remove();
+            toast(`Blocked ${ok} hour-slot(s).` + (skipped ? ` Skipped ${skipped} (already booked or blocked).` : ''), skipped ? 'info' : 'success');
+            try { await populateWalkInHours(); await renderAdminPanel(); } catch (e) {}
+        };
     }
 
     const prev = window.renderAdminPanel;
@@ -3209,370 +3394,28 @@ window.arPattern = (raw) => {
     };
 })();
 </script>
-<style id="block-manager-css">
-    #toast-container { z-index: 70; }
-    #block-sheet :focus-visible, #blocks-card :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) { #block-sheet *, #blocks-card * { animation: none !important; transition: none !important; } }
-    html.dark #block-sheet .bs-on, html.dark #blocks-card .blk-rose { color: #fecdd3 !important; }
-    html.dark #blocks-card .blk-sub { color: #fda4af !important; }
-    html.dark #block-sheet .bs-warn { color: #fcd34d !important; }
-</style>
 <script>
-// Staff: block / unblock manager.
-// Patterns borrowed from: Airbnb host calendar (multi-select days, blocked state, optional note),
-// Playtomic Manager (reason + court scope for closures, blocks excluded from stats),
-// Google Calendar (quick presets), Gmail (Undo toast instead of "Are you sure?" dialogs).
+// Staff: Blocked Days card (unblock a day / unblock all) + tidy layout
 (() => {
     const $ = (id) => document.getElementById(id);
-    const ar = () => document.documentElement.lang === 'ar';
-    const L = (en, a) => (ar() ? a : en);
-    const esc = (v) => escapeHtml(v);
-    const FULL = HOURS.length * 2;            // half-hour slots in one business day (26)
-    const DAY_START = 15, DAY_END = 28;       // 3 PM to 4 AM
-    const BTN = 'min-h-[44px] px-4 rounded-xl font-bold text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ';
-    const ON = ['border-rose-500', 'bg-rose-50', 'text-rose-800', 'bs-on'];
-    const OFF = ['border-slate-200', 'bg-white', 'text-slate-700', 'hover:border-slate-300'];
-    const REASONS = [
-        ['Maintenance', 'صيانة'], ['Private event', 'فعالية خاصة'], ['Tournament', 'بطولة'], ['Weather', 'الطقس'], ['Other', 'أخرى']
-    ];
-    const REASON_AR = Object.fromEntries(REASONS);
-    const PRESETS = [
-        ['Whole day', 'اليوم كاملاً', 15, 28],
-        ['Afternoon', 'بعد الظهر', 15, 18],
-        ['Evening', 'مساءً', 18, 24],
-        ['Late night', 'بعد منتصف الليل', 24, 28]
-    ];
+    const BTN = 'min-h-[44px] px-4 rounded-xl font-bold text-sm ';
+    const FULL = HOURS.length * 2;
+    const name = (id) => escapeHtml((PITCHES.find((p) => p.id === id) || { name: id }).name);
+    const label = (iso) => escapeHtml((DATES.find((d) => d.iso === iso) || { fullLabel: iso }).fullLabel);
 
-    // ---------- helpers ----------
-    const fmtHours = (slots) => {
-        const h = slots / 2;
-        if (!ar()) return `${h} ${h === 1 ? 'hour' : 'hours'}`;
-        return h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : `${h} ${h >= 3 && h <= 10 ? 'ساعات' : 'ساعة'}`;
-    };
-    const pitchName = (id) => { const p = PITCHES.find((x) => x.id === id); return p ? trPitchName(p.name) : id; };
-    const reasonText = (n) => {
-        const k = !n || n === 'Maintenance block' ? 'Maintenance' : n;
-        return ar() && REASON_AR[k] ? REASON_AR[k] : k;
-    };
-    const weekday = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(ar() ? 'ar-EG-u-nu-latn' : 'en-US', { weekday: 'short' });
-    const dayLabel = (d) => {
-        if (!ar()) return { top: d.dayName, bottom: d.monthDay, full: d.fullLabel };
-        const md = new Date(d.iso + 'T12:00:00').toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' });
-        const top = d.dayName === 'Today' ? 'اليوم' : d.dayName === 'Tomorrow' ? 'غداً' : weekday(d.iso);
-        return { top, bottom: md, full: top + '، ' + md };
-    };
-    // A half-hour slot is over once its end time is in the past (Cairo clock).
-    const ended = (iso, slot) => {
-        const [y, m, d] = iso.split('-').map(Number);
-        return new Date(y, m - 1, d, 0, Math.round((slot + 0.5) * 60)) <= cairoNow();
-    };
-    const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
-    const refreshAll = async () => {
-        try { await populateWalkInHours(); } catch (e) {}
-        try { await window.renderAdminPanel(); } catch (e) { console.warn(e); }
-    };
-
-    // Gmail-style toast with an Undo button
-    function undoToast(message, onUndo) {
-        const c = $('toast-container'); if (!c) return;
-        const t = document.createElement('div');
-        t.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold animate-fade-up bg-slate-900 border-emerald-500/50 text-white';
-        const s = document.createElement('span'); s.className = 'flex-1'; s.textContent = message;
-        const b = document.createElement('button');
-        b.type = 'button'; b.textContent = L('Undo', 'تراجع');
-        b.className = 'min-h-[44px] px-3 rounded-lg text-emerald-300 hover:text-emerald-200 font-extrabold cursor-pointer';
-        let timer;
-        const drop = () => { clearTimeout(timer); t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); };
-        b.onclick = async () => {
-            b.disabled = true; drop();
-            try { await onUndo(); showToast(L('Undone.', 'تم التراجع.'), 'success'); }
-            catch (e) { showToast(e.message || L('Could not undo.', 'تعذر التراجع.'), 'info'); }
-            await refreshAll();
-        };
-        t.append(s, b); c.appendChild(t);
-        timer = setTimeout(drop, 9000);
-    }
-
-    // ---------- data ----------
-    async function loadLocks() {
-        const { data, error } = await db.from('slot_locks')
-            .select('id, pitch_id, booking_date, half_hour_slot, lock_type, note')
-            .in('booking_date', DATES.map((d) => d.iso));
-        if (error) throw new Error(error.message);
-        return data || [];
-    }
-
-    // Delete maintenance blocks matching a filter, then offer Undo.
-    async function reopenWhere(filter, msg) {
-        let q = db.from('slot_locks').delete().eq('lock_type', 'maintenance');
-        q = filter(q);
-        const { data, error } = await q.select('pitch_id, booking_date, half_hour_slot, lock_type, note');
-        if (error) throw new Error(error.message);
-        const rows = data || [];
-        if (!rows.length) { showToast(L('Nothing to reopen.', 'لا يوجد ما يُفتح.'), 'info'); await refreshAll(); return; }
-        undoToast(msg(rows), async () => {
-            const { error: e2 } = await db.from('slot_locks')
-                .upsert(rows, { onConflict: 'pitch_id,booking_date,half_hour_slot', ignoreDuplicates: true });
-            if (e2) throw new Error(e2.message);
+    function ranges(slots) {
+        const out = []; let start = null, prev = null;
+        [...slots].sort((a, b) => a - b).forEach((h) => {
+            if (start === null || h !== prev + 0.5) { if (start !== null) out.push([start, prev + 0.5]); start = h; }
+            prev = h;
         });
-        await refreshAll();
+        if (start !== null) out.push([start, prev + 0.5]);
+        return out.map(([a, b]) => formatTimeRange(a, b - a)).join(', ');
     }
-    const reopenedMsg = (rows) => L(`Reopened ${fmtHours(rows.length)}.`, `تم فتح ${fmtHours(rows.length)}.`);
-
-    // ---------- block sheet ----------
-    let sheet = null, locks = null, locksFailed = false, lastFocus = null, onKey = null, startDate = null;
-    const sel = { dates: new Set(), pitches: new Set(), from: DAY_START, to: DAY_END, reason: 'Maintenance', other: '' };
-
-    function plan() {
-        const idx = new Map((locks || []).map((l) => [l.pitch_id + '|' + l.booking_date + '|' + Number(l.half_hour_slot), l]));
-        const out = { add: [], booked: 0, already: 0, past: 0 };
-        for (const date of sel.dates) for (const p of sel.pitches) for (let h = sel.from; h < sel.to; h++) for (const s of [h, h + 0.5]) {
-            if (ended(date, s)) { out.past++; continue; }
-            const hit = idx.get(p + '|' + date + '|' + s);
-            if (!hit) out.add.push({ pitch_id: p, booking_date: date, half_hour_slot: s });
-            else if (hit.lock_type === 'booking') out.booked++;
-            else out.already++;
-        }
-        return out;
-    }
-    const noteValue = () => {
-        if (sel.reason !== 'Other') return sel.reason;
-        return sel.other.replace(/[<>]/g, '').trim().slice(0, 40) || 'Other';
-    };
-
-    function closeSheet() {
-        if (!sheet) return;
-        document.removeEventListener('keydown', onKey, true);
-        sheet.remove(); sheet = null;
-        if (lastFocus && document.contains(lastFocus)) { try { lastFocus.focus(); } catch (e) {} }
-    }
-
-    function setOn(el, on) {
-        ON.forEach((c) => el.classList.toggle(c, on));
-        OFF.forEach((c) => el.classList.toggle(c, !on));
-        el.setAttribute('aria-pressed', String(on));
-    }
-
-    function buildTimeSelects() {
-        const fromEl = $('bs-from'), toEl = $('bs-to');
-        let f = '', t = '';
-        for (let h = DAY_START; h < DAY_END; h++) f += `<option value="${h}">${formatHour(h)}</option>`;
-        for (let h = sel.from + 1; h <= DAY_END; h++) t += `<option value="${h}">${formatHour(h)}</option>`;
-        fromEl.innerHTML = f; toEl.innerHTML = t;
-        fromEl.value = String(sel.from); toEl.value = String(sel.to);
-    }
-
-    function paintSheet() {
-        if (!sheet) return;
-        sheet.querySelectorAll('[data-act=day]').forEach((b) => setOn(b, sel.dates.has(b.dataset.v)));
-        sheet.querySelectorAll('[data-act=pitch]').forEach((b) => setOn(b, sel.pitches.has(b.dataset.v)));
-        sheet.querySelectorAll('[data-act=reason]').forEach((b) => setOn(b, sel.reason === b.dataset.v));
-        sheet.querySelectorAll('[data-act=preset]').forEach((b) => setOn(b, +b.dataset.from === sel.from && +b.dataset.to === sel.to));
-        setOn($('bs-allp'), sel.pitches.size === PITCHES.length);
-        $('bs-alldays').textContent = sel.dates.size === DATES.length ? L('Reset', 'إعادة') : L('Select all', 'تحديد الكل');
-        $('bs-other').classList.toggle('hidden', sel.reason !== 'Other');
-        buildTimeSelects();
-
-        const sum = $('bs-sum'), go = $('bs-go');
-        if (locks === null) {
-            sum.innerHTML = `<div class="text-sm font-semibold text-slate-600">${L('Checking the schedule…', 'جارٍ فحص الجدول…')}</div>`;
-            go.disabled = true; go.textContent = L('Block', 'إغلاق');
-            return;
-        }
-        const p = plan();
-        const pitchTxt = sel.pitches.size === PITCHES.length ? L('All pitches', 'كل الملاعب')
-            : PITCHES.filter((x) => sel.pitches.has(x.id)).map((x) => pitchName(x.id)).join(', ');
-        const days = DATES.filter((d) => sel.dates.has(d.iso));
-        const dayTxt = days.length > 2 ? L(`${days.length} days`, `${days.length} أيام`) : days.map((d) => dayLabel(d).full).join(', ');
-        const timeTxt = sel.from === DAY_START && sel.to === DAY_END
-            ? L('Whole day', 'اليوم كاملاً') + ' (' + formatTimeRange(DAY_START, DAY_END - DAY_START) + ')'
-            : formatTimeRange(sel.from, sel.to - sel.from);
-        const dot = (cls, txt) => `<div class="mt-1.5 text-xs font-semibold flex items-start gap-1.5 ${cls}"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-current shrink-0"></span><span>${txt}</span></div>`;
-        let notes = '';
-        if (p.booked) notes += dot('text-amber-700 bs-warn', L(`${fmtHours(p.booked)} already booked. Those bookings stay as they are.`, `${fmtHours(p.booked)} محجوزة بالفعل وستبقى كما هي.`));
-        if (p.already) notes += dot('text-slate-600', L(`${fmtHours(p.already)} already blocked.`, `${fmtHours(p.already)} مغلقة بالفعل.`));
-        if (p.past) notes += dot('text-slate-600', L('Hours that have already passed are skipped.', 'الساعات التي مضت يتم تخطيها.'));
-        if (locksFailed) notes += dot('text-amber-700 bs-warn', L('Could not check current bookings. Booked hours are still protected.', 'تعذر فحص الحجوزات الحالية. الساعات المحجوزة تظل محمية.'));
-        const title = p.add.length
-            ? L(`Blocking ${fmtHours(p.add.length)}`, `سيتم إغلاق ${fmtHours(p.add.length)}`)
-            : L('Nothing new to block', 'لا يوجد جديد للإغلاق');
-        sum.innerHTML = `<div class="font-display font-extrabold text-base text-slate-900">${esc(title)}</div>
-            <div class="text-xs text-slate-600 mt-0.5">${esc(pitchTxt)} · ${esc(dayTxt)} · <bdi>${esc(timeTxt)}</bdi></div>${notes}`;
-        go.disabled = p.add.length === 0;
-        go.textContent = p.add.length ? L(`Block ${fmtHours(p.add.length)}`, `إغلاق ${fmtHours(p.add.length)}`) : L('Block', 'إغلاق');
-    }
-
-    async function submitBlock() {
-        const p = plan(); const go = $('bs-go'), err = $('bs-err');
-        if (!p.add.length) return;
-        err.classList.add('hidden');
-        go.disabled = true; go.textContent = L('Blocking…', 'جارٍ الإغلاق…');
-        const note = noteValue();
-        const rows = p.add.map((r) => ({ ...r, lock_type: 'maintenance', note }));
-        try {
-            const { data, error } = await db.from('slot_locks')
-                .upsert(rows, { onConflict: 'pitch_id,booking_date,half_hour_slot', ignoreDuplicates: true })
-                .select('id');
-            if (error) throw new Error(error.message);
-            const ids = (data || []).map((r) => r.id);
-            const lost = rows.length - ids.length;
-            closeSheet();
-            const msg = L(`Blocked ${fmtHours(ids.length)}.`, `تم إغلاق ${fmtHours(ids.length)}.`)
-                + (lost ? L(` ${fmtHours(lost)} skipped, just booked.`, ` تم تخطي ${fmtHours(lost)} لأنها حُجزت للتو.`) : '');
-            if (ids.length) {
-                undoToast(msg, async () => {
-                    for (const part of chunk(ids, 80)) {
-                        const { error: e2 } = await db.from('slot_locks').delete().in('id', part).eq('lock_type', 'maintenance');
-                        if (e2) throw new Error(e2.message);
-                    }
-                });
-            } else showToast(msg, 'info');
-            await refreshAll();
-        } catch (e) {
-            err.textContent = e.message || L('Could not block these hours.', 'تعذر إغلاق هذه الساعات.');
-            err.classList.remove('hidden');
-            go.disabled = false; paintSheet();
-        }
-    }
-
-    function openBlockSheet(o = {}) {
-        closeSheet();
-        lastFocus = document.activeElement;
-        const dSel = $('admin-date-select'), pSel = $('admin-pitch-select');
-        const dates = (o.dates || [dSel && dSel.value]).filter((x) => DATES.some((d) => d.iso === x));
-        sel.dates = new Set(dates.length ? dates : [DATES[0].iso]);
-        startDate = [...sel.dates][0];
-        const pitches = (o.pitches || [pSel && pSel.value]).filter((id) => PITCHES.some((p) => p.id === id));
-        sel.pitches = new Set(pitches.length ? pitches : [PITCHES[0].id]);
-        sel.from = o.from ?? DAY_START; sel.to = o.to ?? DAY_END;
-        sel.reason = 'Maintenance'; sel.other = '';
-        locks = null; locksFailed = false;
-
-        const w = document.createElement('div');
-        sheet = w;
-        w.id = 'block-sheet';
-        w.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70';
-        w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'bs-title');
-        const secH = 'text-xs font-extrabold uppercase tracking-wider text-slate-500';
-        w.innerHTML = `
-        <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[94dvh] animate-fade-up">
-            <div class="flex items-start justify-between gap-3 px-5 pt-5 pb-2">
-                <div>
-                    <h3 id="bs-title" class="font-display font-extrabold text-xl text-slate-900">${L('Block time', 'إغلاق مواعيد')}</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">${L('Blocked hours disappear from the public booking page. Existing bookings are never touched.', 'الساعات المغلقة تختفي من صفحة الحجز، والحجوزات الحالية لا تتأثر.')}</p>
-                </div>
-                <button type="button" data-act="cancel" aria-label="${L('Close', 'إغلاق')}" class="shrink-0 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <div class="px-5 py-3 overflow-y-auto space-y-5">
-                <section>
-                    <div class="flex items-center justify-between mb-2">
-                        <h4 class="${secH}">${L('Day', 'اليوم')}</h4>
-                        <button type="button" id="bs-alldays" data-act="alldays" class="min-h-[44px] px-2 text-xs font-bold text-emerald-700 hover:underline cursor-pointer"></button>
-                    </div>
-                    <div id="bs-days" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5"></div>
-                </section>
-                <section>
-                    <h4 class="${secH} mb-2">${L('Time', 'الوقت')}</h4>
-                    <div id="bs-presets" class="flex flex-wrap gap-2"></div>
-                    <div class="grid grid-cols-2 gap-3 mt-3">
-                        <label class="text-xs font-bold text-slate-700">${L('From', 'من')}
-                            <select id="bs-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50 text-sm font-semibold"></select></label>
-                        <label class="text-xs font-bold text-slate-700">${L('Until', 'إلى')}
-                            <select id="bs-to" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50 text-sm font-semibold"></select></label>
-                    </div>
-                </section>
-                <section>
-                    <h4 class="${secH} mb-2">${L('Pitches', 'الملاعب')}</h4>
-                    <div id="bs-pitches" class="flex flex-wrap gap-2"></div>
-                </section>
-                <section>
-                    <h4 class="${secH} mb-2">${L('Reason', 'السبب')} <span class="normal-case tracking-normal font-semibold text-slate-400">${L('(only staff see this)', '(يراه الموظفون فقط)')}</span></h4>
-                    <div id="bs-reasons" class="flex flex-wrap gap-2"></div>
-                    <input id="bs-other" type="text" maxlength="40" class="hidden mt-2 w-full rounded-xl border border-slate-200 px-3.5 py-3 bg-slate-50 text-sm" placeholder="${L('e.g. Floodlight repair', 'مثال: إصلاح الكشافات')}">
-                </section>
-            </div>
-            <div class="px-5 pt-3 border-t border-slate-100" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));">
-                <div id="bs-sum" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5" aria-live="polite"></div>
-                <p id="bs-err" role="alert" class="hidden mt-2 text-xs font-bold text-rose-700"></p>
-                <div class="flex gap-3 mt-3">
-                    <button type="button" data-act="cancel" class="flex-1 ${BTN} border border-slate-200 text-slate-700 hover:bg-slate-50">${L('Cancel', 'إلغاء')}</button>
-                    <button type="button" id="bs-go" data-act="go" class="flex-[1.6] ${BTN} bg-rose-600 hover:bg-rose-500 text-white" disabled></button>
-                </div>
-            </div>
-        </div>`;
-        document.body.appendChild(w);
-
-        const chipBase = 'rounded-xl border-2 text-sm font-bold transition-colors cursor-pointer ';
-        $('bs-days').innerHTML = DATES.map((d) => {
-            const lb = dayLabel(d);
-            return `<button type="button" data-act="day" data-v="${d.iso}" class="${chipBase} min-h-[56px] px-1 py-1.5 text-center">
-                <span class="block text-[10px] uppercase tracking-wide opacity-75">${esc(lb.top)}</span>
-                <span class="block text-xs font-extrabold mt-0.5">${esc(lb.bottom)}</span></button>`;
-        }).join('');
-        $('bs-presets').innerHTML = PRESETS.map(([en, a, f, t]) =>
-            `<button type="button" data-act="preset" data-from="${f}" data-to="${t}" class="${chipBase} min-h-[44px] px-3.5">${L(en, a)}</button>`).join('');
-        $('bs-pitches').innerHTML = `<button type="button" id="bs-allp" data-act="allp" class="${chipBase} min-h-[44px] px-3.5">${L('All pitches', 'كل الملاعب')}</button>`
-            + PITCHES.map((p) => `<button type="button" data-act="pitch" data-v="${esc(p.id)}" class="${chipBase} min-h-[44px] px-3.5">${esc(pitchName(p.id))}</button>`).join('');
-        $('bs-reasons').innerHTML = REASONS.map(([en, a]) =>
-            `<button type="button" data-act="reason" data-v="${en}" class="${chipBase} min-h-[44px] px-3.5">${L(en, a)}</button>`).join('');
-
-        const keep = (set, v) => { if (set.has(v)) { if (set.size > 1) set.delete(v); } else set.add(v); };
-        w.addEventListener('click', (e) => {
-            if (e.target === w) { closeSheet(); return; }
-            const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
-            const a = b.dataset.act, v = b.dataset.v;
-            if (a === 'cancel') { closeSheet(); return; }
-            if (a === 'go') { submitBlock(); return; }
-            if (a === 'day') keep(sel.dates, v);
-            else if (a === 'alldays') sel.dates = sel.dates.size === DATES.length ? new Set([startDate]) : new Set(DATES.map((d) => d.iso));
-            else if (a === 'pitch') keep(sel.pitches, v);
-            else if (a === 'allp') sel.pitches = sel.pitches.size === PITCHES.length ? new Set([PITCHES[0].id]) : new Set(PITCHES.map((p) => p.id));
-            else if (a === 'preset') { sel.from = +b.dataset.from; sel.to = +b.dataset.to; }
-            else if (a === 'reason') { sel.reason = v; if (v === 'Other') setTimeout(() => $('bs-other') && $('bs-other').focus(), 0); }
-            paintSheet();
-        });
-        $('bs-from').addEventListener('change', (e) => { sel.from = +e.target.value; if (sel.to <= sel.from) sel.to = sel.from + 1; paintSheet(); });
-        $('bs-to').addEventListener('change', (e) => { sel.to = +e.target.value; paintSheet(); });
-        $('bs-other').addEventListener('input', (e) => { sel.other = e.target.value; });
-
-        onKey = (e) => {
-            if (!sheet) return;
-            if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
-            if (e.key !== 'Tab') return;
-            const f = [...sheet.querySelectorAll('button:not([disabled]), select, input:not(.hidden)')].filter((x) => x.offsetParent !== null);
-            if (!f.length) return;
-            const first = f[0], last = f[f.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        };
-        document.addEventListener('keydown', onKey, true);
-
-        lucide.createIcons();
-        paintSheet();
-        const firstOn = w.querySelector('[data-act=day][aria-pressed=true]'); if (firstOn) firstOn.focus();
-
-        loadLocks().then((rows) => { locks = rows; }).catch((e) => { console.warn(e); locks = []; locksFailed = true; })
-            .finally(() => { if (sheet === w) paintSheet(); });
-    }
-
-    // Entry points used by the rest of the staff console
-    window.openBlockSheet = openBlockSheet;
-    window.openRangeBlock = () => openBlockSheet({});
-    window.openBlockChooser = (pitchId, dateIso, hour) =>
-        openBlockSheet({ dates: [dateIso], pitches: [pitchId], from: Number(hour), to: Number(hour) + 1 });
-    window.toggleMaintenanceHour = async (pitchId, dateIso, hour, shouldBlock) => {
-        if (shouldBlock) { window.openBlockChooser(pitchId, dateIso, hour); return; }
-        try {
-            await reopenWhere((q) => q.eq('pitch_id', pitchId).eq('booking_date', dateIso)
-                .gte('half_hour_slot', Number(hour)).lt('half_hour_slot', Number(hour) + 1), reopenedMsg);
-        } catch (e) { showToast(e.message || 'Error', 'info'); await refreshAll(); }
-    };
-
-    // ---------- Blocked Time card: week strip + grouped list ----------
-    let cache = null;
 
     function layout() {
         if ($('blocks-card')) return;
+        // left column: slot control + blocked days
         const slotCard = $('admin-slots-grid').closest('.lg\\:col-span-7');
         const left = document.createElement('div');
         left.className = 'lg:col-span-7 space-y-6';
@@ -3581,193 +3424,113 @@ window.arPattern = (raw) => {
         left.appendChild(slotCard);
         const card = document.createElement('div');
         card.id = 'blocks-card';
-        card.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm';
+        card.className = 'bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm';
         card.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <h2 id="blk-title" class="font-display font-bold text-lg text-slate-900"></h2>
-                    <p id="blk-sub" class="text-xs text-slate-500 mt-0.5"></p>
-                </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+                <div><h2 class="font-display font-bold text-lg text-slate-900">Blocked Days</h2>
+                <p class="text-xs text-slate-500">Maintenance blocks for the next 7 days.</p></div>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" id="blk-all" data-act="reopen-all" class="hidden ${BTN} border border-emerald-300 text-emerald-700 hover:bg-emerald-50"></button>
-                    <button type="button" id="blk-add" data-act="add" class="${BTN} inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white"></button>
+                    <button type="button" id="blk-add" class="${BTN}bg-rose-600 hover:bg-rose-500 text-white">Block range / whole day</button>
+                    <button type="button" id="blk-all" class="hidden ${BTN}border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock all</button>
                 </div>
             </div>
-            <div id="blk-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2 mt-4"></div>
-            <p id="blk-legend" class="text-[11px] text-slate-500 mt-2"></p>
-            <div id="blk-list" class="space-y-2.5 mt-4" aria-live="polite"></div>`;
+            <div id="blk-list" class="space-y-2.5"></div>`;
         left.appendChild(card);
-        card.addEventListener('click', onCardClick);
+        $('blk-add').onclick = () => window.openRangeBlock && window.openRangeBlock();
+        $('blk-all').onclick = () => {
+            const days = [...document.querySelectorAll('#blk-list [data-unblock]')].map((b) => b.dataset.unblock);
+            if (days.length && confirm('Reopen every blocked day?')) unblock(days, 'All blocked days reopened.');
+        };
+        // right column: most urgent first
         const pending = $('admin-pending-list').closest('.rounded-2xl');
         pending.parentElement.insertAdjacentElement('afterbegin', pending);
-        $('admin-date-select').parentElement.classList.add('flex-wrap');
     }
 
-    // contiguous half-slots with the same reason become one range
-    function toRanges(slots) {
-        const s = slots.slice().sort((a, b) => a.h - b.h);
-        const out = []; let cur = null;
-        for (const x of s) {
-            if (cur && x.h === cur.b && x.note === cur.note) cur.b = x.h + 0.5;
-            else { cur = { a: x.h, b: x.h + 0.5, note: x.note }; out.push(cur); }
-        }
-        return out;
-    }
-
-    function paintBlocks() {
-        if (!cache || !$('blocks-card')) return;
+    async function render() {
+        layout();
+        const { data, error } = await db.from('slot_locks')
+            .select('pitch_id, booking_date, half_hour_slot')
+            .eq('lock_type', 'maintenance')
+            .in('booking_date', DATES.map((d) => d.iso));
+        if (error) throw new Error(error.message);
         const byDay = new Map();
-        cache.forEach((r) => {
-            if (!isIsoDate(r.booking_date) || !/^[a-z0-9-]+$/i.test(r.pitch_id)) return;
+        (data || []).forEach((r) => {
+            if (!isIsoDate(r.booking_date)) return;
             const day = byDay.get(r.booking_date) || new Map();
             const list = day.get(r.pitch_id) || [];
-            list.push({ h: Number(r.half_hour_slot), note: r.note || '' });
-            day.set(r.pitch_id, list); byDay.set(r.booking_date, day);
+            list.push(Number(r.half_hour_slot));
+            day.set(r.pitch_id, list);
+            byDay.set(r.booking_date, day);
         });
-        const total = PITCHES.length * FULL;
-        const selected = $('admin-date-select').value;
-
-        $('blk-title').textContent = L('Blocked Time', 'الإغلاقات');
-        $('blk-sub').textContent = L('Next 7 days. Tap a day to open its schedule.', 'الأيام السبعة القادمة. اضغط على يوم لعرض جدوله.');
-        $('blk-add').innerHTML = `<i data-lucide="ban" class="w-4 h-4"></i><span>${L('Block time', 'إغلاق مواعيد')}</span>`;
-        $('blk-all').textContent = L('Reopen all', 'فتح الكل');
-        $('blk-all').classList.toggle('hidden', byDay.size < 2);
-        $('blk-legend').textContent = L('The bar shows how much of each day is closed across all pitches.', 'الشريط يوضح نسبة الإغلاق في كل يوم لجميع الملاعب.');
-
-        $('blk-strip').innerHTML = DATES.map((d, i) => {
-            const day = byDay.get(d.iso);
-            const n = day ? [...day.values()].reduce((s, a) => s + a.length, 0) : 0;
-            const pct = Math.min(100, Math.round((n / total) * 100));
-            const status = pct === 0 ? L('open', 'متاح') : pct >= 100 ? L('closed', 'مغلق') : L(`${pct}% closed`, `مغلق ${pct}%`);
-            const top = i === 0 ? L('Today', 'اليوم') : weekday(d.iso);
-            const isSel = d.iso === selected;
-            return `<button type="button" data-act="goday" data-v="${d.iso}" aria-pressed="${isSel}" aria-label="${esc(dayLabel(d).full + ', ' + status)}"
-                class="rounded-xl border-2 px-1 py-2 text-center min-h-[64px] transition-colors cursor-pointer ${isSel ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 bg-white hover:border-slate-300'}">
-                <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 truncate">${esc(top)}</span>
-                <span class="block font-display font-extrabold text-sm text-slate-900 mt-0.5">${Number(d.iso.slice(8, 10))}</span>
-                <span class="mt-1.5 mx-1 block h-1.5 rounded-full bg-slate-200 overflow-hidden"><span class="block h-full rounded-full ${pct >= 100 ? 'bg-rose-600' : 'bg-amber-500'}" style="width:${pct}%"></span></span>
-            </button>`;
-        }).join('');
-
-        const days = DATES.filter((d) => byDay.has(d.iso));
-        if (!days.length) {
-            $('blk-list').innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 py-6 text-center">
-                <div class="text-sm font-bold text-slate-700">${L('Nothing is blocked', 'لا توجد إغلاقات')}</div>
-                <div class="text-xs text-slate-500 mt-0.5">${L('All pitches are open for booking.', 'كل الملاعب متاحة للحجز.')}</div></div>`;
-        } else {
-            $('blk-list').innerHTML = days.map((d) => {
-                const day = byDay.get(d.iso);
-                // group pitches that share the same range + reason into one row
-                const groups = new Map();
-                PITCHES.filter((p) => day.has(p.id)).forEach((p) => {
-                    toRanges(day.get(p.id)).forEach((r) => {
-                        const k = r.a + '|' + r.b + '|' + r.note;
-                        const g = groups.get(k) || { ...r, pitches: [] };
-                        g.pitches.push(p.id); groups.set(k, g);
-                    });
-                });
-                const rows = [...groups.values()].sort((x, y) => x.a - y.a);
-                const allClosed = PITCHES.every((p) => (day.get(p.id) || []).length >= FULL);
-                const lb = dayLabel(d);
-                const rowsHtml = rows.map((g) => {
-                    const whole = g.a <= DAY_START && g.b >= DAY_END;
-                    const who = g.pitches.length === PITCHES.length ? L('All pitches', 'كل الملاعب') : g.pitches.map(pitchName).join(', ');
-                    const when = whole ? L('Whole day', 'اليوم كاملاً') : formatTimeRange(g.a, g.b - g.a);
-                    return `<div class="flex items-center justify-between gap-3 py-1">
-                        <div class="min-w-0 text-xs blk-rose text-rose-900">
-                            <span class="font-bold">${esc(who)}</span> · <bdi>${esc(when)}</bdi>
-                            <span class="blk-sub text-rose-700"> · ${esc(reasonText(g.note))}</span>
-                        </div>
-                        <button type="button" data-act="reopen-range" data-pitches="${esc(g.pitches.join(','))}" data-date="${d.iso}" data-a="${g.a}" data-b="${g.b}"
-                            class="shrink-0 min-h-[44px] px-3 rounded-xl border border-emerald-300 bg-white text-emerald-700 text-xs font-bold hover:bg-emerald-50 cursor-pointer">${L('Reopen', 'فتح')}</button>
-                    </div>`;
-                }).join('');
-                return `<div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-extrabold blk-rose text-rose-900">${esc(lb.full)}</span>
-                        ${allClosed ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">${L('All pitches closed', 'كل الملاعب مغلقة')}</span>` : ''}</div>
-                        ${rows.length > 1 ? `<button type="button" data-act="reopen-day" data-date="${d.iso}" class="min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-700 hover:underline cursor-pointer">${L('Reopen day', 'فتح اليوم')}</button>` : ''}
-                    </div>
-                    <div class="mt-1 divide-y divide-rose-200/60">${rowsHtml}</div>
-                </div>`;
+        const days = DATES.map((d) => d.iso).filter((iso) => byDay.has(iso));
+        $('blk-all').classList.toggle('hidden', days.length < 2);
+        $('blk-list').innerHTML = days.length ? days.map((iso) => {
+            const day = byDay.get(iso);
+            const allClosed = PITCHES.every((p) => (day.get(p.id) || []).length >= FULL);
+            const rows = PITCHES.filter((p) => day.has(p.id)).map((p) => {
+                const slots = day.get(p.id);
+                return `<div class="text-xs text-rose-800 mt-0.5"><span class="font-bold">${name(p.id)}</span> · <span>${slots.length >= FULL ? 'Whole day' : ranges(slots)}</span></div>`;
             }).join('');
-        }
-        paintHere();
-        lucide.createIcons();
-    }
-
-    // "Reopen day" next to the date picker: reopens the selected pitch for the selected day
-    function paintHere() {
-        const dSel = $('admin-date-select'), pSel = $('admin-pitch-select');
-        if (!dSel || !pSel) return;
+            return `<div class="p-3 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-extrabold text-rose-900">${label(iso)}</span>
+                    ${allClosed ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">All pitches closed</span>' : ''}</div>
+                    ${rows}
+                </div>
+                <button type="button" data-unblock="${iso}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock</button>
+            </div>`;
+        }).join('') : '<p class="text-xs text-slate-500 py-2 text-center">No blocked days.</p>';
         let hb = $('blk-here');
         if (!hb) {
             hb = document.createElement('button');
             hb.type = 'button'; hb.id = 'blk-here';
-            hb.className = BTN + 'bg-emerald-600 hover:bg-emerald-500 text-white !px-3 text-xs';
-            dSel.insertAdjacentElement('afterend', hb);
-            hb.onclick = async () => {
-                const pid = pSel.value, d = dSel.value;
-                hb.disabled = true;
-                try { await reopenWhere((q) => q.eq('pitch_id', pid).eq('booking_date', d), reopenedMsg); }
-                catch (e) { showToast(e.message || 'Error', 'info'); await refreshAll(); }
-                hb.disabled = false;
-            };
+            hb.className = BTN + 'bg-emerald-600 hover:bg-emerald-500 text-white';
+            hb.textContent = 'Unblock this day';
+            $('admin-date-select').insertAdjacentElement('afterend', hb);
+            $('admin-date-select').parentElement.classList.add('flex-wrap');
         }
-        hb.textContent = L('Reopen day', 'فتح اليوم');
-        hb.title = L('Reopen every blocked hour for this pitch on this day', 'فتح كل الساعات المغلقة لهذا الملعب في هذا اليوم');
-        const has = (cache || []).some((r) => r.pitch_id === pSel.value && r.booking_date === dSel.value);
-        hb.classList.toggle('hidden', !has);
+        const pid = $('admin-pitch-select').value, d = $('admin-date-select').value;
+        hb.classList.toggle('hidden', !(byDay.get(d) && byDay.get(d).has(pid)));
+        hb.onclick = async () => {
+            hb.disabled = true;
+            const { error } = await db.from('slot_locks').delete().eq('lock_type', 'maintenance').eq('pitch_id', pid).eq('booking_date', d);
+            hb.disabled = false;
+            showToast(error ? error.message : 'Day reopened.', error ? 'info' : 'success');
+            try { await populateWalkInHours(); } catch (e) {}
+            await renderAdminPanel();
+        };
+        $('blk-list').querySelectorAll('[data-unblock]').forEach((b) => {
+            b.onclick = () => unblock([b.dataset.unblock], 'Day reopened.');
+        });
     }
 
-    async function onCardClick(e) {
-        const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
-        const a = b.dataset.act;
-        if (a === 'add') { openBlockSheet({}); return; }
-        if (a === 'goday') {
-            if (isIsoDate(b.dataset.v)) {
-                $('admin-date-select').value = b.dataset.v;
-                await window.renderAdminPanel();
-                $('admin-slots-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-            return;
-        }
-        b.disabled = true;
+    async function unblock(days, msg) {
+        document.querySelectorAll('#blocks-card button').forEach((b) => { b.disabled = true; });
         try {
-            if (a === 'reopen-range' && isIsoDate(b.dataset.date)) {
-                const ids = b.dataset.pitches.split(',').filter((x) => /^[a-z0-9-]+$/i.test(x));
-                await reopenWhere((q) => q.in('pitch_id', ids).eq('booking_date', b.dataset.date)
-                    .gte('half_hour_slot', Number(b.dataset.a)).lt('half_hour_slot', Number(b.dataset.b)), reopenedMsg);
-            } else if (a === 'reopen-day' && isIsoDate(b.dataset.date)) {
-                await reopenWhere((q) => q.eq('booking_date', b.dataset.date), reopenedMsg);
-            } else if (a === 'reopen-all') {
-                const days = [...new Set((cache || []).map((r) => r.booking_date).filter(isIsoDate))];
-                if (days.length) await reopenWhere((q) => q.in('booking_date', days), reopenedMsg);
-            }
-        } catch (err) { showToast(err.message || 'Error', 'info'); await refreshAll(); }
-        b.disabled = false;
+            const { error } = await db.from('slot_locks').delete()
+                .eq('lock_type', 'maintenance').in('booking_date', days);
+            if (error) throw new Error(error.message);
+            showToast(msg, 'success');
+        } catch (e) {
+            showToast(e.message || 'Could not unblock.', 'info');
+        }
+        try { await populateWalkInHours(); } catch (e) {}
+        await renderAdminPanel();
     }
 
-    async function renderBlocks() {
-        layout();
-        const { data, error } = await db.from('slot_locks')
-            .select('pitch_id, booking_date, half_hour_slot, note')
-            .eq('lock_type', 'maintenance')
-            .in('booking_date', DATES.map((d) => d.iso));
-        if (error) throw new Error(error.message);
-        cache = data || [];
-        paintBlocks();
-    }
+    Object.assign(AR_TEXT, {
+        'Blocked Days': 'الأيام المغلقة', 'Maintenance blocks for the next 7 days.': 'إغلاقات الصيانة خلال 7 أيام قادمة.',
+        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل', 'Unblock this day': 'فتح هذا اليوم', 'Confirm': 'تأكيد', 'Pick a valid range.': 'اختر فترة صحيحة.',
+        'Whole day': 'اليوم كاملاً', 'All pitches closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
+        'Day reopened.': 'تم فتح اليوم.', 'All blocked days reopened.': 'تم فتح كل الأيام المغلقة.',
+        'Part of this hour is already booked or blocked.': 'جزء من هذه الساعة محجوز أو مغلق بالفعل.'
+    });
 
     const prev = window.renderAdminPanel;
     window.renderAdminPanel = async function () {
         try { return await prev.apply(this, arguments); }
-        finally { if (state.staffAuthenticated && db) { try { await renderBlocks(); } catch (e) { console.warn(e); } } }
+        finally { if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } } }
     };
-
-    // keep the card in the right language when the language toggle is used
-    new MutationObserver(() => { try { paintBlocks(); } catch (e) {} })
-        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
