@@ -3397,6 +3397,25 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
                 <button type="button" data-unblock="${iso}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock</button>
             </div>`;
         }).join('') : '<p class="text-xs text-slate-500 py-2 text-center">No blocked days.</p>';
+        let hb = $('blk-here');
+        if (!hb) {
+            hb = document.createElement('button');
+            hb.type = 'button'; hb.id = 'blk-here';
+            hb.className = BTN + 'bg-emerald-600 hover:bg-emerald-500 text-white';
+            hb.textContent = 'Unblock this day';
+            $('admin-date-select').insertAdjacentElement('afterend', hb);
+            $('admin-date-select').parentElement.classList.add('flex-wrap');
+        }
+        const pid = $('admin-pitch-select').value, d = $('admin-date-select').value;
+        hb.classList.toggle('hidden', !(byDay.get(d) && byDay.get(d).has(pid)));
+        hb.onclick = async () => {
+            hb.disabled = true;
+            const { error } = await db.from('slot_locks').delete().eq('lock_type', 'maintenance').eq('pitch_id', pid).eq('booking_date', d);
+            hb.disabled = false;
+            showToast(error ? error.message : 'Day reopened.', error ? 'info' : 'success');
+            try { await populateWalkInHours(); } catch (e) {}
+            await renderAdminPanel();
+        };
         $('blk-list').querySelectorAll('[data-unblock]').forEach((b) => {
             b.onclick = () => unblock([b.dataset.unblock], 'Day reopened.');
         });
@@ -3418,7 +3437,7 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
 
     Object.assign(AR_TEXT, {
         'Blocked Days': 'الأيام المغلقة', 'Maintenance blocks for the next 7 days.': 'إغلاقات الصيانة خلال 7 أيام قادمة.',
-        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل',
+        'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل', 'Unblock this day': 'فتح هذا اليوم',
         'Whole day': 'اليوم كاملاً', 'All pitches closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
         'Day reopened.': 'تم فتح اليوم.', 'All blocked days reopened.': 'تم فتح كل الأيام المغلقة.',
         'Part of this hour is already booked or blocked.': 'جزء من هذه الساعة محجوز أو مغلق بالفعل.'
@@ -3426,9 +3445,8 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
 
     const prev = window.renderAdminPanel;
     window.renderAdminPanel = async function () {
-        const r = await prev.apply(this, arguments);
-        if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } }
-        return r;
+        try { return await prev.apply(this, arguments); }
+        finally { if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } } }
     };
 })();
 </script>
