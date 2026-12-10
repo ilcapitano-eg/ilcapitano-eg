@@ -958,6 +958,9 @@
         // ---------------------------------------------------------------------
         // A. SUPABASE CONFIGURATION (Replace SUPABASE_ANON_KEY with your public key)
         // ---------------------------------------------------------------------
+        const escapeHtml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const isIsoDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? ''));
+
         const SUPABASE_URL = 'https://tvivavmtvxmiqkojieaa.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_iSk-nUTtSHvnz9S_kvfhYg_zOSX1WSw';
 
@@ -984,7 +987,7 @@
                 if (!db) return [];
                 const { data, error } = await db
                     .from('slot_locks')
-                    .select('half_hour_slot, lock_type, note, booking_id')
+                    .select(state.staffAuthenticated ? 'half_hour_slot, lock_type, note' : 'half_hour_slot, lock_type')
                     .eq('pitch_id', pitchId)
                     .eq('booking_date', dateStr)
                     .order('half_hour_slot', { ascending: true });
@@ -2429,6 +2432,7 @@
             document.getElementById('admin-stat-blocked').textContent = blockedHalfSlots;
 
             const grid = document.getElementById('admin-slots-grid');
+            if (!isIsoDate(dateIso) || !/^[a-z0-9-]+$/i.test(pitchId)) { grid.innerHTML = ''; return; }
             grid.innerHTML = HOURS.map((hour) => {
                 const lockA = lockMap.get(hour);
                 const lockB = lockMap.get(hour + 0.5);
@@ -2458,7 +2462,7 @@
                                 <span class="font-bold text-sm text-rose-900">${formatHour(hour)}</span>
                                 <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>
                             </div>
-                            <span class="block text-[11px] font-semibold text-rose-700 mt-1 truncate">${lock.note || 'Maintenance'} (Reopen)</span>
+                            <span class="block text-[11px] font-semibold text-rose-700 mt-1 truncate">${escapeHtml(lock.note || 'Maintenance')} (Reopen)</span>
                         </button>
                     `;
                 }
@@ -2692,7 +2696,7 @@
             lucide.createIcons();
         });
     </script>
-<!-- Il Capitano fixes: paste this whole block just before </body>, AFTER your main <script> -->
+<!-- Il Capitano fixes: paste this whole block just before </body>, AFTER your main script -->
 <script>
 (() => {
     const esc = (v) => typeof v === 'string'
@@ -2735,9 +2739,6 @@
         pass_code: esc(b.pass_code),
         status: esc(b.status)
     }));
-    const baseSlots = PitchAPI.getUnavailableSlots;
-    PitchAPI.getUnavailableSlots = async (p, d) =>
-        (await baseSlots(p, d)).map((r) => ({ ...r, note: esc(r.note) }));
     const baseConfirm = showConfirmationModal;
     showConfirmationModal = (b) => baseConfirm({
         ...b, customerName: esc(b.customerName), paymentMethod: esc(b.paymentMethod)
@@ -2751,17 +2752,7 @@
     const baseToast = showToast;
     showToast = (message, type) => baseToast(esc(message), type);
 
-    // 6. Copy: correct deposit and cancellation answers, one brand name
-    const answers = document.querySelectorAll('.faq-answer');
-    if (answers[0]) answers[0].textContent = 'Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.';
-    if (answers[2]) answers[2].textContent = 'Yes. Choose a 100 EGP prepayment at checkout, and pay the remaining balance at reception before kick-off.';
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-        if (node.parentElement.tagName !== 'SCRIPT') {
-            node.nodeValue = node.nodeValue.replace(/ArenaPitch/g, 'Il Capitano');
-        }
-    }
+    // 6. Brand name in Arabic
     AR_TEXT['Il Capitano Sports Complex'] = 'مجمع إل كابيتانو الرياضي';
 })();
 </script>
@@ -2825,7 +2816,7 @@ Object.assign(AR_TEXT, {
 });
 </script>
 <script>
-Object.assign(AR_TEXT, { 'Awaiting Payment':'بانتظار الدفع', 'No bookings are waiting for payment.':'لا توجد حجوزات بانتظار الدفع.', 'No confirmed or cancelled reservations for this date.':'لا توجد حجوزات مؤكدة أو ملغية في هذا اليوم.', 'Releasing soon':'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', '4G Turf':'عشب 4G', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
+Object.assign(AR_TEXT, { 'Awaiting Payment':'بانتظار الدفع', 'No bookings are waiting for payment.':'لا توجد حجوزات بانتظار الدفع.', 'Releasing soon':'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.':'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked':'محجوز بالكامل', 'Time passed':'انتهى الوقت', 'Not enough time':'الوقت لا يكفي', 'The Venue':'الملعب', 'Send payment by InstaPay or wallet to:':'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:':'اسم صاحب الحساب:',
  'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.':'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.' });
 </script>
 <script>
@@ -2862,14 +2853,8 @@ window.arPattern = (raw) => {
     const words = { Today:'اليوم', Tomorrow:'غداً', Sat:'السبت', Sun:'الأحد', Mon:'الاثنين', Tue:'الثلاثاء', Wed:'الأربعاء', Thu:'الخميس', Fri:'الجمعة',
         Jan:'يناير', Feb:'فبراير', Mar:'مارس', Apr:'أبريل', May:'مايو', Jun:'يونيو', Jul:'يوليو', Aug:'أغسطس', Sep:'سبتمبر', Oct:'أكتوبر', Nov:'نوفمبر', Dec:'ديسمبر' };
     Object.assign(AR_TEXT, { 'Live availability':'المواعيد مباشرة', '5v5 • 4G Turf':'خماسي • عشب 4G', 'Paid in full':'مدفوع بالكامل' });
-    const faq = ['الإلغاء مجاني حتى 12 ساعة قبل المباراة. تواصل مع الملعب ومعك كود الحجز للإلغاء أو تغيير الموعد. الإلغاء المتأخر يُفقدك المقدم ما لم يُحجز الموعد مرة أخرى.',
-        'نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية.',
-        'نعم. اختر مقدم 100 جنيه وادفع الباقي في الاستقبال قبل المباراة.',
-        'يمكنك إضافة الكرة والأطقم والمياه والحكم أثناء الحجز، أو استئجارها من الاستقبال حسب المتاح.'];
-    document.querySelectorAll('.faq-answer').forEach((el, i) => {
-        const en = el.textContent.trim().replace(/\s+/g, ' ');
-        el.textContent = en;
-        AR_TEXT[en] = faq[i];
+    document.querySelectorAll('.faq-answer').forEach((el) => {
+        el.textContent = el.textContent.trim().replace(/\s+/g, ' ');
     });
     const translate = (t) => AR_TEXT[t]
         || (/^(Today|Tomorrow|Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(t) ? t.replace(/[A-Za-z]+/g, (w) => words[w] || w) : null)
@@ -3009,7 +2994,8 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
     const wrap = document.createElement('div');
     wrap.id = 'block-chooser';
     wrap.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
-    const when = (typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso;
+    if (!isIsoDate(dateIso)) return;
+    const when = escapeHtml((typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso);
     wrap.innerHTML = `
       <div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
         <h3 class="font-display font-extrabold text-lg text-slate-900">${T.title}</h3>
@@ -3335,6 +3321,6 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
     };
 })();
 </script>
-<script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
+<script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
 </body>
 </html>
