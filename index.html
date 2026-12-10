@@ -843,6 +843,13 @@
                     <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
                 </div>
 
+                <!-- Optional payment screenshot (sent to staff right after the slot is held) -->
+                <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+                    <label for="checkout-shot" class="block text-xs font-bold text-slate-900">Paid already? Attach your transfer screenshot (optional)</label>
+                    <input id="checkout-shot" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-900 file:font-bold file:cursor-pointer">
+                    <p class="text-[11px] text-slate-500">You can also send it later from the confirmation screen or My Bookings.</p>
+                </div>
+
                 <!-- Venue Rules Checkbox -->
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                     <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
@@ -2098,6 +2105,21 @@
             closeCheckoutModal();
             await refreshActiveSlots();
             showConfirmationModal(confirmedRecord);
+
+            // If a screenshot was attached at checkout, send it now that we have the pass code
+            const shotInput = document.getElementById('checkout-shot');
+            const shotFile = shotInput && shotInput.files[0];
+            if (shotFile) {
+                const shotStatus = document.getElementById('shot-status');
+                shotStatus.textContent = 'Sending your screenshot...';
+                try {
+                    await sendScreenshot(result.passCode, shotFile);
+                    shotStatus.textContent = 'Screenshot sent! Staff will verify your payment.';
+                } catch (err) {
+                    shotStatus.textContent = (err.message || 'Could not send.') + ' You can try again below.';
+                }
+                shotInput.value = '';
+            }
         }
 
         function showConfirmationModal(booking) {
