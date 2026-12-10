@@ -1401,13 +1401,18 @@
         // Operating hours: 3 PM to 4 AM (hours 24-27 are after midnight)
         const HOURS = Array.from({ length: 13 }, (_, i) => i + 15);
 
+        // Venue clock: Cairo time. The business day ends at 4 AM.
+        function cairoNow() {
+            return new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+        }
+
         function generateNext7Days() {
+            const base = cairoNow();
+            base.setHours(base.getHours() - 4); // the day ends at 4 AM
             const days = [];
-            const baseDate = new Date(Date.now() - 4 * 3600000); // the day ends at 4 AM
             for (let i = 0; i < 7; i++) {
-                const d = new Date(baseDate);
-                d.setDate(baseDate.getDate() + i);
-                const iso = d.toISOString().split('T')[0];
+                const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, 12);
+                const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
                 const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
                 const monthDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                 days.push({ iso, dayName, monthDay, fullLabel: `${dayName}, ${monthDay}` });
@@ -1686,7 +1691,7 @@
 
         function hasPassed(dateIso, hour) {
             const [y, m, d] = dateIso.split('-').map(Number);
-            return new Date(y, m - 1, d, hour) <= new Date();
+            return new Date(y, m - 1, d, hour) <= cairoNow();
         }
 
         function freePitches(hour) {
@@ -3200,6 +3205,34 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
         const r = await prev.apply(this, arguments);
         try { ensureStaffUI(); updateToday(); addPaidButtons(); if ($('bk-search')?.value.trim().length >= 3) searchBookings().catch(() => {}); } catch (e) { console.warn(e); }
         return r;
+    };
+})();
+</script>
+<script>
+// Day rollover at 4 AM Cairo, and jump to the right date after confirming a booking
+(() => {
+    setInterval(() => {
+        try {
+            const open = (id) => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); };
+            if (generateNext7Days()[0].iso === DATES[0].iso) return;
+            if (open('checkout-modal') || open('my-bookings-drawer') || document.getElementById('block-chooser') || document.getElementById('range-block')) return;
+            const conf = document.getElementById('conf-code')?.closest('.fixed');
+            if (conf && !conf.classList.contains('hidden')) return;
+            location.reload();
+        } catch (e) {}
+    }, 60000);
+
+    const orig = window.confirmPayment;
+    window.confirmPayment = async function (id) {
+        let date = null;
+        try { const { data } = await db.from('bookings').select('booking_date').eq('id', id).maybeSingle(); date = data && data.booking_date; } catch (e) {}
+        await orig.apply(this, arguments);
+        const sel = document.getElementById('admin-date-select');
+        if (date && sel && sel.value !== date && [...sel.options].some((o) => o.value === date)) {
+            sel.value = date;
+            await renderAdminPanel();
+            showToast('Confirmed. Showing ' + date + ', where this booking now appears.', 'info');
+        }
     };
 })();
 </script>
