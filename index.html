@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <title>Il Capitano | 5v5 Pitch Reservations</title>
@@ -775,7 +776,7 @@
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
             <!-- Modal Header -->
-            <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+            <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10 select-none">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Final Step</span>
                     <h3 class="font-display font-extrabold text-xl text-slate-900">Complete Your Reservation</h3>
@@ -843,13 +844,6 @@
                     <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.</p>
                 </div>
 
-                <!-- Optional payment screenshot (sent to staff right after the slot is held) -->
-                <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
-                    <label for="checkout-shot" class="block text-xs font-bold text-slate-900">Paid already? Attach your transfer screenshot (optional)</label>
-                    <input id="checkout-shot" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-900 file:font-bold file:cursor-pointer">
-                    <p class="text-[11px] text-slate-500">You can also send it later from the confirmation screen or My Bookings.</p>
-                </div>
-
                 <!-- Venue Rules Checkbox -->
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                     <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
@@ -899,7 +893,12 @@
 
                 <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
                     <p class="text-xs font-bold text-slate-900">Paid already? Send your transfer screenshot</p>
-                    <input id="shot-input" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-900 file:font-bold file:cursor-pointer">
+                    <input id="shot-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" onchange="document.getElementById('shot-name').textContent = this.files[0] ? this.files[0].name : (document.documentElement.lang === 'ar' ? 'لم يتم اختيار صورة' : 'No image chosen')">
+                    <label for="shot-input" class="flex items-center gap-2 w-full min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-slate-600 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-900 shrink-0">Choose image</span>
+                        <span id="shot-name" dir="auto" class="text-xs text-slate-500 truncate min-w-0">No image chosen</span>
+                    </label>
                     <button id="shot-btn" onclick="sendConfirmedScreenshot()" class="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-1.5 transition-colors cursor-pointer">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         <span>Send screenshot to staff</span>
@@ -2106,34 +2105,21 @@
             await refreshActiveSlots();
             showConfirmationModal(confirmedRecord);
 
-            // If a screenshot was attached at checkout, send it now that we have the pass code
-            const shotInput = document.getElementById('checkout-shot');
-            const shotFile = shotInput && shotInput.files[0];
-            if (shotFile) {
-                const shotStatus = document.getElementById('shot-status');
-                shotStatus.textContent = 'Sending your screenshot...';
-                try {
-                    await sendScreenshot(result.passCode, shotFile);
-                    shotStatus.textContent = 'Screenshot sent! Staff will verify your payment.';
-                } catch (err) {
-                    shotStatus.textContent = (err.message || 'Could not send.') + ' You can try again below.';
-                }
-                shotInput.value = '';
-            }
         }
 
         function showConfirmationModal(booking) {
             document.getElementById('conf-code').textContent = booking.passCode;
             document.getElementById('conf-details').innerHTML = `
-                <div class="flex justify-between"><span class="text-slate-400">Pitch:</span><span class="font-bold text-slate-900">${booking.pitchName} (${booking.format})</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Date & Time:</span><span class="font-bold text-slate-900">${booking.dateLabel}, ${formatTimeRange(booking.startHour, booking.duration)}</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Organizer:</span><span class="font-bold text-slate-900">${booking.customerName}</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Prepayment:</span><span class="font-bold text-emerald-700">${formatEGP(calculatePrepayment(booking.total))} (${booking.paymentMethod})</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Total Match Cost:</span><span class="font-bold text-slate-900">${formatEGP(booking.total)}</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Pitch:</span><span class="font-bold text-slate-900 text-right">${booking.pitchName} (${booking.format})</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Date & Time:</span><span class="font-bold text-slate-900 text-right">${booking.dateLabel}, ${formatTimeRange(booking.startHour, booking.duration)}</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Organizer:</span><span class="font-bold text-slate-900 text-right">${booking.customerName}</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">${booking.paymentMethod === 'Full Payment' ? 'Pay now:' : 'Prepayment:'}</span><span class="font-bold text-emerald-700 text-right">${formatEGP(booking.paymentMethod === 'Full Payment' ? booking.total : calculatePrepayment(booking.total))} <span class="font-normal text-slate-500">(InstaPay / Wallet)</span></span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Total Match Cost:</span><span class="font-bold text-slate-900">${formatEGP(booking.total)}</span></div>
             `;
 
             document.getElementById('shot-status').textContent = '';
             document.getElementById('shot-input').value = '';
+            document.getElementById('shot-input').dispatchEvent(new Event('change'));
             const modal = document.getElementById('confirmation-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -2195,6 +2181,7 @@
                 await sendScreenshot(b.passCode, input.files[0]);
                 status.textContent = 'Sent! Staff will verify your payment.';
                 input.value = '';
+                input.dispatchEvent(new Event('change'));
             } catch (e) {
                 status.textContent = e.message;
             } finally {
@@ -2785,13 +2772,32 @@
                     renderTimeSlotsGrid();
                 }
 
-                PitchAPI.subscribeToSlotChanges(async () => {
-                    await refreshActiveSlots();
-                    await syncSavedPassesStatusFromDB();
-                    renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
-                    if (state.isAdminMode && state.staffAuthenticated) {
-                        await renderAdminPanel();
+                let liveRefreshBusy = false;
+                const liveRefresh = async () => {
+                    if (liveRefreshBusy) return;
+                    liveRefreshBusy = true;
+                    try {
+                        await refreshActiveSlots();
+                        await syncSavedPassesStatusFromDB();
+                        renderMyBookingsList(state.lastConfirmedBooking?.passCode || null);
+                        if (state.isAdminMode && state.staffAuthenticated) {
+                            await renderAdminPanel();
+                        }
+                    } catch (err) {
+                        console.warn('Live refresh failed:', err.message);
+                    } finally {
+                        liveRefreshBusy = false;
                     }
+                };
+
+                PitchAPI.subscribeToSlotChanges(liveRefresh);
+
+                // Polling fallback in case Realtime events do not arrive
+                setInterval(() => {
+                    if (document.visibilityState === 'visible') liveRefresh();
+                }, 20000);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') liveRefresh();
                 });
             } else {
                 renderTimeSlotsGrid();
@@ -3556,5 +3562,8 @@ function openBlockChooser(currentPitchId, dateIso, hour) {
 })();
 </script>
 <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
+<script>
+try { Object.assign(AR_TEXT, { 'Pay now:': 'المدفوع الآن:', 'Choose image': 'اختر صورة', 'No image chosen': 'لم يتم اختيار صورة' }); } catch (e) {}
+</script>
 </body>
 </html>
