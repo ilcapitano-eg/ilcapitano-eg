@@ -4139,6 +4139,122 @@
             };
         })();
     </script>
+
+    <script>
+// Staff: Spam & IP bans panel (ban, unban, unban all)
+// PASTE THIS WHOLE BLOCK just before </body>, after the last </script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const BTN = 'min-h-[44px] px-4 rounded-xl font-bold text-sm ';
+    const IP_OK = /^[0-9A-Fa-f:.]{3,64}$/;
+    const toast = (m, t = 'success') => { try { showToast(m, t); } catch (e) {} };
+
+    function ensure() {
+        if ($('ipban-card')) return;
+        const ws = $('staff-workspace');
+        if (!ws) return;
+        const card = document.createElement('div');
+        card.id = 'ipban-card';
+        card.className = 'bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm mt-8';
+        card.innerHTML = `
+            <h2 class="font-display font-bold text-lg text-slate-900">Spam &amp; IP bans</h2>
+            <p class="text-xs text-slate-500 mb-4">A banned IP cannot make new online bookings. Walk-ins from staff are not affected.</p>
+            <form id="ipban-form" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                <input id="ipban-ip" type="text" required maxlength="64" placeholder="IP address, e.g. 1.2.3.4" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-mono">
+                <input id="ipban-reason" type="text" maxlength="120" placeholder="Reason (optional)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">
+                <button type="submit" class="${BTN}bg-rose-600 hover:bg-rose-500 text-white">Ban IP</button>
+            </form>
+            <div class="flex items-center justify-between mt-6 mb-2">
+                <h3 class="font-bold text-sm text-slate-900">Banned IPs</h3>
+                <button type="button" id="ipban-clear" class="hidden ${BTN}border border-emerald-300 text-emerald-700">Unban all</button>
+            </div>
+            <div id="ipban-list" class="space-y-2"></div>
+            <h3 class="font-bold text-sm text-slate-900 mt-6 mb-2">Recent booking IPs</h3>
+            <div id="ipban-recent" class="space-y-2"></div>`;
+        ws.appendChild(card);
+
+        $('ipban-clear').onclick = async () => {
+            if (!confirm('Unban every IP?')) return;
+            const { error } = await db.from('banned_ips').delete().neq('ip', '');
+            toast(error ? error.message : 'All IPs unbanned.', error ? 'info' : 'success');
+            await render();
+        };
+        $('ipban-form').onsubmit = async (e) => {
+            e.preventDefault();
+            await ban($('ipban-ip').value.trim(), $('ipban-reason').value.trim());
+        };
+        card.addEventListener('click', async (e) => {
+            const u = e.target.closest('[data-unban]');
+            const b = e.target.closest('[data-ban]');
+            if (u) await unban(u.dataset.unban);
+            if (b) await ban(b.dataset.ban, 'Spam');
+        });
+    }
+
+    async function ban(ip, reason) {
+        if (!IP_OK.test(ip)) { toast('Enter a valid IP address.', 'info'); return; }
+        const { error } = await db.from('banned_ips').upsert({ ip, reason: reason || null }, { onConflict: 'ip' });
+        if (error) { toast(error.message, 'info'); return; }
+        toast('IP banned: ' + ip);
+        if ($('ipban-ip')) { $('ipban-ip').value = ''; $('ipban-reason').value = ''; }
+        await render();
+    }
+
+    async function unban(ip) {
+        const { error } = await db.from('banned_ips').delete().eq('ip', ip);
+        if (error) { toast(error.message, 'info'); return; }
+        toast('IP unbanned: ' + ip);
+        await render();
+    }
+
+    async function render() {
+        ensure();
+        if (!$('ipban-card')) return;
+        const [bans, recent] = await Promise.all([
+            db.from('banned_ips').select('ip, reason, created_at').order('created_at', { ascending: false }),
+            db.from('bookings').select('client_ip, customer_name, customer_phone, status, created_at')
+                .not('client_ip', 'is', null).neq('status', 'walk_in')
+                .order('created_at', { ascending: false }).limit(60)
+        ]);
+        const banned = new Set((bans.data || []).map((r) => r.ip));
+        $('ipban-clear').classList.toggle('hidden', (bans.data || []).length < 2);
+
+        $('ipban-list').innerHTML = (bans.data || []).length ? bans.data.map((r) => `
+            <div class="p-3 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="font-mono font-bold text-sm text-rose-900">${esc(r.ip)}</div>
+                    <div class="text-[11px] text-rose-800 truncate">${esc(r.reason || 'No reason')}</div>
+                </div>
+                <button type="button" data-unban="${esc(r.ip)}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700">Unban</button>
+            </div>`).join('') : '<p class="text-xs text-slate-500">No banned IPs.</p>';
+
+        const seen = new Set(), rows = [];
+        (recent.data || []).forEach((b) => {
+            if (seen.has(b.client_ip)) return;
+            seen.add(b.client_ip);
+            rows.push(b);
+        });
+        $('ipban-recent').innerHTML = rows.length ? rows.slice(0, 10).map((b) => `
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="font-mono font-bold text-sm text-slate-900">${esc(b.client_ip)}</div>
+                    <div class="text-[11px] text-slate-600 truncate">${esc(b.customer_name)} • ${esc(b.customer_phone)} • ${esc(b.status)}</div>
+                </div>
+                ${banned.has(b.client_ip)
+                    ? `<button type="button" data-unban="${esc(b.client_ip)}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700">Unban</button>`
+                    : `<button type="button" data-ban="${esc(b.client_ip)}" class="shrink-0 ${BTN}bg-rose-600 text-white">Ban</button>`}
+            </div>`).join('') : '<p class="text-xs text-slate-500">No bookings with a saved IP yet.</p>';
+    }
+
+    const prev = window.renderAdminPanel;
+    window.renderAdminPanel = async function () {
+        const r = await prev.apply(this, arguments);
+        if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } }
+        return r;
+    };
+})();
+</script>
 </body>
 
 </html>
