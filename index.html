@@ -4054,100 +4054,12 @@
             const isStaff = async () => {const {data, error} = await db.rpc('is_staff'); return !error && data === true;};
             const gs = PitchAPI.getStaffSession;
             PitchAPI.getStaffSession = async () => {const s = await gs(); return s && (await isStaff()) ? s : null;};
-            // ---- Staff two-step login (authenticator app / TOTP) ----
-            const mfaAsk = (o) => new Promise((resolve, reject) => {
-                const wrap = document.createElement('div');
-                wrap.className = 'fixed inset-0 z-[70] bg-slate-950/70 flex items-center justify-center p-4';
-                const box = document.createElement('form');
-                box.className = 'w-full max-w-sm bg-white rounded-2xl p-6 shadow-xl space-y-3';
-                const h = document.createElement('h3');
-                h.className = 'font-display font-bold text-lg text-slate-900'; h.textContent = o.title;
-                const p = document.createElement('p');
-                p.className = 'text-xs text-slate-600'; p.textContent = o.intro;
-                box.append(h, p);
-                if (o.qr) {
-                    const img = document.createElement('img');
-                    img.src = o.qr; img.alt = 'QR code'; img.className = 'w-44 h-44 mx-auto bg-white';
-                    const k = document.createElement('p');
-                    k.dir = 'ltr'; k.className = 'text-[11px] text-slate-500 text-center break-all font-mono';
-                    k.textContent = 'Or type this key: ' + o.secret;
-                    box.append(img, k);
-                }
-                const inp = document.createElement('input');
-                inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'one-time-code';
-                inp.maxLength = 6; inp.required = true; inp.dir = 'ltr'; inp.placeholder = '6-digit code';
-                inp.className = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-emerald-500';
-                inp.addEventListener('input', () => {
-                    inp.value = inp.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, '').slice(0, 6);
-                });
-                const err = document.createElement('p');
-                err.className = 'text-xs font-bold text-rose-600 hidden';
-                const row = document.createElement('div');
-                row.className = 'flex gap-2';
-                const ok = document.createElement('button');
-                ok.type = 'submit'; ok.textContent = 'Verify';
-                ok.className = 'flex-1 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm cursor-pointer';
-                const no = document.createElement('button');
-                no.type = 'button'; no.textContent = 'Cancel';
-                no.className = 'min-h-[44px] px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer';
-                row.append(ok, no);
-                box.append(inp, err, row);
-                wrap.appendChild(box);
-                document.body.appendChild(wrap);
-                inp.focus();
-                box.onsubmit = async (ev) => {
-                    ev.preventDefault();
-                    if (inp.value.length !== 6) return;
-                    ok.disabled = true; err.classList.add('hidden');
-                    try {await o.verify(inp.value); wrap.remove(); resolve();}
-                    catch (x) {err.textContent = x.message || 'That code is not correct.'; err.classList.remove('hidden'); inp.value = ''; inp.focus();}
-                    finally {ok.disabled = false;}
-                };
-                no.onclick = () => {wrap.remove(); reject(new Error('Sign-in cancelled.'));};
-            });
-
-            const staffMfa = async () => {
-                const lvl = await db.auth.mfa.getAuthenticatorAssuranceLevel();
-                if (lvl.error) throw new Error(lvl.error.message);
-                if (lvl.data.currentLevel === 'aal2') return;
-                const lf = await db.auth.mfa.listFactors();
-                if (lf.error) throw new Error(lf.error.message);
-                const verifyCode = async (factorId, code) => {
-                    const ch = await db.auth.mfa.challenge({factorId});
-                    if (ch.error) throw new Error(ch.error.message);
-                    const v = await db.auth.mfa.verify({factorId, challengeId: ch.data.id, code});
-                    if (v.error) throw new Error('That code is not correct. Try again.');
-                };
-                const factor = (lf.data.totp || [])[0]; // verified authenticator
-                if (factor) {
-                    await mfaAsk({
-                        title: 'Enter your code',
-                        intro: 'Open your authenticator app and type the 6-digit code for Il Capitano.',
-                        verify: (c) => verifyCode(factor.id, c)
-                    });
-                    return;
-                }
-                // first login: clear half-finished setups, then enrol
-                for (const f of (lf.data.all || []).filter((x) => x.factor_type === 'totp' && x.status === 'unverified')) {
-                    await db.auth.mfa.unenroll({factorId: f.id});
-                }
-                const en = await db.auth.mfa.enroll({factorType: 'totp', friendlyName: 'Il Capitano ' + Math.random().toString(36).slice(2, 8)});
-                if (en.error) throw new Error(en.error.message);
-                await mfaAsk({
-                    title: 'Set up two-step login',
-                    intro: 'Scan this QR code with Google Authenticator, Microsoft Authenticator or Authy, then type the 6-digit code it shows.',
-                    qr: en.data.totp.qr_code, secret: en.data.totp.secret,
-                    verify: (c) => verifyCode(en.data.id, c)
-                });
-            };
-
             const si = PitchAPI.signInStaff;
             PitchAPI.signInStaff = async (e, p) => {
                 const u = await si(e, p);
                 try {
                     const {data: member} = await db.rpc('is_staff_member');
                     if (member !== true) throw new Error('This account is not staff.');
-                    await staffMfa();
                     if (!(await isStaff())) throw new Error('This account is not staff.');
                 } catch (err) {
                     await db.auth.signOut().catch(() => { });
