@@ -3659,8 +3659,7 @@ try { Object.assign(AR_TEXT, {
     const toast = (m, t = 'success') => { try { showToast(m, t); } catch (e) {} };
 
     // ---- CONFIG ----
-    const TURNSTILE_SITEKEY = ''; // fill ONLY after saving turnstile_secret in the vault
-    const CONTACT_WA = '';        // venue WhatsApp, international digits, e.g. '201001234567'
+    const TURNSTILE_SITEKEY = '0x4AAAAAAGqDM-1fHKymmwea'; // fill ONLY after saving turnstile_secret in the vault    const CONTACT_WA = '';        // venue WhatsApp, international digits, e.g. '201001234567'
 
     // Sign out this device only (default signs out every device)
     if (db) { const so = db.auth.signOut.bind(db.auth); db.auth.signOut = (o) => so(o || { scope: 'local' }); }
