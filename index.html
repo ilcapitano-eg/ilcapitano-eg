@@ -2768,21 +2768,31 @@
 
             const grid = document.getElementById('admin-slots-grid');
             if (!isIsoDate(dateIso) || !/^[a-z0-9-]+$/i.test(pitchId)) {grid.innerHTML = ''; return;}
+            // Grid covers ALL pitches: an hour is "booked" only when every pitch is taken
+            const allLocks = await Promise.all(PITCHES.map((p) => PitchAPI.getUnavailableSlots(p.id, dateIso).catch(() => [])));
+            const pitchMaps = allLocks.map((rows) => new Map(rows.map((r) => [Number(r.half_hour_slot), r])));
+            const pitchState = (m, hour) => {
+                const x = m.get(hour), y = m.get(hour + 0.5);
+                if (!x && !y) return 'free';
+                return ((x && x.lock_type === 'booking') || (y && y.lock_type === 'booking')) ? 'booking' : 'maintenance';
+            };
+            const totalPitches = PITCHES.length;
             grid.innerHTML = HOURS.map((hour) => {
-                const lockA = lockMap.get(hour);
-                const lockB = lockMap.get(hour + 0.5);
-                const lock = lockA || lockB;
+                const states = pitchMaps.map((m) => pitchState(m, hour));
+                const taken = states.filter((x) => x !== 'free').length;
+                const hasBooking = states.includes('booking');
 
-                if (!lock && hasPassed(dateIso, hour)) {
+                if (taken < totalPitches && hasPassed(dateIso, hour)) {
                     return `<div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400"><span class="font-bold text-sm">${formatHour(hour)}</span><span class="block text-[11px] mt-1">Time passed</span></div>`;
                 }
 
-                if (!lock) {
+                if (taken < totalPitches) {
+                    const partial = taken > 0;
                     return `
-                        <button onclick="openBlockChooser('${pitchId}', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
+                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border ${partial ? 'border-amber-300 bg-amber-50/60' : 'border-emerald-200 bg-emerald-50/40'} hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-slate-900">${formatHour(hour)}</span>
-                                <span class="text-[10px] font-bold text-emerald-600 group-hover:hidden">OPEN</span>
+                                <span class="text-[10px] font-bold ${partial ? 'text-amber-600' : 'text-emerald-600'} group-hover:hidden">${partial ? taken + '/' + totalPitches : 'OPEN'}</span>
                                 <span class="text-[10px] font-bold text-rose-600 hidden group-hover:inline">BLOCK</span>
                             </div>
                             <span class="block text-[11px] text-slate-500 mt-1">Click to block</span>
@@ -2790,26 +2800,26 @@
                     `;
                 }
 
-                if (lock.lock_type === 'maintenance') {
+                if (!hasBooking) {
                     return `
-                        <button onclick="toggleMaintenanceHour('${pitchId}', '${dateIso}', ${hour}, false)" class="p-3 rounded-xl border border-rose-300 bg-rose-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition-colors cursor-pointer">
+                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-rose-300 bg-rose-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition-colors cursor-pointer">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-rose-900">${formatHour(hour)}</span>
                                 <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>
                             </div>
-                            <span class="block text-[11px] font-semibold text-rose-700 mt-1 truncate">${escapeHtml(lock.note || 'Maintenance')} (Reopen)</span>
+                            <span class="block text-[11px] font-semibold text-rose-700 mt-1 truncate">Maintenance block (Reopen)</span>
                         </button>
                     `;
                 }
 
                 return `
-                    <div class="p-3 rounded-xl border border-blue-200 bg-blue-50/70 text-left">
+                    <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-blue-200 bg-blue-50/70 text-left cursor-pointer">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-sm text-blue-950">${formatHour(hour)}</span>
                             <span class="text-[10px] font-extrabold text-blue-700">BOOKED</span>
                         </div>
                         <span class="block text-[11px] text-blue-800 mt-1 truncate">Reserved</span>
-                    </div>
+                    </button>
                 `;
             }).join('');
 
@@ -3368,17 +3378,16 @@
 
     <script>
         // Staff: choose which pitch(es) to block for an hour
-        function openBlockChooser(currentPitchId, dateIso, hour) {
+        async function openBlockChooser(currentPitchId, dateIso, hour) {
+            if (!isIsoDate(dateIso)) return;
             const ar = document.documentElement.lang === 'ar';
             const T = ar
-                ? {title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب', cancel: 'إلغاء', block: 'تأكيد', none: 'اختر ملعباً واحداً على الأقل.'}
-                : {title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All pitches', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one pitch.'};
-            const opts = [...document.getElementById('admin-pitch-select').options].map((o) => ({id: o.value, name: o.textContent.trim()}));
+                ? {title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب المتاحة', cancel: 'إلغاء', block: 'تأكيد', none: 'اختر ملعباً واحداً على الأقل.', booked: 'محجوز', blocked: 'مغلق', reopen: 'إعادة فتح', free: 'متاح'}
+                : {title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All open pitches', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one pitch.', booked: 'Booked', blocked: 'Blocked', reopen: 'Reopen', free: 'Open'};
             document.getElementById('block-chooser')?.remove();
             const wrap = document.createElement('div');
             wrap.id = 'block-chooser';
             wrap.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
-            if (!isIsoDate(dateIso)) return;
             const when = escapeHtml((typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso);
             wrap.innerHTML = `
       <div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
@@ -3395,27 +3404,69 @@
         </div>
       </div>`;
             document.body.appendChild(wrap);
-            const list = wrap.querySelector('#bc-list');
-            opts.forEach((o) => {
-                const row = document.createElement('label');
-                row.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 font-semibold text-sm text-slate-800';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox'; cb.value = o.id; cb.className = 'bc-pitch w-5 h-5 accent-emerald-600';
-                cb.checked = o.id === currentPitchId;
-                row.append(cb, document.createTextNode(' ' + o.name));
-                list.appendChild(row);
-            });
-            const boxes = () => [...wrap.querySelectorAll('.bc-pitch')];
-            const all = wrap.querySelector('#bc-all');
-            all.checked = boxes().every((b) => b.checked);
-            all.onchange = () => boxes().forEach((b) => {b.checked = all.checked;});
-            boxes().forEach((b) => {b.onchange = () => {all.checked = boxes().every((x) => x.checked);};});
-            wrap.querySelector('#bc-cancel').onclick = () => wrap.remove();
             wrap.addEventListener('click', (e) => {if (e.target === wrap) wrap.remove();});
-            wrap.querySelector('#bc-go').onclick = async () => {
-                const picked = boxes().filter((b) => b.checked).map((b) => ({id: b.value, name: opts.find((o) => o.id === b.value).name}));
-                if (!picked.length) {wrap.remove(); return;}
-                const btn = wrap.querySelector('#bc-go'); btn.disabled = true;
+            wrap.querySelector('#bc-cancel').onclick = () => wrap.remove();
+
+            const list = wrap.querySelector('#bc-list');
+            const all = wrap.querySelector('#bc-all');
+            const go = wrap.querySelector('#bc-go');
+            const refresh = async () => {
+                const rows = await Promise.all(PITCHES.map((p) => PitchAPI.getUnavailableSlots(p.id, dateIso).catch(() => [])));
+                list.innerHTML = '';
+                PITCHES.forEach((p, i) => {
+                    const m = new Map(rows[i].map((r) => [Number(r.half_hour_slot), r]));
+                    const x = m.get(hour), y = m.get(hour + 0.5);
+                    const st = (!x && !y) ? 'free' : (((x && x.lock_type === 'booking') || (y && y.lock_type === 'booking')) ? 'booking' : 'maintenance');
+                    const row = document.createElement('label');
+                    row.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 font-semibold text-sm text-slate-800';
+                    if (st === 'free') {
+                        const cb = document.createElement('input');
+                        cb.type = 'checkbox'; cb.value = p.id; cb.className = 'bc-pitch w-5 h-5 accent-emerald-600';
+                        cb.onchange = () => {all.checked = boxes().length > 0 && boxes().every((b) => b.checked);};
+                        const name = document.createElement('span');
+                        name.className = 'flex-1'; name.textContent = `${p.name} (${p.format})`;
+                        const tag = document.createElement('span');
+                        tag.className = 'text-[11px] font-bold text-emerald-600'; tag.textContent = T.free;
+                        row.append(cb, name, tag);
+                    } else {
+                        row.classList.add('opacity-90');
+                        const name = document.createElement('span');
+                        name.className = 'flex-1'; name.textContent = `${p.name} (${p.format})`;
+                        row.append(name);
+                        if (st === 'booking') {
+                            const tag = document.createElement('span');
+                            tag.className = 'text-[11px] font-extrabold text-blue-700'; tag.textContent = T.booked;
+                            row.append(tag);
+                        } else {
+                            const tag = document.createElement('span');
+                            tag.className = 'text-[11px] font-extrabold text-rose-700'; tag.textContent = T.blocked;
+                            const re = document.createElement('button');
+                            re.type = 'button'; re.textContent = T.reopen;
+                            re.className = 'text-[11px] font-bold text-emerald-700 underline cursor-pointer px-1';
+                            re.onclick = async (ev) => {
+                                ev.preventDefault();
+                                try {await PitchAPI.setMaintenanceBlock(p.id, dateIso, hour, false);} catch (err) {showToast(err.message, 'info');}
+                                await refresh();
+                                try {await populateWalkInHours(); await renderAdminPanel();} catch (e) {console.warn(e);}
+                            };
+                            row.append(tag, re);
+                        }
+                    }
+                    list.appendChild(row);
+                });
+                all.checked = false;
+                const n = boxes().length;
+                all.disabled = n === 0; go.disabled = n === 0;
+                go.classList.toggle('opacity-50', n === 0);
+            };
+            const boxes = () => [...wrap.querySelectorAll('.bc-pitch')];
+            all.onchange = () => boxes().forEach((b) => {b.checked = all.checked;});
+            await refresh();
+
+            go.onclick = async () => {
+                const picked = boxes().filter((b) => b.checked).map((b) => PITCHES.find((p) => p.id === b.value)).filter(Boolean);
+                if (!picked.length) {showToast(T.none, 'info'); return;}
+                go.disabled = true;
                 const ok = [], failed = [];
                 for (const pitch of picked) {
                     try {await PitchAPI.setMaintenanceBlock(pitch.id, dateIso, hour, true, 'Maintenance block'); ok.push(pitch.name);}
