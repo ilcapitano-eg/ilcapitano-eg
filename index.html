@@ -3387,7 +3387,7 @@
             document.getElementById('block-chooser')?.remove();
             const wrap = document.createElement('div');
             wrap.id = 'block-chooser';
-            wrap.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
+            wrap.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-slate-950/70 p-0 sm:p-4';
             const when = escapeHtml((typeof formatHour === 'function' ? formatHour(hour) : hour) + ' • ' + dateIso);
             wrap.innerHTML = `
       <div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
@@ -3624,6 +3624,12 @@
 
             }
             window.openRangeBlock = openRangeBlock;
+            document.addEventListener('click', (ev) => {
+                const t = ev.target.closest && ev.target.closest('#blk-add');
+                if (!t) return;
+                ev.preventDefault(); ev.stopPropagation();
+                try {openRangeBlock();} catch (e) {console.error(e); toast('Could not open: ' + (e.message || e), 'info');}
+            }, true);
 
             async function searchBookings() {
                 const q = $('bk-search').value.replace(/[,()%*\\]/g, ' ').trim(), out = $('bk-results');
@@ -3689,7 +3695,7 @@
                 const hours = []; for (let h = 15; h <= 28; h++) hours.push(h);
                 const hopt = (sel) => hours.map((h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${formatHour(h)}</option>`).join('');
                 const w = document.createElement('div');
-                w.id = 'range-block'; w.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/70';
+                w.id = 'range-block'; w.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-slate-950/70';
                 w.innerHTML = `<div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
             <h3 class="font-display font-extrabold text-lg text-slate-900">Block a range</h3><p class="text-xs text-slate-500" dir="ltr">${esc(dateIso)}</p>
             <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-bold text-slate-700">From<select id="rb-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(15)}</select></label>
@@ -3701,18 +3707,19 @@
                 document.body.appendChild(w);
                 opts.forEach((o) => {
                     const l = document.createElement('label'); l.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800';
-                    l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-emerald-600" value="${esc(o.id)}" ${o.id === $('admin-pitch-select').value ? 'checked' : ''}> ${esc(o.name)}`; $('rb-p').appendChild(l);
+                    l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-emerald-600" value="${esc(o.id)}" checked> ${esc(o.name)}`; $('rb-p').appendChild(l);
                 });
                 const rbBoxes = () => [...w.querySelectorAll('.rb-pitch')];
                 $('rb-all').onchange = () => rbBoxes().forEach((b) => {b.checked = $('rb-all').checked;});
                 rbBoxes().forEach((b) => {b.onchange = () => {$('rb-all').checked = rbBoxes().every((x) => x.checked);};});
+                $('rb-all').checked = true;
                 $('rb-day').onclick = () => {$('rb-from').value = 15; $('rb-to').value = 28;};
                 $('rb-x').onclick = () => w.remove();
                 w.addEventListener('click', (e) => {if (e.target === w) w.remove();});
                 $('rb-go').onclick = async () => {
                     const from = +$('rb-from').value, to = +$('rb-to').value;
                     const pitches = [...w.querySelectorAll('.rb-pitch:checked')].map((c) => c.value);
-                    if (!pitches.length) {w.remove(); return;}
+                    if (!pitches.length) {toast('Select at least one pitch.', 'info'); return;}
                     if (to <= from) {toast('Pick a valid range.', 'info'); return;}
                     $('rb-go').disabled = true; let ok = 0, skipped = 0;
                     for (const p of pitches) for (let h = from; h < to; h++) {
@@ -3849,7 +3856,6 @@
             </div>
             <div id="blk-list" class="space-y-2.5"></div>`;
                 left.appendChild(card);
-                $('blk-add').onclick = () => window.openRangeBlock && window.openRangeBlock();
                 $('blk-all').onclick = () => {
                     const days = [...document.querySelectorAll('#blk-list [data-unblock]')].map((b) => b.dataset.unblock);
                     if (days.length && confirm('Reopen every blocked day?')) unblock(days, 'All blocked days reopened.');
