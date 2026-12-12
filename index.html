@@ -3891,23 +3891,40 @@
                 <label class="text-xs font-bold text-slate-700">Opens<select id="wh-open" class="${SEL}">${hopts(4, 27, WORK.open)}</select></label>
                 <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(5, 28, WORK.close)}</select></label>
             </div>
-            <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>`;
+            <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>
+            <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>`;
                 left.appendChild(hc);
+                const whSay = (t, good) => {
+                    const m = $('wh-msg'); if (!m) return;
+                    m.textContent = t;
+                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-emerald-600' : 'text-rose-600');
+                };
                 $('wh-save').onclick = async () => {
                     const o = +$('wh-open').value, c = +$('wh-close').value;
-                    if (c <= o) {toast('Closing time must be after opening time.', 'info'); return;}
-                    $('wh-save').disabled = true;
+                    if (c <= o) {whSay('Closing time must be after opening time.', false); showToast('Closing time must be after opening time.', 'info'); return;}
+                    const btn = $('wh-save');
+                    btn.disabled = true; whSay('Saving…', true);
                     try {
                         const {data, error} = await db.rpc('set_working_hours', {p_open: o, p_close: c});
                         if (error) throw new Error(error.message);
                         if (data && data.ok === false) throw new Error(data.error || 'Could not save.');
-                        applyWorkingHours(o, c);
-                        toast('Working hours saved: ' + formatHour(o) + ' to ' + formatHour(c));
-                        try {await populateWalkInHours();} catch (e) { }
-                        try {renderTimeSlotsGrid();} catch (e) { }
-                        await renderAdminPanel();
-                    } catch (e) {toast(e.message || 'Could not save working hours.', 'info');}
-                    finally {$('wh-save').disabled = false;}
+                        // read back from the database so the page always matches what is really saved
+                        const back = await db.from('app_settings').select('open_hour, close_hour').eq('id', 1).maybeSingle();
+                        if (back.error) throw new Error(back.error.message);
+                        if (!back.data || Number(back.data.open_hour) !== o || Number(back.data.close_hour) !== c) {
+                            throw new Error('Saved, but the database still shows different hours. Run the latest SQL and try again.');
+                        }
+                        applyWorkingHours(back.data.open_hour, back.data.close_hour);
+                        const msg = 'Saved: ' + formatHour(WORK.open) + ' to ' + formatHour(WORK.close);
+                        whSay(msg, true); showToast(msg);
+                        try {await populateWalkInHours();} catch (e) {console.warn(e);}
+                        try {renderTimeSlotsGrid();} catch (e) {console.warn(e);}
+                        try {await renderAdminPanel();} catch (e) {console.warn(e);}
+                    } catch (e) {
+                        console.error('set_working_hours failed', e);
+                        const t = 'Could not save: ' + (e.message || e);
+                        whSay(t, false); showToast(t, 'info');
+                    } finally {btn.disabled = false;}
                 };
                 $('blk-all').onclick = () => {
                     const days = [...document.querySelectorAll('#blk-list [data-unblock]')].map((b) => b.dataset.unblock);
