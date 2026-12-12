@@ -4613,6 +4613,8 @@ html:not(.dark) #time-slots-grid button[class*="amber"] { background: #fff; }
 /* (5) Buttons on one line (FAQ questions are sentences, so they may wrap) */
 button { white-space: nowrap; }
 #faq-container button { white-space: normal; }
+/* slot tiles and pitch tabs hold two short lines of text and must be able to wrap on narrow phones */
+#time-slots-grid button, #booking-pitch-tabs button, #date-picker-strip button { white-space: normal; }
 
 /* (6) Eased gradients */
 .from-emerald-600.to-teal-800    { --a: #059669; --b: #115e59; }
@@ -4694,6 +4696,41 @@ html [class*="hover:shadow-xl"]:hover {
     });
   };
 })();
+</script>
+<script>
+// Arabic: strings that were still showing in English
+Object.assign(AR_TEXT, {
+  'Send payment screenshot': 'أرسل صورة التحويل',
+  'Send screenshot to staff': 'أرسل الصورة للموظفين',
+  'Paid already? Send your transfer screenshot': 'دفعت بالفعل؟ أرسل صورة التحويل',
+  'Copy number': 'نسخ الرقم',
+  'Share on WhatsApp': 'مشاركة عبر واتساب',
+  'Dark mode': 'الوضع الداكن',
+  'Light mode': 'الوضع الفاتح',
+  'Sending screenshot...': 'جاري إرسال الصورة...',
+  'Sending your screenshot...': 'جاري إرسال صورتك...',
+  'Sending...': 'جاري الإرسال...',
+  'Screenshot sent to staff!': 'تم إرسال الصورة للموظفين!',
+  'Sent! Staff will verify your payment.': 'تم الإرسال! سيتحقق الموظفون من الدفع.',
+  'Screenshot sent! Staff will verify your payment.': 'تم إرسال الصورة! سيتحقق الموظفون من الدفع.',
+  'Choose your screenshot first.': 'اختر الصورة أولاً.',
+  'Please choose an image.': 'اختر صورة من فضلك.',
+  'Image is too large (max 5 MB).': 'الصورة كبيرة جداً (الحد 5 ميجا).',
+  'Image must be under 5 MB.': 'يجب أن تكون الصورة أقل من 5 ميجا.',
+  'Only JPG, PNG or WebP images.': 'صور JPG أو PNG أو WebP فقط.',
+  'Could not send. Try again.': 'تعذر الإرسال، حاول مرة أخرى.',
+  'Pass not found in this browser.': 'الكود غير موجود في هذا المتصفح.',
+  'That time is not available.': 'هذا الموعد غير متاح.',
+  'Enter your login code': 'أدخل رمز الدخول',
+  'A 6-digit code was sent to the staff Discord channel. It expires in 5 minutes.': 'تم إرسال رمز من 6 أرقام إلى قناة الموظفين على ديسكورد. ينتهي خلال 5 دقائق.',
+  'Verify': 'تحقق',
+  'Send a new code': 'إرسال رمز جديد',
+  'New code sent.': 'تم إرسال رمز جديد.',
+  'That code is not correct.': 'الرمز غير صحيح.',
+  'That code expired. Send a new code.': 'انتهت صلاحية الرمز. أرسل رمزاً جديداً.',
+  'Too many wrong tries. Send a new code.': 'محاولات خاطئة كثيرة. أرسل رمزاً جديداً.',
+  'Sign-in cancelled.': 'تم إلغاء الدخول.'
+});
 </script>
 </body>
 
