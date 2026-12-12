@@ -1709,27 +1709,26 @@
             {id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match'}
         ];
 
-        // Working hours are set by staff (table app_settings). Hours run 4..28 on the day scale:
-        // 4 = 4 AM, 24 = 12 AM, 28 = 4 AM next morning. Default 12 PM to 12 AM.
+        // Working hours are set by staff (table app_settings). The day runs midnight to midnight:
+        // hours 0..24 (0 = 12 AM, 12 = 12 PM, 24 = 12 AM at the end of the day). Default 12 PM to 12 AM.
         const WORK = {open: 12, close: 24};
         const HOURS = [];
         function applyWorkingHours(open, close) {
             open = Number(open); close = Number(close);
-            if (!(open >= 4 && open <= 27 && close > open && close <= 28)) {open = 12; close = 24;}
+            if (!(open >= 0 && open <= 23 && close > open && close <= 24)) {open = 12; close = 24;}
             WORK.open = open; WORK.close = close;
             HOURS.length = 0;
             for (let h = open; h < close; h++) HOURS.push(h);
         }
         applyWorkingHours(12, 24);
 
-        // Venue clock: Cairo time. The business day ends at 4 AM.
+        // Venue clock: Cairo time. The business day ends at midnight.
         function cairoNow() {
             return new Date(new Date().toLocaleString('en-US', {timeZone: 'Africa/Cairo'}));
         }
 
         function generateNext7Days() {
             const base = cairoNow();
-            base.setHours(base.getHours() - 4); // the day ends at 4 AM
             const days = [];
             for (let i = 0; i < 7; i++) {
                 const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, 12);
@@ -3678,7 +3677,6 @@
                 const rows = (state.adminBookings || []).filter((b) => b.status !== 'cancelled');
                 const cairo = new Date(new Date().toLocaleString('en-US', {timeZone: 'Africa/Cairo'}));
                 let nowH = cairo.getHours() + cairo.getMinutes() / 60; const bd = new Date(cairo);
-                if (nowH < 4) {nowH += 24; bd.setDate(bd.getDate() - 1);}
                 const biz = bd.getFullYear() + '-' + String(bd.getMonth() + 1).padStart(2, '0') + '-' + String(bd.getDate()).padStart(2, '0');
                 const dateIso = $('admin-date-select').value;
                 const next = rows.filter((b) => dateIso !== biz || Number(b.start_hour) + Number(b.duration_hours) > nowH)
@@ -3715,7 +3713,7 @@
                 $('range-block')?.remove();
                 const dateIso = $('admin-date-select').value;
                 const opts = [...$('admin-pitch-select').options].map((o) => ({id: o.value, name: o.textContent.trim()}));
-                const hours = []; for (let h = 4; h <= 28; h++) hours.push(h);
+                const hours = []; for (let h = 0; h <= 24; h++) hours.push(h);
                 const hopt = (sel) => hours.map((h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${formatHour(h)}</option>`).join('');
                 const w = document.createElement('div');
                 w.id = 'range-block'; w.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-slate-950/70';
@@ -3763,7 +3761,7 @@
         })();
     </script>
     <script>
-        // Day rollover at 4 AM Cairo, and jump to the right date after confirming a booking
+        // Day rollover at midnight Cairo, and jump to the right date after confirming a booking
         (() => {
             setInterval(() => {
                 try {
@@ -3888,8 +3886,8 @@
             <div class="pb-4 border-b border-slate-100 mb-4"><h2 class="font-display font-bold text-lg text-slate-900">Working Hours</h2>
             <p class="text-xs text-slate-500">The hours customers can book. Bookings already made are not changed.</p></div>
             <div class="grid grid-cols-2 gap-3">
-                <label class="text-xs font-bold text-slate-700">Opens<select id="wh-open" class="${SEL}">${hopts(4, 27, WORK.open)}</select></label>
-                <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(5, 28, WORK.close)}</select></label>
+                <label class="text-xs font-bold text-slate-700">Opens<select id="wh-open" class="${SEL}">${hopts(0, 23, WORK.open)}</select></label>
+                <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(1, 24, WORK.close)}</select></label>
             </div>
             <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>
             <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>`;
