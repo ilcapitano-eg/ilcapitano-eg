@@ -1789,6 +1789,8 @@
 
         function clock(hour, min) {
             const h = hour % 24;
+            // Staff Console uses a 24-hour clock (18:00, 00:00, 03:00); customers keep 12-hour with AM/PM
+            if (state && state.staffAuthenticated) return `${String(h).padStart(2, '0')}:${min}`;
             const period = currentLang === 'ar' ? (h < 12 ? 'ص' : 'م') : (h < 12 ? 'AM' : 'PM');
             return `${h % 12 || 12}:${min} ${period}`;
         }
