@@ -905,6 +905,7 @@
                                         <input id="walkin-name" aria-label="Customer name" type="text" required maxlength="68"
                                             placeholder="e.g., Rovers FC"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+<input id="walkin-phone" aria-label="Customer phone" type="tel" maxlength="20" placeholder="Phone (optional)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                                     </div>
                                 </div>
                                 <button type="submit"
@@ -926,7 +927,7 @@
 
                         <!-- Master Booking Feed -->
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                            <h2 class="font-display font-bold text-lg text-slate-900 mb-3">Confirmed & Cancelled
+                            <h2 class="font-display font-bold text-lg text-slate-900 mb-3">All
                                 Reservations</h2>
                             <div id="admin-bookings-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                                 <!-- Populated via JS -->
@@ -3212,7 +3213,7 @@
         });
     </script>
     <script>
-        Object.assign(AR_TEXT, {"I agree to Il Capitano venue rules and the 12-hour cancellation policy.": "أوافق على قوانين إل كابيتانو وسياسة الإلغاء قبل 12 ساعة.", "VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "Confirmed & Cancelled Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
+        Object.assign(AR_TEXT, {"I agree to Il Capitano venue rules and the 12-hour cancellation policy.": "أوافق على قوانين إل كابيتانو وسياسة الإلغاء قبل 12 ساعة.", "VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "All Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
         window.arPattern = (raw) => {
             const t = raw.replace(/\s+/g, ' ');
             if (AR_TEXT[t]) return AR_TEXT[t];
@@ -4414,11 +4415,11 @@ row.append(cx);
                 if (!h) {toast('No open slot selected.', 'info'); return;}
                 const hour = Number(h);
                 const res = await PitchAPI.createBooking({
-                    pitchId, date, startHour: hour, duration: dur, name: `${name} (Walk-In)`, phone: 'Front Desk', email: null,
+                    pitchId, date, startHour: hour, duration: dur, name: `${name} (Walk-In)`, phone: $('walkin-phone')?.value.trim() || 'Front Desk', email: null,
                     extras: [], total: calculatePitchPrice(getPitchById(pitchId), hour, dur), paymentMethod: 'Paid at Desk', status: 'walk_in'
                 });
                 if (!res.ok) {toast(res.message, 'info'); return;}
-                $('walkin-name').value = '';
+                if ($('walkin-phone')) $('walkin-phone').value = ''; $('walkin-name').value = '';
                 toast(`Walk-in booked (${res.passCode}) at ${formatHour(hour)}!`);
                 await populateWalkInHours(); await renderAdminPanel();
             };
@@ -4536,6 +4537,56 @@ row.append(cx);
         if (state.staffAuthenticated && db) { try { await render(); } catch (e) { console.warn(e); } }
         return r;
     };
+})();
+</script>
+<style>#pinned-today{display:none!important}#admin-bookings-list{max-height:32rem}</style>
+<script>
+// Staff: one list of all reservations (online + walk-in), newest first, with search
+(() => {
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const BTN = 'min-h-[44px] px-2 inline-flex items-center text-[11px] font-bold hover:underline cursor-pointer ';
+let rows = [];
+function draw() {
+const q = $('res-search').value.trim().toLowerCase();
+const digits = q.replace(/\D/g, '');
+const found = rows.filter((b) => !q
+|| `${b.customer_name} ${b.pass_code}`.toLowerCase().includes(q)
+|| (digits.length > 2 && /^[\d\s+()-]+$/.test(q) && String(b.customer_phone).replace(/\D/g, '').includes(digits)));
+$('admin-bookings-list').innerHTML = found.length ? found.map((b) => `
+<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+<div><div class="flex items-center gap-2"><span class="font-mono font-bold text-xs">${esc(b.pass_code)}</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${b.status === 'cancelled' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${esc(b.status)}</span></div>
+<div class="text-xs font-bold mt-0.5">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
+<div class="text-[11px] text-slate-500">${esc(b.booking_date)} • ${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))} • ${esc(b.pitch_id)}</div></div>
+<div class="text-right"><span class="font-display font-extrabold text-sm block">${formatEGP(b.total_amount)}</span>
+${b.status === 'pending' ? `<button type="button" onclick="confirmPayment('${esc(b.id)}')" class="${BTN}text-emerald-700">Confirm</button>` : ''}
+${b.status === 'confirmed' && !/full|paid/i.test(b.payment_method || '') ? `<button type="button" data-paid="${esc(b.id)}" class="${BTN}text-emerald-700">Paid in full</button>` : ''}
+${b.status !== 'cancelled' ? `<button type="button" onclick="handleStaffCancelBooking('${esc(b.id)}')" class="${BTN}text-rose-700">Cancel</button>` : ''}
+</div></div>`).join('') : '<p class="text-xs text-slate-500 py-4 text-center">No reservations found.</p>';
+}
+function ensure() {
+if ($('res-search')) return;
+$('admin-bookings-list').insertAdjacentHTML('beforebegin', '<input id="res-search" aria-label="Search reservations" type="search" placeholder="Search name or phone" class="w-full mb-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">');
+$('res-search').addEventListener('input', draw);
+$('admin-bookings-list').addEventListener('click', async (e) => {
+const id = e.target.dataset.paid;
+if (!id) return;
+const {error} = await db.from('bookings').update({payment_method: 'Paid in Full (Staff)'}).eq('id', id);
+if (error) showToast(error.message, 'info'); else await window.renderAdminPanel();
+});
+}
+const prev = window.renderAdminPanel;
+window.renderAdminPanel = async function () {
+const r = await prev.apply(this, arguments);
+if (!state.staffAuthenticated || !db) return r;
+ensure();
+const old = $('bk-search')?.closest('.bg-white');
+if (old) old.style.display = 'none';
+const {data, error} = await db.from('bookings').select('*').gte('booking_date', DATES[0].iso).order('created_at', {ascending: false}).limit(1000);
+if (error) showToast(error.message, 'info'); else {rows = data || []; draw();}
+return r;
+};
 })();
 </script>
 </body>
