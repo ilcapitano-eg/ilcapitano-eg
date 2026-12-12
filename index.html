@@ -1722,6 +1722,17 @@
         }
         applyWorkingHours(12, 24);
 
+        // Hours staff mark as "not available" (for example a daily break). They still show, greyed out.
+        const EXCLUDED = new Set();
+        function applyExcluded(list) {
+            EXCLUDED.clear();
+            (Array.isArray(list) ? list : []).forEach((h) => {h = Number(h); if (Number.isInteger(h) && h >= 0 && h <= 23) EXCLUDED.add(h);});
+        }
+        function overlapsExcluded(start, duration) {
+            for (let h = Math.floor(start); h < Math.ceil(start + duration); h++) if (EXCLUDED.has(h)) return true;
+            return false;
+        }
+
         // Venue clock: Cairo time. The business day ends at midnight.
         function cairoNow() {
             return new Date(new Date().toLocaleString('en-US', {timeZone: 'Africa/Cairo'}));
@@ -1829,7 +1840,7 @@
             const h = Number(startHour);
             const dur = Number(duration);
             const endHour = h + dur;
-            if (endHour > WORK.close) return false;
+            if (endHour > WORK.close || overlapsExcluded(h, dur)) return false;
 
             for (let slot = h; slot < endHour; slot += 0.5) {
                 if (state.lockedHalfSlots.has(slot)) {
@@ -1845,8 +1856,12 @@
         async function loadPitchesFromDB() {
             try {
                 if (db) {
-                    const {data} = await db.from('app_settings').select('open_hour, close_hour').eq('id', 1).maybeSingle();
-                    if (data) applyWorkingHours(data.open_hour, data.close_hour);
+                    let st = await db.from('app_settings').select('open_hour, close_hour, excluded_hours').eq('id', 1).maybeSingle();
+                    if (st.error) st = await db.from('app_settings').select('open_hour, close_hour').eq('id', 1).maybeSingle();
+                    if (st.data) {
+                        applyWorkingHours(st.data.open_hour, st.data.close_hour);
+                        applyExcluded(st.data.excluded_hours);
+                    }
                 }
             } catch (e) {console.warn('Working hours not loaded, using defaults.', e);}
             const rows = await PitchAPI.getPitches();
@@ -2020,7 +2035,7 @@
 
         function freePitches(hour) {
             const end = hour + state.duration;
-            if (end > WORK.close || hasPassed(state.selectedDateIso, hour)) return [];
+            if (end > WORK.close || hasPassed(state.selectedDateIso, hour) || overlapsExcluded(hour, state.duration)) return [];
             return PITCHES.filter((p) => !(state.locksByPitch?.get(p.id) || [])
                 .some((r) => Number(r.half_hour_slot) >= hour && Number(r.half_hour_slot) < end));
         }
@@ -2038,7 +2053,7 @@
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > WORK.close ? 'Not enough time' : 'Fully booked';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : overlapsExcluded(hour, state.duration) ? 'Not available' : hour + state.duration > WORK.close ? 'Not enough time' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
@@ -2800,6 +2815,9 @@
             };
             const totalPitches = PITCHES.length;
             grid.innerHTML = HOURS.map((hour) => {
+                if (EXCLUDED.has(hour)) {
+                    return `<div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400"><span class="font-bold text-sm line-through">${formatHour(hour)}</span><span class="block text-[11px] mt-1">Not available</span><span class="block text-[10px] opacity-70">Excluded hour</span></div>`;
+                }
                 const states = pitchMaps.map((m) => pitchState(m, hour));
                 const taken = states.filter((x) => x !== 'free').length;
                 const hasBooking = states.includes('booking');
@@ -3189,7 +3207,7 @@
     </script>
     <script>
         Object.assign(AR_TEXT, {
-            'Awaiting Payment': 'بانتظار الدفع', 'No bookings are waiting for payment.': 'لا توجد حجوزات بانتظار الدفع.', 'Releasing soon': 'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.': 'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked': 'محجوز بالكامل', 'Time passed': 'انتهى الوقت', 'Not enough time': 'الوقت لا يكفي', 'The Venue': 'الملعب', 'Send payment by InstaPay or wallet to:': 'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:': 'اسم صاحب الحساب:',
+            'Awaiting Payment': 'بانتظار الدفع', 'No bookings are waiting for payment.': 'لا توجد حجوزات بانتظار الدفع.', 'Releasing soon': 'سيُلغى قريباً', 'Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.': 'منطقة دمياط الرياضية. يومياً من 3:00 م حتى 4:00 ص.', 'Fully booked': 'محجوز بالكامل', 'Time passed': 'انتهى الوقت', 'Not available': 'غير متاح', 'Excluded hour': 'ساعة مستثناة', 'Not enough time': 'الوقت لا يكفي', 'The Venue': 'الملعب', 'Send payment by InstaPay or wallet to:': 'حوّل المبلغ عبر إنستا باي أو المحفظة إلى:', 'Account name:': 'اسم صاحب الحساب:',
             'Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your transfer screenshot.': 'موعدك محجوز لمدة ساعة. إذا لم يتم التحقق من الدفع خلالها يُلغى الحجز. احتفظ بصورة التحويل.'
         });
     </script>
@@ -3890,8 +3908,62 @@
                 <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(1, 24, WORK.close)}</select></label>
             </div>
             <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>
-            <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>`;
+            <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+                <h3 class="font-bold text-sm text-slate-900">Excluded hours</h3>
+                <p class="text-xs text-slate-500 mb-3">Tap the hours to show as <b>not available</b> to customers, for example a break. Applies every day.</p>
+                <div id="ex-chips" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                <div class="flex gap-2 mt-3">
+                    <button type="button" id="ex-clear" class="${BTN}border border-slate-200 text-slate-700">Clear</button>
+                    <button type="button" id="ex-save" class="flex-1 ${BTN}bg-rose-600 hover:bg-rose-500 text-white">Save excluded hours</button>
+                </div>
+                <p id="ex-msg" class="hidden mt-2 text-xs font-bold text-center"></p>
+            </div>`;
                 left.appendChild(hc);
+                let exPending = new Set(EXCLUDED);
+                const exSay = (t, good) => {
+                    const m = $('ex-msg'); if (!m) return;
+                    m.textContent = t;
+                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-emerald-600' : 'text-rose-600');
+                };
+                const renderExChips = () => {
+                    const box = $('ex-chips'); if (!box) return;
+                    box.innerHTML = '';
+                    HOURS.forEach((h) => {
+                        const on = exPending.has(h);
+                        const b = document.createElement('button');
+                        b.type = 'button'; b.textContent = formatHour(h);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                        b.className = 'min-h-[40px] px-2 rounded-xl border text-xs font-bold cursor-pointer ' + (on ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 text-slate-700');
+                        b.onclick = () => {if (exPending.has(h)) exPending.delete(h); else exPending.add(h); renderExChips();};
+                        box.appendChild(b);
+                    });
+                };
+                renderExChips();
+                $('ex-clear').onclick = () => {exPending = new Set(); renderExChips();};
+                $('ex-save').onclick = async () => {
+                    const btn = $('ex-save'); btn.disabled = true; exSay('Saving…', true);
+                    try {
+                        const hours = [...exPending].filter((h) => HOURS.includes(h)).sort((a, b) => a - b);
+                        const {data, error} = await db.rpc('set_excluded_hours', {p_hours: hours});
+                        if (error) throw new Error(error.message);
+                        if (data && data.ok === false) throw new Error(data.error || 'Could not save.');
+                        const back = await db.from('app_settings').select('excluded_hours').eq('id', 1).maybeSingle();
+                        if (back.error) throw new Error(back.error.message);
+                        applyExcluded(back.data && back.data.excluded_hours);
+                        exPending = new Set(EXCLUDED);
+                        renderExChips();
+                        const msg = EXCLUDED.size ? 'Saved: ' + [...EXCLUDED].sort((a, b) => a - b).map(formatHour).join(', ') + ' not available' : 'Saved: no excluded hours';
+                        exSay(msg, true); showToast(msg);
+                        try {await populateWalkInHours();} catch (e) {console.warn(e);}
+                        try {renderTimeSlotsGrid();} catch (e) {console.warn(e);}
+                        try {await renderAdminPanel();} catch (e) {console.warn(e);}
+                    } catch (e) {
+                        console.error('set_excluded_hours failed', e);
+                        const t = 'Could not save: ' + (e.message || e);
+                        exSay(t, false); showToast(t, 'info');
+                    } finally {btn.disabled = false;}
+                };
                 const whSay = (t, good) => {
                     const m = $('wh-msg'); if (!m) return;
                     m.textContent = t;
@@ -3913,6 +3985,7 @@
                             throw new Error('Saved, but the database still shows different hours. Run the latest SQL and try again.');
                         }
                         applyWorkingHours(back.data.open_hour, back.data.close_hour);
+                        renderExChips();
                         const msg = 'Saved: ' + formatHour(WORK.open) + ' to ' + formatHour(WORK.close);
                         whSay(msg, true); showToast(msg);
                         try {await populateWalkInHours();} catch (e) {console.warn(e);}
