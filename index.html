@@ -284,9 +284,9 @@
                                 <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                                 <select id="hero-time-select" aria-label="Choose start time"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                                    <option value="all">Any Time (3 PM - 4 AM)</option>
-                                    <option value="morning">Afternoon (3 PM - 6 PM)</option>
-                                    <option value="evening">Evening & Late (6 PM - 4 AM)</option>
+                                    <option value="all">Any Time</option>
+                                    <option value="morning">Daytime (before 6 PM)</option>
+                                    <option value="evening">Evening & Late (6 PM onward)</option>
                                 </select>
                             </div>
                         </div>
@@ -1438,9 +1438,9 @@
             '5-a-Side (5v5) — All 3 Pitches': 'خماسي (5 ضد 5) — جميع الملاعب الثلاثة',
             'All Pitches': 'كل الملاعب',
             'Time Window': 'فترة الوقت',
-            'Any Time (3 PM - 4 AM)': 'أي وقت (3 م - 4 ص)',
-            'Afternoon (3 PM - 6 PM)': 'بعد الظهر (3 م - 6 م)',
-            'Evening & Late (6 PM - 4 AM)': 'مساءً وليلاً (6 م - 4 ص)',
+            'Any Time': 'أي وقت',
+            'Daytime (before 6 PM)': 'نهاراً (قبل 6 م)',
+            'Evening & Late (6 PM onward)': 'مساءً وليلاً (من 6 م)',
             'Find Open Slots': 'ابحث عن المواعيد المتاحة',
             '4G Turf': 'عشب 4G',
             'LED Stadium Floodlights': 'كشافات LED قوية',
@@ -1709,8 +1709,18 @@
             {id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match'}
         ];
 
-        // Operating hours: 3 PM to 4 AM (hours 24-27 are after midnight)
-        const HOURS = Array.from({length: 13}, (_, i) => i + 15);
+        // Working hours are set by staff (table app_settings). Hours run 4..28 on the day scale:
+        // 4 = 4 AM, 24 = 12 AM, 28 = 4 AM next morning. Default 12 PM to 12 AM.
+        const WORK = {open: 12, close: 24};
+        const HOURS = [];
+        function applyWorkingHours(open, close) {
+            open = Number(open); close = Number(close);
+            if (!(open >= 4 && open <= 27 && close > open && close <= 28)) {open = 12; close = 24;}
+            WORK.open = open; WORK.close = close;
+            HOURS.length = 0;
+            for (let h = open; h < close; h++) HOURS.push(h);
+        }
+        applyWorkingHours(12, 24);
 
         // Venue clock: Cairo time. The business day ends at 4 AM.
         function cairoNow() {
@@ -1820,7 +1830,7 @@
             const h = Number(startHour);
             const dur = Number(duration);
             const endHour = h + dur;
-            if (endHour > 28) return false;
+            if (endHour > WORK.close) return false;
 
             for (let slot = h; slot < endHour; slot += 0.5) {
                 if (state.lockedHalfSlots.has(slot)) {
@@ -1834,6 +1844,12 @@
         // C. LIVE DATA LOADING FROM SUPABASE
         // ---------------------------------------------------------------------
         async function loadPitchesFromDB() {
+            try {
+                if (db) {
+                    const {data} = await db.from('app_settings').select('open_hour, close_hour').eq('id', 1).maybeSingle();
+                    if (data) applyWorkingHours(data.open_hour, data.close_hour);
+                }
+            } catch (e) {console.warn('Working hours not loaded, using defaults.', e);}
             const rows = await PitchAPI.getPitches();
             if (rows && rows.length > 0) {
                 PITCHES = rows.slice(0, 3).map((r, idx) => ({
@@ -2005,7 +2021,7 @@
 
         function freePitches(hour) {
             const end = hour + state.duration;
-            if (end > 28 || hasPassed(state.selectedDateIso, hour)) return [];
+            if (end > WORK.close || hasPassed(state.selectedDateIso, hour)) return [];
             return PITCHES.filter((p) => !(state.locksByPitch?.get(p.id) || [])
                 .some((r) => Number(r.half_hour_slot) >= hour && Number(r.half_hour_slot) < end));
         }
@@ -2023,7 +2039,7 @@
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > 28 ? 'Not enough time' : 'Fully booked';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : hour + state.duration > WORK.close ? 'Not enough time' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
@@ -3699,15 +3715,15 @@
                 $('range-block')?.remove();
                 const dateIso = $('admin-date-select').value;
                 const opts = [...$('admin-pitch-select').options].map((o) => ({id: o.value, name: o.textContent.trim()}));
-                const hours = []; for (let h = 15; h <= 28; h++) hours.push(h);
+                const hours = []; for (let h = 4; h <= 28; h++) hours.push(h);
                 const hopt = (sel) => hours.map((h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${formatHour(h)}</option>`).join('');
                 const w = document.createElement('div');
                 w.id = 'range-block'; w.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-slate-950/70';
                 w.innerHTML = `<div class="w-full sm:max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
             <h3 class="font-display font-extrabold text-lg text-slate-900">Block a range</h3><p class="text-xs text-slate-500" dir="ltr">${esc(dateIso)}</p>
-            <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-bold text-slate-700">From<select id="rb-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(15)}</select></label>
-            <label class="text-xs font-bold text-slate-700">Until<select id="rb-to" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(28)}</select></label></div>
-            <button type="button" id="rb-day" class="mt-2 ${BTN}text-emerald-700">Whole day (3 PM – 4 AM)</button>
+            <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-bold text-slate-700">From<select id="rb-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(WORK.open)}</select></label>
+            <label class="text-xs font-bold text-slate-700">Until<select id="rb-to" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(WORK.close)}</select></label></div>
+            <button type="button" id="rb-day" class="mt-2 ${BTN}text-emerald-700">Whole day (${formatHour(WORK.open)} – ${formatHour(WORK.close)})</button>
             <label class="mt-2 flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900"><input type="checkbox" id="rb-all" class="w-5 h-5 accent-emerald-600"> All pitches</label>
             <div id="rb-p" class="mt-2 space-y-2"></div>
             <div class="flex gap-3 mt-5"><button type="button" id="rb-x" class="flex-1 ${BTN}border border-slate-200 text-slate-700">Cancel</button><button type="button" id="rb-go" class="flex-1 ${BTN}bg-rose-600 text-white">Confirm</button></div></div>`;
@@ -3720,7 +3736,7 @@
                 $('rb-all').onchange = () => rbBoxes().forEach((b) => {b.checked = $('rb-all').checked;});
                 rbBoxes().forEach((b) => {b.onchange = () => {$('rb-all').checked = rbBoxes().every((x) => x.checked);};});
                 $('rb-all').checked = true;
-                $('rb-day').onclick = () => {$('rb-from').value = 15; $('rb-to').value = 28;};
+                $('rb-day').onclick = () => {$('rb-from').value = WORK.open; $('rb-to').value = WORK.close;};
                 $('rb-x').onclick = () => w.remove();
                 w.addEventListener('click', (e) => {if (e.target === w) w.remove();});
                 $('rb-go').onclick = async () => {
@@ -3826,7 +3842,7 @@
         (() => {
             const $ = (id) => document.getElementById(id);
             const BTN = 'min-h-[44px] px-4 rounded-xl font-bold text-sm ';
-            const FULL = HOURS.length * 2;
+            const FULL_N = () => HOURS.length * 2;
             const name = (id) => escapeHtml((PITCHES.find((p) => p.id === id) || {name: id}).name);
             const label = (iso) => escapeHtml((DATES.find((d) => d.iso === iso) || {fullLabel: iso}).fullLabel);
 
@@ -3863,6 +3879,36 @@
             </div>
             <div id="blk-list" class="space-y-2.5"></div>`;
                 left.appendChild(card);
+                const hc = document.createElement('div');
+                hc.id = 'hours-card';
+                hc.className = 'bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm';
+                const hopts = (from, to, sel) => {let o = ''; for (let h = from; h <= to; h++) o += `<option value="${h}" ${h === sel ? 'selected' : ''}>${formatHour(h)}</option>`; return o;};
+                const SEL = 'w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50 text-sm font-semibold';
+                hc.innerHTML = `
+            <div class="pb-4 border-b border-slate-100 mb-4"><h2 class="font-display font-bold text-lg text-slate-900">Working Hours</h2>
+            <p class="text-xs text-slate-500">The hours customers can book. Bookings already made are not changed.</p></div>
+            <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs font-bold text-slate-700">Opens<select id="wh-open" class="${SEL}">${hopts(4, 27, WORK.open)}</select></label>
+                <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(5, 28, WORK.close)}</select></label>
+            </div>
+            <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>`;
+                left.appendChild(hc);
+                $('wh-save').onclick = async () => {
+                    const o = +$('wh-open').value, c = +$('wh-close').value;
+                    if (c <= o) {toast('Closing time must be after opening time.', 'info'); return;}
+                    $('wh-save').disabled = true;
+                    try {
+                        const {data, error} = await db.rpc('set_working_hours', {p_open: o, p_close: c});
+                        if (error) throw new Error(error.message);
+                        if (data && data.ok === false) throw new Error(data.error || 'Could not save.');
+                        applyWorkingHours(o, c);
+                        toast('Working hours saved: ' + formatHour(o) + ' to ' + formatHour(c));
+                        try {await populateWalkInHours();} catch (e) { }
+                        try {renderTimeSlotsGrid();} catch (e) { }
+                        await renderAdminPanel();
+                    } catch (e) {toast(e.message || 'Could not save working hours.', 'info');}
+                    finally {$('wh-save').disabled = false;}
+                };
                 $('blk-all').onclick = () => {
                     const days = [...document.querySelectorAll('#blk-list [data-unblock]')].map((b) => b.dataset.unblock);
                     if (days.length && confirm('Reopen every blocked day?')) unblock(days, 'All blocked days reopened.');
@@ -3892,10 +3938,10 @@
                 $('blk-all').classList.toggle('hidden', days.length < 2);
                 $('blk-list').innerHTML = days.length ? days.map((iso) => {
                     const day = byDay.get(iso);
-                    const allClosed = PITCHES.every((p) => (day.get(p.id) || []).length >= FULL);
+                    const allClosed = PITCHES.every((p) => (day.get(p.id) || []).length >= FULL_N());
                     const rows = PITCHES.filter((p) => day.has(p.id)).map((p) => {
                         const slots = day.get(p.id);
-                        return `<div class="text-xs text-rose-800 mt-0.5"><span class="font-bold">${name(p.id)}</span> · <span>${slots.length >= FULL ? 'Whole day' : ranges(slots)}</span></div>`;
+                        return `<div class="text-xs text-rose-800 mt-0.5"><span class="font-bold">${name(p.id)}</span> · <span>${slots.length >= FULL_N() ? 'Whole day' : ranges(slots)}</span></div>`;
                     }).join('');
                     return `<div class="p-3 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3">
                 <div class="min-w-0">
