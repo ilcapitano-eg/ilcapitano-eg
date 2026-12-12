@@ -8,6 +8,12 @@
     <meta name="description" content="Book 5v5 4G turf pitches in Damietta online. 250 EGP/hr, 100 EGP prepayment.">
     <meta property="og:title" content="Il Capitano | 5v5 Pitch Reservations">
     <meta property="og:description" content="Live availability and instant slot hold.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Il Capitano">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#020617">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Il Capitano","description":"5v5 4G turf pitches with online booking.","address":{"@type":"PostalAddress","addressLocality":"Damietta","addressCountry":"EG"},"priceRange":"250 EGP/hr"}</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -114,6 +120,7 @@
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
+    <noscript><p style="padding:2rem;text-align:center;font-family:sans-serif">Please enable JavaScript to book a pitch.</p></noscript>
 
     <!-- Toast Notification Container -->
     <div id="toast-container"
@@ -247,7 +254,7 @@
                                 Date</label>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="calendar" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                                <select id="hero-date-select"
+                                <select id="hero-date-select" aria-label="Choose date"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer"></select>
                             </div>
                         </div>
@@ -260,7 +267,7 @@
                                 / Pitch</label>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="users" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                                <select id="hero-format-select"
+                                <select id="hero-format-select" aria-label="Choose pitch format"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
                                     <option value="5v5">5-a-Side (5v5) — All 3 Pitches</option>
                                     <option value="all">All Pitches</option>
@@ -275,7 +282,7 @@
                                 Window</label>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                                <select id="hero-time-select"
+                                <select id="hero-time-select" aria-label="Choose start time"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
                                     <option value="all">Any Time (3 PM - 4 AM)</option>
                                     <option value="morning">Afternoon (3 PM - 6 PM)</option>
@@ -774,12 +781,12 @@
                 <form onsubmit="handleStaffLogin(event)" class="space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Staff Email</label>
-                        <input id="staff-email-input" type="email" required placeholder="staff@example.com"
+                        <input id="staff-email-input" aria-label="Staff email" type="email" required placeholder="staff@example.com"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                        <input id="staff-password-input" type="password" required placeholder="••••••••"
+                        <input id="staff-password-input" aria-label="Staff password" type="password" required placeholder="••••••••"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
                     </div>
                     <button type="submit"
@@ -851,9 +858,9 @@
                                     a maintenance block to reopen it.</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <select id="admin-pitch-select" onchange="renderAdminPanel()"
+                                <select id="admin-pitch-select" aria-label="Pitch" onchange="renderAdminPanel()"
                                     class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"></select>
-                                <select id="admin-date-select" onchange="renderAdminPanel()"
+                                <select id="admin-date-select" aria-label="Date" onchange="renderAdminPanel()"
                                     class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"></select>
                             </div>
                         </div>
@@ -876,12 +883,12 @@
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Pitch</label>
-                                        <select id="walkin-pitch" onchange="populateWalkInHours()"
+                                        <select id="walkin-pitch" aria-label="Pitch" onchange="populateWalkInHours()"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Date</label>
-                                        <select id="walkin-date" onchange="populateWalkInHours()"
+                                        <select id="walkin-date" aria-label="Date" onchange="populateWalkInHours()"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
                                     </div>
                                 </div>
@@ -889,13 +896,13 @@
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Available
                                             Time</label>
-                                        <select id="walkin-hour"
+                                        <select id="walkin-hour" aria-label="Start time"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Customer / Team
                                             Name</label>
-                                        <input id="walkin-name" type="text" required maxlength="68"
+                                        <input id="walkin-name" aria-label="Customer name" type="text" required maxlength="68"
                                             placeholder="e.g., Rovers FC"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                                     </div>
@@ -993,14 +1000,14 @@
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Organizer Full Name *</label>
-                        <input id="checkout-name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g., Karim Mohamed"
+                        <input id="checkout-name" aria-label="Full name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g., Karim Mohamed"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
                     </div>
 
                     <div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
-                            <input id="checkout-phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="+20 100 000 0000"
+                            <input id="checkout-phone" aria-label="Phone number" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="+20 100 000 0000"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
                         </div>
                     </div>
@@ -1177,7 +1184,7 @@
             <!-- Pass Code Lookup Bar -->
             <div class="p-4 bg-white border-b border-slate-200">
                 <form onsubmit="handlePassCodeLookup(event)" class="flex gap-2">
-                    <input id="pass-code-lookup-input" type="text" placeholder="Enter pass code (e.g., AP-84920)"
+                    <input id="pass-code-lookup-input" aria-label="Booking pass code" type="text" placeholder="Enter pass code (e.g., AP-84920)"
                         class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase outline-none focus:border-emerald-500">
                     <button type="submit"
                         class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
@@ -3617,7 +3624,7 @@
                 const sc = document.createElement('div');
                 sc.className = 'bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm mb-6';
                 sc.innerHTML = '<h3 class="font-display font-bold text-lg text-slate-900 mb-3">Find a booking</h3>' +
-                    '<input id="bk-search" type="search" placeholder="Name, phone or pass code" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">' +
+                    '<input id="bk-search" aria-label="Search bookings" type="search" placeholder="Name, phone or pass code" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">' +
                     '<div id="bk-results" class="mt-3 space-y-2.5"></div>';
                 listCard.insertAdjacentElement('beforebegin', sc);
                 let t; $('bk-search').oninput = () => {clearTimeout(t); t = setTimeout(() => run(searchBookings), 350);};
@@ -4111,12 +4118,80 @@
             const isStaff = async () => {const {data, error} = await db.rpc('is_staff'); return !error && data === true;};
             const gs = PitchAPI.getStaffSession;
             PitchAPI.getStaffSession = async () => {const s = await gs(); return s && (await isStaff()) ? s : null;};
+            // ---- Staff two-step login: 6-digit code sent to the staff Discord channel ----
+            const staffCodePrompt = (send) => new Promise((resolve, reject) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'fixed inset-0 z-[70] bg-slate-950/70 flex items-center justify-center p-4';
+                const box = document.createElement('form');
+                box.className = 'w-full max-w-sm bg-white rounded-2xl p-6 shadow-xl space-y-3';
+                const h = document.createElement('h3');
+                h.className = 'font-display font-bold text-lg text-slate-900'; h.textContent = 'Enter your login code';
+                const p = document.createElement('p');
+                p.className = 'text-xs text-slate-600';
+                p.textContent = 'A 6-digit code was sent to the staff Discord channel. It expires in 5 minutes.';
+                const inp = document.createElement('input');
+                inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'one-time-code';
+                inp.maxLength = 6; inp.required = true; inp.dir = 'ltr'; inp.placeholder = '6-digit code';
+                inp.setAttribute('aria-label', 'Login code');
+                inp.className = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-emerald-500';
+                inp.addEventListener('input', () => {
+                    inp.value = inp.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, '').slice(0, 6);
+                });
+                const msg = document.createElement('p');
+                msg.className = 'text-xs font-bold text-rose-600 hidden';
+                const row = document.createElement('div');
+                row.className = 'flex gap-2';
+                const ok = document.createElement('button');
+                ok.type = 'submit'; ok.textContent = 'Verify';
+                ok.className = 'flex-1 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm cursor-pointer';
+                const no = document.createElement('button');
+                no.type = 'button'; no.textContent = 'Cancel';
+                no.className = 'min-h-[44px] px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer';
+                row.append(ok, no);
+                const again = document.createElement('button');
+                again.type = 'button'; again.textContent = 'Send a new code';
+                again.className = 'text-xs font-bold text-emerald-700 underline cursor-pointer';
+                box.append(h, p, inp, msg, row, again);
+                wrap.appendChild(box);
+                document.body.appendChild(wrap);
+                inp.focus();
+                const say = (t, good) => {
+                    msg.textContent = t;
+                    msg.className = 'text-xs font-bold ' + (good ? 'text-emerald-700' : 'text-rose-600');
+                };
+                box.onsubmit = async (ev) => {
+                    ev.preventDefault();
+                    if (inp.value.length !== 6) return;
+                    ok.disabled = true;
+                    try {
+                        const {data, error} = await db.rpc('verify_staff_code', {p_code: inp.value});
+                        if (error) throw new Error(error.message);
+                        if (!data || data.ok !== true) throw new Error((data && data.error) || 'That code is not correct.');
+                        wrap.remove(); resolve();
+                    } catch (x) {say(x.message || 'That code is not correct.', false); inp.value = ''; inp.focus();}
+                    finally {ok.disabled = false;}
+                };
+                again.onclick = async () => {
+                    again.disabled = true;
+                    try {await send(); say('New code sent.', true);}
+                    catch (x) {say(x.message || 'Could not send a code.', false);}
+                    finally {setTimeout(() => {again.disabled = false;}, 3000);}
+                };
+                no.onclick = () => {wrap.remove(); reject(new Error('Sign-in cancelled.'));};
+            });
+
             const si = PitchAPI.signInStaff;
             PitchAPI.signInStaff = async (e, p) => {
                 const u = await si(e, p);
                 try {
                     const {data: member} = await db.rpc('is_staff_member');
                     if (member !== true) throw new Error('This account is not staff.');
+                    const sendCode = async () => {
+                        const r = await db.rpc('request_staff_code');
+                        if (r.error) throw new Error(r.error.message);
+                    };
+                    await sendCode();
+                    await staffCodePrompt(sendCode);
                     if (!(await isStaff())) throw new Error('This account is not staff.');
                 } catch (err) {
                     await db.auth.signOut().catch(() => { });
@@ -4177,7 +4252,7 @@
             if (wh) {
                 const d = document.createElement('div');
                 d.innerHTML = '<label class="block text-xs font-bold text-slate-700 mb-1">Duration</label>' +
-                    '<select id="walkin-dur" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"><option value="1">1 Hr</option><option value="1.5">1.5 Hrs</option><option value="2">2 Hrs</option></select>';
+                    '<select id="walkin-dur" aria-label="Duration" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"><option value="1">1 Hr</option><option value="1.5">1.5 Hrs</option><option value="2">2 Hrs</option></select>';
                 wh.parentElement.parentElement.after(d);
             }
             window.handleWalkInBooking = async (e) => {
@@ -4217,8 +4292,8 @@
             <h2 class="font-display font-bold text-lg text-slate-900">Spam &amp; IP bans</h2>
             <p class="text-xs text-slate-500 mb-4">A banned IP cannot make new online bookings. Walk-ins from staff are not affected.</p>
             <form id="ipban-form" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                <input id="ipban-ip" type="text" required maxlength="64" placeholder="IP address, e.g. 1.2.3.4" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-mono">
-                <input id="ipban-reason" type="text" maxlength="120" placeholder="Reason (optional)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">
+                <input id="ipban-ip" aria-label="IP address to ban" type="text" required maxlength="64" placeholder="IP address, e.g. 1.2.3.4" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-mono">
+                <input id="ipban-reason" aria-label="Reason" type="text" maxlength="120" placeholder="Reason (optional)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm">
                 <button type="submit" class="${BTN}bg-rose-600 hover:bg-rose-500 text-white">Ban IP</button>
             </form>
             <div class="flex items-center justify-between mt-6 mb-2">
