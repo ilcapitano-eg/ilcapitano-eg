@@ -2858,7 +2858,7 @@
                             <span class="font-bold text-sm text-blue-950">${formatHour(hour)}</span>
                             <span class="text-[10px] font-extrabold text-blue-700">BOOKED</span>
                         </div>
-                        <span class="block text-[11px] text-blue-800 mt-1 truncate">Reserved</span>
+                        <span class="block text-[11px] text-blue-800 mt-1 truncate">Tap to cancel</span>
                     </button>
                 `;
             }).join('');
@@ -3453,7 +3453,7 @@
             const refresh = async () => {
                 const rows = await Promise.all(PITCHES.map((p) => PitchAPI.getUnavailableSlots(p.id, dateIso).catch(() => [])));
                 list.innerHTML = '';
-                PITCHES.forEach((p, i) => {
+                for (const [i, p] of PITCHES.entries()) {
                     const m = new Map(rows[i].map((r) => [Number(r.half_hour_slot), r]));
                     const x = m.get(hour), y = m.get(hour + 0.5);
                     const st = (!x && !y) ? 'free' : (((x && x.lock_type === 'booking') || (y && y.lock_type === 'booking')) ? 'booking' : 'maintenance');
@@ -3477,6 +3477,24 @@
                             const tag = document.createElement('span');
                             tag.className = 'text-[11px] font-extrabold text-blue-700'; tag.textContent = T.booked;
                             row.append(tag);
+// one-tap cancel for this pitch and hour (press twice to confirm)
+const {data} = await db.from('bookings').select('id,customer_name,start_hour,duration_hours').eq('pitch_id', p.id).eq('booking_date', dateIso).neq('status', 'cancelled');
+const bk = (data || []).find((b) => Number(b.start_hour) < hour + 1 && Number(b.start_hour) + Number(b.duration_hours) > hour);
+if (bk) {
+name.textContent += ` • ${bk.customer_name}`;
+const cx = document.createElement('button');
+cx.type = 'button'; cx.textContent = ar ? 'إلغاء الحجز' : 'Cancel booking';
+cx.className = 'min-h-[36px] px-3 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer';
+let armed = false;
+cx.onclick = async (ev) => {
+ev.preventDefault();
+if (!armed) {armed = true; cx.textContent = ar ? 'تأكيد الإلغاء؟' : 'Sure? Tap again'; return;}
+cx.disabled = true;
+await handleStaffCancelBooking(bk.id);
+await refresh();
+};
+row.append(cx);
+}
                         } else {
                             const tag = document.createElement('span');
                             tag.className = 'text-[11px] font-extrabold text-rose-700'; tag.textContent = T.blocked;
@@ -3493,7 +3511,7 @@
                         }
                     }
                     list.appendChild(row);
-                });
+                }
                 all.checked = false;
                 const n = boxes().length;
                 all.disabled = n === 0; go.disabled = n === 0;
