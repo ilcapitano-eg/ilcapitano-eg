@@ -10,7 +10,7 @@
     <meta property="og:description" content="Live availability and instant slot hold.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Il Capitano">
-    <meta name="twitter:card" content="summary">
+    
     <meta name="theme-color" content="#020617">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Il Capitano","description":"5v5 4G turf pitches with online booking.","address":{"@type":"PostalAddress","addressLocality":"Damietta","addressCountry":"EG"},"priceRange":"250 EGP/hr"}</script>
@@ -117,6 +117,15 @@
             animation: fadeSlideUp 0.35s ease-out forwards;
         }
     </style>
+<meta property="og:image" content="https://YOUR-DOMAIN/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il Capitano 5v5 4G turf pitches in Damietta">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/og.jpg">
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
@@ -4588,6 +4597,102 @@ const {data, error} = await db.from('bookings').select('*').gte('booking_date', 
 if (error) showToast(error.message, 'info'); else {rows = data || []; draw();}
 return r;
 };
+})();
+</script>
+<!-- Il Capitano design polish (17-point checklist). Keep as the LAST block before </body>. -->
+<style>
+/* (1) Fewer alignment lines: no outlines on tiles inside a card */
+#venue-info .rounded-xl.bg-slate-50.border { border-color: transparent; }
+
+/* (4) One hue: amber "evening" tiles carry no meaning (all hours cost the same) */
+html:not(.dark) #time-slots-grid button[class*="amber"] { background: #fff; }
+#time-slots-grid button[class*="amber"] { border-color: #a7f3d0; }
+#time-slots-grid button[class*="amber"]:hover { border-color: #10b981; }
+.flex:has(> .border-amber-400.bg-amber-50) { display: none; }
+
+/* (5) Buttons on one line (FAQ questions are sentences, so they may wrap) */
+button { white-space: nowrap; }
+#faq-container button { white-space: normal; }
+
+/* (6) Eased gradients */
+.from-emerald-600.to-teal-800    { --a: #059669; --b: #115e59; }
+.from-emerald-700.to-slate-900   { --a: #047857; --b: #0f172a; }
+.from-teal-800.to-slate-950      { --a: #115e59; --b: #020617; }
+.from-emerald-600.to-emerald-800 { --a: #059669; --b: #065f46; }
+.from-emerald-400.to-emerald-600 { --a: #34d399; --b: #059669; }
+:is(.from-emerald-600.to-teal-800, .from-emerald-700.to-slate-900, .from-teal-800.to-slate-950,
+    .from-emerald-600.to-emerald-800, .from-emerald-400.to-emerald-600) {
+  background-image: linear-gradient(to bottom right,
+    var(--a) 0%,
+    color-mix(in oklab, var(--b)  2%, var(--a)) 10%,
+    color-mix(in oklab, var(--b)  8%, var(--a)) 20%,
+    color-mix(in oklab, var(--b) 18%, var(--a)) 30%,
+    color-mix(in oklab, var(--b) 32%, var(--a)) 40%,
+    color-mix(in oklab, var(--b) 50%, var(--a)) 50%,
+    color-mix(in oklab, var(--b) 68%, var(--a)) 60%,
+    color-mix(in oklab, var(--b) 82%, var(--a)) 70%,
+    color-mix(in oklab, var(--b) 92%, var(--a)) 80%,
+    color-mix(in oklab, var(--b) 98%, var(--a)) 90%,
+    var(--b) 100%);
+}
+
+/* (7) Slashed zeros in code-like text */
+html .font-mono, html code, html kbd {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+
+/* (9) Highlights stick out */
+#booking-pitch-tabs .border-emerald-600 { box-shadow: 0 0 0 3px rgb(16 185 129 / .28); }
+
+/* (11) Keep the focus ring (inputs with outline-none, hidden radios and file inputs) */
+:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #10b981; outline-offset: 1px; }
+.peer:focus-visible ~ div { outline: 2px solid #10b981; outline-offset: 2px; }
+input.sr-only:focus-visible + label { outline: 2px solid #10b981; outline-offset: 2px; }
+
+/* (12) Nothing scrolls sideways */
+html { overflow-x: clip; }
+#pitch-filter-pills, #mobile-nav-links { flex-wrap: wrap; overflow: visible; }
+#mobile-nav-links { justify-content: center; }
+
+/* (13) No thin small text */
+[class*="text-[10px]"], [class*="text-[11px]"] { font-size: 12px !important; line-height: 1.35; }
+.text-xs.font-normal, .text-xs.font-light, [class*="text-[10px]"], [class*="text-[11px]"] { font-weight: 600; }
+html:not(.dark) .bg-white .text-slate-400,
+html:not(.dark) .bg-slate-50 .text-slate-400,
+html:not(.dark) .bg-slate-100 .text-slate-400 { color: #64748b; }
+
+/* (15) Full screens in svh */
+#admin-view { min-height: calc(100svh - 80px) !important; }
+#checkout-modal > div, #confirmation-modal > div { max-height: 92svh !important; }
+
+/* (16) Tint shadows toward the brand green */
+:is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not([class*="shadow-emerald"]):not([class*="shadow-slate"]):not([class*="shadow-rose"]),
+html [class*="hover:shadow-xl"]:hover {
+  --tw-shadow-color: rgb(6 78 59 / .16);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+</style>
+
+<script>
+// (14) Urgency in words: say it when only one pitch is left
+(() => {
+  const base = renderTimeSlotsGrid;
+  renderTimeSlotsGrid = function () {
+    base.apply(this, arguments);
+    document.querySelectorAll('#time-slots-grid button').forEach((btn) => {
+      const selected = btn.classList.contains('bg-emerald-600');
+      btn.querySelectorAll('span').forEach((s) => {
+        const t = s.textContent.trim();
+        const en = /^1 of \d+ free$/.test(t), arb = /^متاح 1 من \d+$/.test(t);
+        if (!en && !arb) return;
+        s.textContent = en ? 'Last pitch' : 'آخر ملعب';
+        if (!selected) s.classList.add('text-rose-600');
+      });
+    });
+  };
 })();
 </script>
 </body>
