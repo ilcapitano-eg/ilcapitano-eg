@@ -1055,13 +1055,6 @@
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-blue-300 bg-blue-50 p-3 text-xs text-slate-800 space-y-1">
-                    <p class="font-bold">Send payment by InstaPay or wallet to:</p>
-                    <p dir="ltr" class="font-mono font-extrabold text-lg">01065312120</p>
-                    <p>Account name: <strong dir="ltr">mohamed A</strong></p>
-                    <p>Your slot is held for 1 hour. If payment is not verified by then, it is released. Keep your
-                        transfer screenshot.</p>
-                </div>
 
                 <!-- Payment screenshot (sent to staff right after the slot is held) -->
                 <div id="checkout-shot-box"
@@ -4279,6 +4272,7 @@ row.append(cx);
                 $('modal-recap-subtitle').textContent = ar()
                     ? (full ? 'دفع كامل' : 'المقدم') + ' • الإجمالي ' + formatEGP(t)
                     : (full ? 'Full payment' : 'Prepayment') + ' • Total ' + formatEGP(t);
+                if (!document.querySelector('#checkout-form p.font-mono')) return;
                 let n = $('pay-amount');
                 if (!n) {
                     n = document.createElement('p'); n.id = 'pay-amount'; n.className = 'font-extrabold text-sm';
@@ -4848,7 +4842,7 @@ Object.assign(AR_TEXT, {
         "Select at least one court.": "اختر ملعباً واحداً على الأقل.",
         "All courts closed": "كل الملاعب مغلقة",
         "> All courts</label>": "كل الملاعب",
-        "Court not available": "الملعب غير متاح.",
+        "Court not available.": "الملعب غير متاح.",
         "Court rules": "قوانين الملعب",
         "Padel shoes or clean non-marking court shoes only.": "أحذية بادل أو أحذية ملاعب نظيفة لا تترك علامات فقط.",
         "Football cleats and metal studs are strictly prohibited.": "أحذية كرة القدم ذات المسامير والمسامير المعدنية ممنوعة تماماً.",
