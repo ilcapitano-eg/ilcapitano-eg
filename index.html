@@ -424,11 +424,8 @@
                                 <div
                                     class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
                                     <button type="button" onclick="setDuration(1)" data-dur="1"
-                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">1
+                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">1
                                         Hr</button>
-                                    <button type="button" onclick="setDuration(1.5)" data-dur="1.5"
-                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">1.5
-                                        Hrs</button>
                                     <button type="button" onclick="setDuration(2)" data-dur="2"
                                         class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">2
                                         Hrs</button>
@@ -651,7 +648,7 @@
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Match length
                                 </div>
-                                <div class="text-sm font-bold text-slate-900 mt-0.5">1, 1.5 or 2 hours</div>
+                                <div class="text-sm font-bold text-slate-900 mt-0.5">1 or 2 hours</div>
                             </div>
                         </div>
                         <div>
@@ -1759,7 +1756,7 @@
             selectedPitchId: 'pitch-1',
             selectedDateIso: DATES[0].iso,
             selectedHour: null,
-            duration: 1.5,
+            duration: 1,
             selectedAddons: [],
             isAdminMode: false,
             staffAuthenticated: false,
@@ -4154,7 +4151,7 @@ row.append(cx);
             };
         })();
     </script>
-    <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per court": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before your start time": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a court, a day and a start time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the court.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before your start time. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the court before your start time.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a ball can, racket rental, a water pack or a padel coach in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
+    <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per court": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before your start time": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1 or 2 hours": "ساعة أو ساعتان", "Pick a court, a day and a start time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the court.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before your start time. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the court before your start time.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a ball can, racket rental, a water pack or a padel coach in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
     <script>
         try {Object.assign(AR_TEXT, {'Pay now:': 'المدفوع الآن:', 'Choose image': 'اختر صورة', 'No image chosen': 'لم يتم اختيار صورة'});} catch (e) { }
     </script>
@@ -4452,12 +4449,12 @@ row.append(cx);
                 i.click();
             };
 
-            // Walk-ins: choose 1 / 1.5 / 2 hours
+            // Walk-ins: choose 1 / 2 hours
             const wh = $('walkin-hour');
             if (wh) {
                 const d = document.createElement('div');
                 d.innerHTML = '<label class="block text-xs font-bold text-slate-700 mb-1">Duration</label>' +
-                    '<select id="walkin-dur" aria-label="Duration" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"><option value="1">1 Hr</option><option value="1.5">1.5 Hrs</option><option value="2">2 Hrs</option></select>';
+                    '<select id="walkin-dur" aria-label="Duration" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"><option value="1">1 Hr</option><option value="2">2 Hrs</option></select>';
                 wh.parentElement.parentElement.after(d);
             }
             window.handleWalkInBooking = async (e) => {
