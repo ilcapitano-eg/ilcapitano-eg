@@ -2071,14 +2071,14 @@
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : overlapsExcluded(hour, state.duration) ? 'Not available' : hour + state.duration > WORK.close ? 'Not enough time' : 'Fully booked';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : overlapsExcluded(hour, state.duration) ? 'Not available' : hour + state.duration > WORK.close ? '' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm line-through">${formatHour(hour)}</span>
                                 <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                             </div>
-                            <span class="text-[11px] font-semibold mt-1.5 truncate">${reason}</span>
+                            ${reason ? `<span class="text-[11px] font-semibold mt-1.5 truncate">${reason}</span>` : ''}
                         </div>
                     `;
                 }
