@@ -114,14 +114,7 @@
             animation: fadeSlideUp 0.35s ease-out forwards;
         }
     </style>
-<meta property="og:image" content="https://YOUR-DOMAIN/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Padeliy padel courts in Damietta">
-<meta property="og:url" content="https://YOUR-DOMAIN/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://YOUR-DOMAIN/og.jpg">
-<link rel="canonical" href="https://YOUR-DOMAIN/">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
 
@@ -240,7 +233,7 @@
                     <div
                         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/90 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-6">
                         <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
-                        Glass Courts • Open Daily 3:00 PM – 4:00 AM
+                        <span id="hero-hours">Glass Courts • Open Daily 3:00 PM – 4:00 AM</span>
                     </div>
                     <h1
                         class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
@@ -610,8 +603,7 @@
                         <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">The Venue</span>
                         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Padeliy
                         </h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-2">Damietta Sports Zone. Open daily 3:00 PM to
-                            4:00 AM.</p>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2"><span id="venue-hours-line">Damietta Sports Zone. Open daily 3:00 PM to 4:00 AM.</span></p>
 
                     </div>
 
@@ -625,7 +617,7 @@
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Opening hours
                                 </div>
-                                <div class="text-sm font-bold text-slate-900 mt-0.5">3:00 PM to 4:00 AM daily</div>
+                                <div id="hours-tile" class="text-sm font-bold text-slate-900 mt-0.5">3:00 PM to 4:00 AM daily</div>
                             </div>
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Price</div>
@@ -797,12 +789,12 @@
                 <form onsubmit="handleStaffLogin(event)" class="space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Staff Email</label>
-                        <input id="staff-email-input" aria-label="Staff email" type="email" required placeholder="staff@example.com"
+                        <input id="staff-email-input" aria-label="Staff email" type="email" autocomplete="username" required placeholder="staff@example.com"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                        <input id="staff-password-input" aria-label="Staff password" type="password" required placeholder="••••••••"
+                        <input id="staff-password-input" aria-label="Staff password" type="password" autocomplete="current-password" required placeholder="••••••••"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
                     </div>
                     <button type="submit"
@@ -2064,7 +2056,7 @@
                 const slotPrice = calculatePitchPrice(pitch, hour, state.duration);
 
                 if (!available) {
-                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : overlapsExcluded(hour, state.duration) ? 'Not available' : hour + state.duration > WORK.close ? '' : 'Fully booked';
+                    const reason = hasPassed(state.selectedDateIso, hour) ? 'Time passed' : overlapsExcluded(hour, state.duration) ? 'Not available' : hour + state.duration > WORK.close ? 'Not enough time' : 'Fully booked';
                     return `
                         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 select-none flex flex-col justify-between opacity-75">
                             <div class="flex items-center justify-between">
@@ -2520,9 +2512,9 @@
                 `Date              : ${b.dateLabel}`,
                 `Time Slot         : ${formatTimeRange(b.startHour, b.duration)}`,
                 `Add-ons           : ${b.addons?.length ? b.addons.join(', ') : 'None'}`,
-                `Organizer         : ${b.customerName} (${b.phone})`,
+                `Organizer         : ${b.customerName || '-'} (${b.phone || '-'})`,
                 `Payment Method    : ${b.paymentMethod}`,
-                `Prepayment Due    : ${formatEGP(calculatePrepayment(b.total))}`,
+                `${b.paymentMethod === 'Full Payment' ? 'Pay Now (Full)    ' : 'Prepayment Due    '}: ${b.paymentMethod === 'Full Payment' ? formatEGP(b.total) : formatEGP(calculatePrepayment(b.total))}`,
                 `Total Match Cost  : ${formatEGP(b.total)}`,
                 '-----------------------------------------',
                 '========================================='
@@ -2669,7 +2661,7 @@
                         ${b.addons?.length ? `<p class="text-[11px] text-slate-500 mt-1">Extras: ${b.addons.join(', ')}</p>` : ''}
 
                         <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-                            <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(calculatePrepayment(b.total))} prepay <span class="text-xs font-normal text-slate-500">(${formatEGP(b.total)} total)</span></span>
+                            <span class="font-display font-extrabold text-sm text-slate-900">${b.paymentMethod === 'Full Payment' ? `${formatEGP(b.total)} <span class="text-xs font-normal text-slate-500">Full payment</span>` : `${formatEGP(calculatePrepayment(b.total))} prepay <span class="text-xs font-normal text-slate-500">(${formatEGP(b.total)} total)</span>`}</span>
                             <button onclick="copyTextToClipboard('${b.passCode}')" class="min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer">
                                 <i data-lucide="copy" class="w-3 h-3"></i> Copy Pass
                             </button>
@@ -3242,11 +3234,16 @@
             return hit ? t.replace(hit[0], hit[1]) : null;
         };
         (() => {
-            const ph = {'e.g., Smash Duo': 'مثال: فريق النجوم', 'e.g., Karim Mohamed': 'مثال: كريم محمد', 'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز'};
-            new MutationObserver(() => document.querySelectorAll('input[placeholder]').forEach((el) => {
+            const ph = {'e.g., Smash Duo': 'مثال: فريق النجوم', 'e.g., Karim Mohamed': 'مثال: كريم محمد', 'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز',
+                'Name, phone or pass code': 'الاسم أو الهاتف أو الكود', 'Search name or phone': 'ابحث بالاسم أو الهاتف', 'IP address, e.g. 1.2.3.4': 'عنوان IP مثل 1.2.3.4',
+                'Reason (optional)': 'السبب (اختياري)', 'Phone (optional)': 'الهاتف (اختياري)', '6-digit code': 'رمز من 6 أرقام'};
+            const applyPh = () => document.querySelectorAll('input[placeholder]').forEach((el) => {
                 el.dataset.en = el.dataset.en || el.placeholder;
-                el.placeholder = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
-            })).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+                const want = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
+                if (el.placeholder !== want) el.placeholder = want;
+            });
+            new MutationObserver(applyPh).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+            new MutationObserver(() => {if (currentLang === 'ar') applyPh();}).observe(document.body, {childList: true, subtree: true});
         })();
     </script>
     <script>
@@ -3975,7 +3972,7 @@ row.append(cx);
             <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>
             <div class="mt-6 pt-4 border-t border-slate-100">
                 <h3 class="font-bold text-sm text-slate-900">Excluded hours</h3>
-                <p class="text-xs text-slate-500 mb-3">Tap the hours to show as <b>not available</b> to customers, for example a break. Applies every day.</p>
+                <p class="text-xs text-slate-500 mb-3">Tap the hours to show as not available to customers, for example a break. Applies every day.</p>
                 <div id="ex-chips" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
                 <div class="flex gap-2 mt-3">
                     <button type="button" id="ex-clear" class="${BTN}border border-slate-200 text-slate-700">Clear</button>
@@ -4695,7 +4692,7 @@ html .font-mono, html code, html kbd {
 }
 
 /* (9) Highlights stick out */
-#booking-pitch-tabs .border-blue-600 { box-shadow: 0 0 0 3px rgb(16 185 129 / .28); }
+#booking-pitch-tabs .border-blue-600 { box-shadow: 0 0 0 3px rgb(37 99 235 / .28); }
 
 /* (11) Keep the focus ring (inputs with outline-none, hidden radios and file inputs) */
 :focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
@@ -4856,6 +4853,70 @@ Object.assign(AR_TEXT, {
         "Glass Walls • Fast Play": "جدران زجاجية • لعب سريع",
         "Panoramic Glass • LED Floodlights": "زجاج بانورامي • كشافات LED"
 });
+    </script>
+
+    <!-- Padeliy audit fixes: keep as the LAST script before </body> -->
+    <script>
+    (() => {
+        const $ = (id) => document.getElementById(id);
+
+        // Opening hours text always matches the working hours staff set
+        function renderHoursText() {
+            const o = formatHour(WORK.open), c = formatHour(WORK.close), ar = currentLang === 'ar';
+            if ($('hero-hours')) $('hero-hours').textContent = ar ? `ملاعب زجاجية • يومياً من ${o} حتى ${c}` : `Glass Courts • Open Daily ${o} – ${c}`;
+            if ($('venue-hours-line')) $('venue-hours-line').textContent = ar ? `منطقة دمياط الرياضية. يومياً من ${o} حتى ${c}.` : `Damietta Sports Zone. Open daily ${o} to ${c}.`;
+            if ($('hours-tile')) $('hours-tile').textContent = ar ? `من ${o} حتى ${c} يومياً` : `${o} to ${c} daily`;
+        }
+        const baseWH = applyWorkingHours;
+        applyWorkingHours = function () {const r = baseWH.apply(this, arguments); try {renderHoursText();} catch (e) { } return r;};
+        const baseLang = applyLanguageToDOM;
+        applyLanguageToDOM = function () {const r = baseLang.apply(this, arguments); try {renderHoursText();} catch (e) { } return r;};
+        try {renderHoursText();} catch (e) { }
+
+        // Escape closes whatever is open
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const open = (id) => $(id) && !$(id).classList.contains('hidden');
+            if ($('block-chooser')) return $('block-chooser').remove();
+            if ($('range-block')) return $('range-block').remove();
+            if (open('confirmation-modal')) return closeConfirmationModal();
+            if (open('checkout-modal')) return closeCheckoutModal();
+            if (open('my-bookings-drawer')) return closeMyBookings();
+        });
+
+        // Arabic for the staff console
+        Object.assign(AR_TEXT, {
+            'Find a booking': 'ابحث عن حجز', 'Next booking': 'الحجز القادم', 'None': 'لا يوجد', 'Nothing left on this date': 'لا شيء متبقٍ في هذا اليوم',
+            'Awaiting payment': 'بانتظار الدفع', 'All dates, oldest first': 'كل الأيام، الأقدم أولاً', 'Cash due at court': 'مستحق نقداً في الملعب',
+            'Confirmed bookings, this date': 'الحجوزات المؤكدة في هذا اليوم', 'Block a range': 'إغلاق فترة', 'From': 'من', 'Until': 'حتى', 'All courts': 'كل الملاعب',
+            'Working Hours': 'ساعات العمل', 'The hours customers can book. Bookings already made are not changed.': 'الساعات المتاحة للحجز. الحجوزات الحالية لا تتغير.',
+            'Opens': 'يفتح', 'Closes': 'يغلق', 'Save working hours': 'حفظ ساعات العمل', 'Excluded hours': 'ساعات مستثناة',
+            'Tap the hours to show as not available to customers, for example a break. Applies every day.': 'اضغط على الساعات التي تريد إظهارها كغير متاحة للعملاء، مثل فترة استراحة. تنطبق كل يوم.',
+            'Clear': 'مسح', 'Save excluded hours': 'حفظ الساعات المستثناة', 'Spam & IP bans': 'السبام وحظر IP',
+            'A banned IP cannot make new online bookings. Walk-ins from staff are not affected.': 'لا يستطيع العنوان المحظور إجراء حجوزات أونلاين. حجوزات الموظفين المباشرة لا تتأثر.',
+            'Ban IP': 'حظر', 'Ban': 'حظر', 'Banned IPs': 'العناوين المحظورة', 'Unban all': 'فك حظر الكل', 'Unban': 'فك الحظر', 'No banned IPs.': 'لا توجد عناوين محظورة.',
+            'Recent booking IPs': 'عناوين الحجز الأخيرة', 'No bookings with a saved IP yet.': 'لا توجد حجوزات بعنوان IP محفوظ بعد.',
+            'Paid in full': 'مدفوع بالكامل', 'Full payment': 'دفع كامل', 'No reservations found.': 'لا توجد حجوزات.', 'No matches.': 'لا توجد نتائج.',
+            'Marked as paid in full.': 'تم التحديد كمدفوع بالكامل.', 'Spam': 'سبام', 'Enter a valid IP address.': 'أدخل عنوان IP صحيحاً.',
+            'All IPs unbanned.': 'تم فك حظر كل العناوين.', 'Number copied': 'تم نسخ الرقم'
+        });
+        const DAYW = {Today: 'اليوم', Tomorrow: 'غداً', Sat: 'السبت', Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة',
+            Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'};
+        const dayAr = (x) => x.replace(/[A-Za-z]+/g, (w) => DAYW[w] || w);
+        const basePat = window.arPattern;
+        window.arPattern = (raw) => {
+            const hit = basePat ? basePat(raw) : null;
+            if (hit) return hit;
+            const t = raw.replace(/\s+/g, ' ').trim();
+            let m;
+            if ((m = t.match(/^Showing: (.*)$/))) return 'العرض: ' + dayAr(m[1]);
+            if ((m = t.match(/^Whole day \((.*)\)$/))) return 'اليوم كاملاً (' + m[1] + ')';
+            if ((m = t.match(/^(.*) • Permanent$/))) return m[1].replace('No reason', 'بدون سبب') + ' • دائم';
+            if ((m = t.match(/^(.*) • Until (.*)$/))) return m[1].replace('No reason', 'بدون سبب') + ' • حتى ' + m[2];
+            if ((m = t.match(/^Amount to send now: (.*)$/))) return 'المبلغ المطلوب تحويله الآن: ' + m[1];
+            return null;
+        };
+    })();
     </script>
 </body>
 
