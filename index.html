@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <title>Il Capitano | 5v5 Pitch Reservations</title>
-    <meta name="description" content="Book 5v5 4G turf pitches in Damietta online. 250 EGP/hr, 100 EGP prepayment.">
-    <meta property="og:title" content="Il Capitano | 5v5 Pitch Reservations">
+    <title>Padeliy | Padel Court Reservations</title>
+    <meta name="description" content="Book padel courts in Damietta online. 250 EGP/hr, 100 EGP prepayment.">
+    <meta property="og:title" content="Padeliy | Padel Court Reservations">
     <meta property="og:description" content="Live availability and instant slot hold.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Il Capitano">
+    <meta property="og:site_name" content="Padeliy">
     
     <meta name="theme-color" content="#020617">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Il Capitano","description":"5v5 4G turf pitches with online booking.","address":{"@type":"PostalAddress","addressLocality":"Damietta","addressCountry":"EG"},"priceRange":"250 EGP/hr"}</script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Padeliy","description":"Padel courts with online booking.","address":{"@type":"PostalAddress","addressLocality":"Damietta","addressCountry":"EG"},"priceRange":"250 EGP/hr"}</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -35,9 +35,6 @@
                         display: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        emerald: {
-                            950: '#022c22',
-                        },
                         slate: {
                             925: '#0b1120',
                         }
@@ -68,10 +65,10 @@
 
         /* Pitch line pattern background */
         .pitch-pattern {
-            background-color: #022c22;
-            background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px),
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-color: #0a1f4d;
+            background-image: radial-gradient(rgba(190, 242, 100, 0.12) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
             background-size: 24px 24px, 60px 60px, 60px 60px;
         }
 
@@ -120,7 +117,7 @@
 <meta property="og:image" content="https://YOUR-DOMAIN/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il Capitano 5v5 4G turf pitches in Damietta">
+<meta property="og:image:alt" content="Padeliy padel courts in Damietta">
 <meta property="og:url" content="https://YOUR-DOMAIN/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://YOUR-DOMAIN/og.jpg">
@@ -128,8 +125,8 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
 
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
-    <noscript><p style="padding:2rem;text-align:center;font-family:sans-serif">Please enable JavaScript to book a pitch.</p></noscript>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-500 selection:text-white">
+    <noscript><p style="padding:2rem;text-align:center;font-family:sans-serif">Please enable JavaScript to book a court.</p></noscript>
 
     <!-- Toast Notification Container -->
     <div id="toast-container"
@@ -142,41 +139,41 @@
                 <!-- Brand Logo -->
                 <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
                     <div
-                        class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-lime-300 to-lime-500 flex items-center justify-center shadow-lg shadow-lime-400/20 group-hover:scale-105 transition-transform">
                         <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <line x1="12" y1="4" x2="12" y2="20" />
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M2 9h3v6H2" />
-                            <path d="M22 9h-3v6h3" />
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="9.5" cy="9.5" rx="6" ry="7" transform="rotate(-45 9.5 9.5)" />
+                            <path d="M14 14l6.5 6.5" stroke-width="3" />
+                            <circle cx="8" cy="9.5" r=".6" fill="currentColor" />
+                            <circle cx="11" cy="9.5" r=".6" fill="currentColor" />
+                            <circle cx="9.5" cy="8" r=".6" fill="currentColor" />
+                            <circle cx="9.5" cy="11" r=".6" fill="currentColor" />
+                            <circle cx="19" cy="5" r="2.2" />
                         </svg>
                     </div>
                     <div>
                         <span
-                            class="font-display font-extrabold text-base sm:text-xl whitespace-nowrap tracking-tight text-white">Il
-                            <span class="text-emerald-400">Capitano</span></span>
+                            class="font-display font-extrabold text-base sm:text-xl whitespace-nowrap tracking-tight text-white">Padel<span class="text-blue-400">iy</span></span>
                         <span
-                            class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">5v5
-                            Pitch Complex</span>
+                            class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">Padel Club</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
                 <nav id="public-nav-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#pitches" class="hover:text-emerald-400 transition-colors">Our Pitches</a>
-                    <a href="#booking-engine" class="hover:text-emerald-400 transition-colors">Live Schedule</a>
-                    <a href="#venue-info" class="hover:text-emerald-400 transition-colors">Location & Rules</a>
-                    <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
+                    <a href="#pitches" class="hover:text-blue-400 transition-colors">Our Courts</a>
+                    <a href="#booking-engine" class="hover:text-blue-400 transition-colors">Live Schedule</a>
+                    <a href="#venue-info" class="hover:text-blue-400 transition-colors">Location & Rules</a>
+                    <a href="#faq" class="hover:text-blue-400 transition-colors">FAQ</a>
                 </nav>
 
                 <!-- Action Buttons & Mode Switcher -->
                 <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                     <!-- Language Toggle (EN / عربي) -->
                     <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()"
-                        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-emerald-300 transition-all cursor-pointer shrink-0"
+                        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-blue-300 transition-all cursor-pointer shrink-0"
                         title="Switch language between English and Arabic">
-                        <i data-lucide="languages" class="hidden sm:block w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <i data-lucide="languages" class="hidden sm:block w-4 h-4 text-blue-400 shrink-0"></i>
                         <span id="lang-toggle-label">عربي</span>
                     </button>
 
@@ -190,11 +187,11 @@
 
                     <!-- My Bookings Drawer Trigger -->
                     <button onclick="openMyBookings()" aria-label="My Bookings"
-                        class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+                        class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-lime-400/20 transition-all cursor-pointer">
                         <i data-lucide="ticket" class="w-4 h-4 shrink-0"></i>
                         <span class="hidden sm:inline">My Bookings</span>
                         <span id="bookings-badge"
-                            class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-extrabold leading-none text-emerald-950 bg-white rounded-full">0</span>
+                            class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-extrabold leading-none text-blue-950 bg-white rounded-full">0</span>
                     </button>
                 </div>
             </div>
@@ -203,16 +200,15 @@
             <nav id="mobile-nav-links" aria-label="Mobile sections"
                 class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-slate-800/80 text-xs font-semibold text-slate-300">
                 <a href="#pitches"
-                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">Our
-                    Pitches</a>
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-blue-400 transition-colors shrink-0">Our Courts</a>
                 <a href="#booking-engine"
-                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">Live
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-blue-400 transition-colors shrink-0">Live
                     Schedule</a>
                 <a href="#venue-info"
-                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">Location
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-blue-400 transition-colors shrink-0">Location
                     & Rules</a>
                 <a href="#faq"
-                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 transition-colors shrink-0">FAQ</a>
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 hover:text-blue-400 transition-colors shrink-0">FAQ</a>
             </nav>
         </div>
     </header>
@@ -224,29 +220,36 @@
 
         <!-- 1. HERO SECTION WITH QUICK-SEARCH BAR -->
         <section
-            class="relative pitch-pattern text-white overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-emerald-900/60">
+            class="relative pitch-pattern text-white overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-blue-900/60">
             <!-- Decorative Glows -->
             <div
-                class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none">
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-blue-500/15 blur-[120px] rounded-full pointer-events-none">
             </div>
 
+            <svg class="absolute inset-0 w-full h-full opacity-[0.09] pointer-events-none" viewBox="0 0 400 200"
+                preserveAspectRatio="xMidYMid slice" fill="none" stroke="white" stroke-width="1.2" aria-hidden="true">
+                <rect x="40" y="25" width="320" height="150" rx="4" />
+                <line x1="200" y1="25" x2="200" y2="175" stroke-width="2.4" />
+                <line x1="89" y1="25" x2="89" y2="175" />
+                <line x1="311" y1="25" x2="311" y2="175" />
+                <line x1="89" y1="100" x2="311" y2="100" />
+            </svg>
+            <div class="absolute -top-16 right-6 w-72 h-72 bg-lime-400/10 blur-[100px] rounded-full pointer-events-none"></div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl mx-auto text-center mb-10">
                     <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-6">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        4G Turf • Open Daily 3:00 PM – 4:00 AM
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/90 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                        Glass Courts • Open Daily 3:00 PM – 4:00 AM
                     </div>
                     <h1
                         class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
-                        Book Your Pitch.<br>
+                        Book Your Court.<br>
                         <span
-                            class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">Own
-                            the Match.</span>
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-lime-400 to-yellow-300">Own the Net.</span>
                     </h1>
                     <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                        Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP
-                        prepayment. See live availability, split the cost with your team, and hold your slot online.
+                        Instant online reservations for our three padel courts at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your partners, and hold your court online.
                     </p>
                 </div>
 
@@ -257,12 +260,12 @@
                         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <!-- Date Select -->
                         <div
-                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
+                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-blue-500 transition-colors">
                             <label
                                 class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Match
                                 Date</label>
                             <div class="flex items-center gap-2">
-                                <i data-lucide="calendar" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <i data-lucide="calendar" class="w-4 h-4 text-blue-600 shrink-0"></i>
                                 <select id="hero-date-select" aria-label="Choose date"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer"></select>
                             </div>
@@ -270,27 +273,26 @@
 
                         <!-- Pitch Format Select -->
                         <div
-                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
+                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-blue-500 transition-colors">
                             <label
-                                class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Format
-                                / Pitch</label>
+                                class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Format / Court</label>
                             <div class="flex items-center gap-2">
-                                <i data-lucide="users" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                                <select id="hero-format-select" aria-label="Choose pitch format"
+                                <i data-lucide="users" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                                <select id="hero-format-select" aria-label="Choose court format"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                                    <option value="5v5">5-a-Side (5v5) — All 3 Pitches</option>
-                                    <option value="all">All Pitches</option>
+                                    <option value="2v2">Padel Doubles (2v2) — All 3 Courts</option>
+                                    <option value="all">All Courts</option>
                                 </select>
                             </div>
                         </div>
 
                         <!-- Time Window Select -->
                         <div
-                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-emerald-500 transition-colors">
+                            class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 focus-within:border-blue-500 transition-colors">
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Time
                                 Window</label>
                             <div class="flex items-center gap-2">
-                                <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <i data-lucide="clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
                                 <select id="hero-time-select" aria-label="Choose start time"
                                     class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
                                     <option value="all">Any Time</option>
@@ -302,7 +304,7 @@
 
                         <!-- Submit Search -->
                         <button type="submit"
-                            class="w-full h-full min-h-[54px] bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            class="w-full h-full min-h-[54px] bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="search" class="w-4 h-4"></i>
                             <span>Find Open Slots</span>
                         </button>
@@ -314,18 +316,35 @@
                     <div
                         class="flex items-center justify-center sm:justify-start gap-2.5 text-slate-300 text-xs sm:text-sm">
                         <div
-                            class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                            class="w-8 h-8 rounded-lg bg-lime-400/15 border border-lime-400/25 flex items-center justify-center text-lime-300 shrink-0">
                             <i data-lucide="award" class="w-4 h-4"></i>
                         </div>
-                        <span>4G Turf</span>
+                        <span>Panoramic Glass Courts</span>
                     </div>
                     <div
                         class="flex items-center justify-center sm:justify-start gap-2.5 text-slate-300 text-xs sm:text-sm">
                         <div
-                            class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                            class="w-8 h-8 rounded-lg bg-lime-400/15 border border-lime-400/25 flex items-center justify-center text-lime-300 shrink-0">
                             <i data-lucide="sun" class="w-4 h-4"></i>
                         </div>
-                        <span>LED Stadium Floodlights</span>
+                        <span>LED Floodlights</span>
+                    </div>
+
+                    <div
+                        class="flex items-center justify-center sm:justify-start gap-2.5 text-slate-300 text-xs sm:text-sm">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-lime-400/15 border border-lime-400/25 flex items-center justify-center text-lime-300 shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <span>Doubles Format (2v2)</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-center sm:justify-start gap-2.5 text-slate-300 text-xs sm:text-sm">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-lime-400/15 border border-lime-400/25 flex items-center justify-center text-lime-300 shrink-0">
+                            <i data-lucide="circle-dot" class="w-4 h-4"></i>
+                        </div>
+                        <span>Racket &amp; Ball Rental</span>
                     </div>
 
 
@@ -337,22 +356,21 @@
         <section id="pitches" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Our Surfaces</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Our Pitches
+                    <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">The Courts</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Our Courts
                     </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Select a pitch format to filter or jump straight
-                        to its live schedule.</p>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Select a format to filter or jump straight to the live schedule.</p>
                 </div>
 
                 <!-- Format Filter Pills -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="pitch-filter-pills">
                     <button onclick="filterPitchCards('all')" data-filter="all"
                         class="filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition-all cursor-pointer shrink-0">
-                        All 5v5 Pitches (3)
+                        All Padel Courts (3)
                     </button>
-                    <button onclick="filterPitchCards('5v5')" data-filter="5v5"
+                    <button onclick="filterPitchCards('2v2')" data-filter="2v2"
                         class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 transition-all cursor-pointer shrink-0">
-                        5-a-Side (5v5)
+                        Doubles (2v2)
                     </button>
                 </div>
             </div>
@@ -368,15 +386,13 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
                     <div>
-                        <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Book Online</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Live Pitch
-                            Availability & Booking</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pick your pitch, date, and kick-off time.
-                            Double-bookings are prevented in real time.</p>
+                        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Book Online</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Live Court Availability & Booking</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pick your court, date, and start time. Double-bookings are prevented in real time.</p>
                     </div>
                     <div id="live-sync-status"
                         class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 self-start sm:self-auto">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                         <span>Live Database Sync</span>
                     </div>
                 </div>
@@ -391,7 +407,7 @@
                                 <h3
                                     class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
                                     <span
-                                        class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                                        class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
                                     Select Date
                                 </h3>
                                 <span class="text-xs text-slate-500 font-medium">Next 7 Days</span>
@@ -407,18 +423,18 @@
                                 <h3
                                     class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
                                     <span
-                                        class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
-                                    Choose Kick-Off Time
+                                        class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                                    Choose Start Time
                                 </h3>
 
                                 <!-- Duration Selector -->
                                 <div
                                     class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
                                     <button type="button" onclick="setDuration(1)" data-dur="1"
-                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">1
+                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">1
                                         Hr</button>
                                     <button type="button" onclick="setDuration(1.5)" data-dur="1.5"
-                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">1.5
+                                        class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">1.5
                                         Hrs</button>
                                     <button type="button" onclick="setDuration(2)" data-dur="2"
                                         class="dur-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">2
@@ -430,7 +446,7 @@
                             <div
                                 class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="w-3 h-3 rounded bg-white border-2 border-emerald-500"></span>
+                                    <span class="w-3 h-3 rounded bg-white border-2 border-blue-500"></span>
                                     <span>Afternoon</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
@@ -438,7 +454,7 @@
                                     <span>Evening (from 6 PM)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
-                                    <span class="w-3 h-3 rounded bg-emerald-600"></span>
+                                    <span class="w-3 h-3 rounded bg-blue-600"></span>
                                     <span>Selected</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
@@ -453,18 +469,17 @@
                             </div>
                         </div>
 
-                        <!-- Step 1: Select Pitch -->
+                        <!-- Step 1: Select Court -->
                         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
                             <div class="flex items-center justify-between mb-4">
                                 <h3
                                     class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
                                     <span
-                                        class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
-                                    Select Pitch
+                                        class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                                    Select Court
                                 </h3>
                                 <span id="selected-pitch-badge"
-                                    class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5v5
-                                    • 4G Turf</span>
+                                    class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">2v2 • Padel Turf</span>
                             </div>
                             <div id="booking-pitch-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                 <!-- Populated via JS -->
@@ -476,7 +491,7 @@
                             <h3
                                 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2 mb-4">
                                 <span
-                                    class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
+                                    class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
                                 Optional Matchday Extras
                             </h3>
                             <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -490,13 +505,13 @@
                         <div class="bg-slate-950 text-white rounded-2xl p-6 shadow-xl border border-slate-800">
                             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Booking
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Booking
                                         Summary</span>
                                     <h3 id="summary-pitch-name"
-                                        class="font-display text-xl font-extrabold text-white mt-0.5">Pitch One</h3>
+                                        class="font-display text-xl font-extrabold text-white mt-0.5">Court One</h3>
                                 </div>
                                 <div
-                                    class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                    class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
                                     <i data-lucide="calendar-check" class="w-5 h-5"></i>
                                 </div>
                             </div>
@@ -508,15 +523,15 @@
                                     <span id="summary-date" class="font-semibold text-white">Today</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-slate-400">Kick-Off Time</span>
-                                    <span id="summary-time" class="font-semibold text-emerald-400">Select a slot</span>
+                                    <span class="text-slate-400">Start Time</span>
+                                    <span id="summary-time" class="font-semibold text-blue-400">Select a slot</span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-slate-400">Duration</span>
                                     <span id="summary-duration" class="font-semibold text-white">1 Hour</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-slate-400">Pitch Rental</span>
+                                    <span class="text-slate-400">Court Rental</span>
                                     <span id="summary-pitch-cost" class="font-semibold text-white">0 EGP</span>
                                 </div>
                                 <div id="summary-addons-list" class="space-y-1.5 pt-1">
@@ -529,21 +544,20 @@
                                 <div class="flex items-center justify-between mb-2">
                                     <label for="split-players-range"
                                         class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                        <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                        <i data-lucide="users" class="w-3.5 h-3.5 text-blue-400"></i>
                                         Split Cost Among Players
                                     </label>
                                     <span id="split-player-count"
-                                        class="text-xs font-extrabold px-2 py-0.5 rounded bg-slate-800 text-emerald-400">10
-                                        players</span>
+                                        class="text-xs font-extrabold px-2 py-0.5 rounded bg-slate-800 text-blue-400">4 players</span>
                                 </div>
-                                <input id="split-players-range" type="range" min="2" max="22" value="10"
+                                <input id="split-players-range" type="range" min="2" max="4" value="4"
                                     oninput="updateSummaryUI()"
-                                    class="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                                    class="w-full accent-blue-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                                 <div
                                     class="mt-2.5 flex items-center justify-between bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800">
                                     <span class="text-xs text-slate-400">Estimated per player:</span>
                                     <span id="split-per-player"
-                                        class="font-display font-extrabold text-base text-emerald-400">0 EGP <span
+                                        class="font-display font-extrabold text-base text-blue-400">0 EGP <span
                                             class="text-xs font-normal text-slate-400">/ player</span></span>
                                 </div>
                             </div>
@@ -561,25 +575,24 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="flex items-center justify-between bg-emerald-950/80 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 mb-5">
+                                    class="flex items-center justify-between bg-blue-950/80 border border-blue-500/30 rounded-xl px-3.5 py-2.5 mb-5">
                                     <div>
-                                        <span class="text-xs font-bold text-emerald-300 block">Prepayment Due Now</span>
-                                        <span id="summary-remaining-note" class="text-[11px] text-slate-400">Remaining
-                                            balance paid at pitch</span>
+                                        <span class="text-xs font-bold text-blue-300 block">Prepayment Due Now</span>
+                                        <span id="summary-remaining-note" class="text-[11px] text-slate-400">Remaining balance paid at court</span>
                                     </div>
                                     <span id="summary-prepayment"
-                                        class="font-display font-extrabold text-xl text-emerald-400">0 EGP</span>
+                                        class="font-display font-extrabold text-xl text-blue-400">0 EGP</span>
                                 </div>
 
                                 <button id="proceed-checkout-btn" onclick="openCheckoutModal()" disabled
-                                    class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                    class="w-full py-3.5 px-5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-lime-400/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
                                     <span>Proceed to Checkout</span>
                                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                 </button>
                                 <p
                                     class="text-center text-[11px] text-slate-400 mt-3 flex items-center justify-center gap-1.5">
-                                    <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
-                                    Free cancellation up to 12 hours before kick-off
+                                    <i data-lucide="shield" class="w-3.5 h-3.5 text-blue-400"></i>
+                                    Free cancellation up to 12 hours before your start time
                                 </p>
                             </div>
                         </div>
@@ -594,8 +607,8 @@
                 <!-- Venue Location & Hours -->
                 <div class="lg:col-span-6 space-y-6">
                     <div>
-                        <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">The Venue</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Il Capitano
+                        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">The Venue</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Padeliy
                         </h2>
                         <p class="text-slate-600 text-sm sm:text-base mt-2">Damietta Sports Zone. Open daily 3:00 PM to
                             4:00 AM.</p>
@@ -605,7 +618,7 @@
                     <!-- Good to know -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-5">
                         <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
-                            <i data-lucide="info" class="w-4 h-4 text-emerald-600"></i>
+                            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
                             Good to know
                         </h3>
                         <div class="grid grid-cols-2 gap-3">
@@ -616,7 +629,7 @@
                             </div>
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Price</div>
-                                <div class="text-sm font-bold text-slate-900 mt-0.5">250 EGP per hour, per pitch</div>
+                                <div class="text-sm font-bold text-slate-900 mt-0.5">250 EGP per hour, per court</div>
                             </div>
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">To book</div>
@@ -635,7 +648,7 @@
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cancellation
                                 </div>
-                                <div class="text-sm font-bold text-slate-900 mt-0.5">Free up to 12 hours before kick-off
+                                <div class="text-sm font-bold text-slate-900 mt-0.5">Free up to 12 hours before your start time
                                 </div>
                             </div>
                             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
@@ -654,27 +667,25 @@
                             <ol class="space-y-3">
                                 <li class="flex items-start gap-3">
                                     <span
-                                        class="w-6 h-6 shrink-0 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
-                                    <span class="text-sm text-slate-700 pt-0.5">Pick a pitch, a day and a kick-off
-                                        time.</span>
+                                        class="w-6 h-6 shrink-0 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                                    <span class="text-sm text-slate-700 pt-0.5">Pick a court, a day and a start time.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span
-                                        class="w-6 h-6 shrink-0 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                                        class="w-6 h-6 shrink-0 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
                                     <span class="text-sm text-slate-700 pt-0.5">Enter your name and phone, then send the
                                         100 EGP prepayment.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span
-                                        class="w-6 h-6 shrink-0 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                                        class="w-6 h-6 shrink-0 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
                                     <span class="text-sm text-slate-700 pt-0.5">We confirm your payment. Until then your
                                         slot is held for 1 hour.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
                                     <span
-                                        class="w-6 h-6 shrink-0 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
-                                    <span class="text-sm text-slate-700 pt-0.5">Pay the remaining balance at the
-                                        pitch.</span>
+                                        class="w-6 h-6 shrink-0 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
+                                    <span class="text-sm text-slate-700 pt-0.5">Pay the remaining balance at the court.</span>
                                 </li>
                             </ol>
                         </div>
@@ -683,7 +694,7 @@
 
                 <!-- FAQ Accordion -->
                 <div id="faq" class="lg:col-span-6">
-                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Got Questions?</span>
+                    <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Got Questions?</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-6">Frequently
                         Asked Questions</h2>
 
@@ -697,9 +708,7 @@
                             </button>
                             <div
                                 class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass
-                                code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot
-                                is re-booked.
+                                Cancellation is free up to 12 hours before your start time. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.
                             </div>
                         </div>
 
@@ -727,22 +736,20 @@
                             </button>
                             <div
                                 class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the
-                                pitch before kick-off.
+                                Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the court before your start time.
                             </div>
                         </div>
 
                         <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
                             <button onclick="toggleFaq(this)"
                                 class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-                                <span>Do you provide match balls and bibs?</span>
+                                <span>Do you provide balls and rackets?</span>
                                 <i data-lucide="chevron-down"
                                     class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
                             </button>
                             <div
                                 class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the
-                                booking.
+                                You can add a ball can, racket rental, a water pack or a padel coach in Step 4 of the booking.
                             </div>
                         </div>
                     </div>
@@ -775,7 +782,7 @@
                         Sign Out
                     </button>
                     <button onclick="toggleAdminMode()"
-                        class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer">
+                        class="px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         Back to Public Site
                     </button>
@@ -791,12 +798,12 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Staff Email</label>
                         <input id="staff-email-input" aria-label="Staff email" type="email" required placeholder="staff@example.com"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
                         <input id="staff-password-input" aria-label="Staff password" type="password" required placeholder="••••••••"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
                     </div>
                     <button type="submit"
                         class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors cursor-pointer">
@@ -813,11 +820,11 @@
                         <div
                             class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">
                             <span>Selected Date Revenue</span>
-                            <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+                            <i data-lucide="dollar-sign" class="w-4 h-4 text-blue-600"></i>
                         </div>
                         <div id="admin-stat-revenue"
                             class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0 EGP</div>
-                        <span class="text-xs text-emerald-600 font-medium mt-1 inline-block">Confirmed and walk-in
+                        <span class="text-xs text-blue-600 font-medium mt-1 inline-block">Confirmed and walk-in
                             only</span>
                     </div>
 
@@ -835,12 +842,12 @@
                     <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                         <div
                             class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">
-                            <span>Pitch Slot Locks</span>
+                            <span>Court Slot Locks</span>
                             <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-600"></i>
                         </div>
                         <div id="admin-stat-occupancy"
                             class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0%</div>
-                        <span class="text-xs text-slate-500 mt-1 inline-block">For selected pitch & date</span>
+                        <span class="text-xs text-slate-500 mt-1 inline-block">For selected court & date</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
@@ -862,12 +869,12 @@
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
                             <div>
-                                <h2 class="font-display font-bold text-lg text-slate-900">Master Pitch Slot Control</h2>
+                                <h2 class="font-display font-bold text-lg text-slate-900">Master Court Slot Control</h2>
                                 <p class="text-xs text-slate-500">Click an open hour to block for maintenance, or click
                                     a maintenance block to reopen it.</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <select id="admin-pitch-select" aria-label="Pitch" onchange="renderAdminPanel()"
+                                <select id="admin-pitch-select" aria-label="Court" onchange="renderAdminPanel()"
                                     class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"></select>
                                 <select id="admin-date-select" aria-label="Date" onchange="renderAdminPanel()"
                                     class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer"></select>
@@ -891,8 +898,8 @@
                             <form onsubmit="handleWalkInBooking(event)" class="space-y-3">
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Pitch</label>
-                                        <select id="walkin-pitch" aria-label="Pitch" onchange="populateWalkInHours()"
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Court</label>
+                                        <select id="walkin-pitch" aria-label="Court" onchange="populateWalkInHours()"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
                                     </div>
                                     <div>
@@ -912,7 +919,7 @@
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Customer / Team
                                             Name</label>
                                         <input id="walkin-name" aria-label="Customer name" type="text" required maxlength="68"
-                                            placeholder="e.g., Rovers FC"
+                                            placeholder="e.g., Smash Duo"
                                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
 <input id="walkin-phone" aria-label="Customer phone" type="tel" maxlength="20" placeholder="Phone (optional)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                                     </div>
@@ -954,16 +961,15 @@
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-2.5">
                 <div
-                    class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-extrabold">
-                    IC</div>
-                <span class="font-display font-bold text-white text-lg">Il <span
-                        class="text-emerald-400">Capitano</span></span>
+                    class="w-8 h-8 rounded-lg bg-lime-400 flex items-center justify-center text-slate-950 font-extrabold">
+                    P</div>
+                <span class="font-display font-bold text-white text-lg">Padel<span class="text-blue-400">iy</span></span>
             </div>
-            <p class="text-xs text-center sm:text-left">© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.</p>
+            <p class="text-xs text-center sm:text-left">© 2026 Padeliy. Padel Courts. All rights reserved.</p>
             <div class="flex items-center gap-4 text-xs">
                 <a href="#venue-info" class="hover:text-white transition-colors">Venue Rules</a>
                 <a href="#faq" class="hover:text-white transition-colors">Refund Policy</a>
-                <button onclick="toggleAdminMode()" class="text-emerald-400 hover:underline cursor-pointer">Staff
+                <button onclick="toggleAdminMode()" class="text-blue-400 hover:underline cursor-pointer">Staff
                     Portal</button>
             </div>
         </div>
@@ -980,7 +986,7 @@
             <div
                 class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10 select-none">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Final Step</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Final Step</span>
                     <h3 class="font-display font-extrabold text-xl text-slate-900">Complete Your Reservation</h3>
                 </div>
                 <button onclick="closeCheckoutModal()"
@@ -991,15 +997,15 @@
 
             <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="p-6 space-y-5">
                 <!-- Compact Match Recap -->
-                <div class="bg-emerald-950 text-white rounded-2xl p-4 flex items-center justify-between">
+                <div class="bg-blue-950 text-white rounded-2xl p-4 flex items-center justify-between">
                     <div>
-                        <div id="modal-recap-pitch" class="font-display font-bold text-base text-emerald-300">Pitch One
+                        <div id="modal-recap-pitch" class="font-display font-bold text-base text-blue-300">Court One
                         </div>
                         <div id="modal-recap-datetime" class="text-xs text-slate-300 mt-0.5">Tue, Dec 8 • 19:00 (1 hr)
                         </div>
                     </div>
                     <div class="text-right">
-                        <div id="modal-recap-total" class="font-display font-extrabold text-xl text-emerald-400">100 EGP
+                        <div id="modal-recap-total" class="font-display font-extrabold text-xl text-blue-400">100 EGP
                         </div>
                         <div id="modal-recap-subtitle" class="text-[11px] text-slate-300">Prepayment • Total 250 EGP
                         </div>
@@ -1011,14 +1017,14 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Organizer Full Name *</label>
                         <input id="checkout-name" aria-label="Full name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g., Karim Mohamed"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm outline-none">
                     </div>
 
                     <div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
                             <input id="checkout-phone" aria-label="Phone number" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="+20 100 000 0000"
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none">
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm outline-none">
                         </div>
                     </div>
                 </div>
@@ -1031,8 +1037,8 @@
                             <input type="radio" name="paymentMethod" value="100 EGP Prepayment (InstaPay / Wallet)"
                                 checked class="peer sr-only">
                             <div
-                                class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition-all text-center">
-                                <i data-lucide="smartphone" class="w-5 h-5 mx-auto text-emerald-700 mb-1"></i>
+                                class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 transition-all text-center">
+                                <i data-lucide="smartphone" class="w-5 h-5 mx-auto text-blue-700 mb-1"></i>
                                 <span class="block text-xs font-bold text-slate-900">100 EGP Prepay</span>
                                 <span class="block text-[10px] text-slate-500">InstaPay / E-Wallet</span>
                             </div>
@@ -1040,16 +1046,16 @@
                         <label class="cursor-pointer">
                             <input type="radio" name="paymentMethod" value="Full Payment" class="peer sr-only">
                             <div
-                                class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition-all text-center">
+                                class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 transition-all text-center">
                                 <i data-lucide="wallet" class="w-5 h-5 mx-auto text-slate-700 mb-1"></i>
                                 <span class="block text-xs font-bold text-slate-900">Pay Full Now</span>
-                                <span class="block text-[10px] text-slate-500">No Balance at Pitch</span>
+                                <span class="block text-[10px] text-slate-500">No Balance at Court</span>
                             </div>
                         </label>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-slate-800 space-y-1">
+                <div class="rounded-xl border border-blue-300 bg-blue-50 p-3 text-xs text-slate-800 space-y-1">
                     <p class="font-bold">Send payment by InstaPay or wallet to:</p>
                     <p dir="ltr" class="font-mono font-extrabold text-lg">01065312120</p>
                     <p>Account name: <strong dir="ltr">mohamed A</strong></p>
@@ -1077,14 +1083,14 @@
                 <!-- Venue Rules Checkbox -->
                 <label
                     class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                    <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                    <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-blue-600 rounded cursor-pointer">
                     <span class="text-xs text-slate-600 leading-relaxed">
-                        I agree to Il Capitano venue rules and the 12-hour cancellation policy.
+                        I agree to Padeliy venue rules and the 12-hour cancellation policy.
                     </span>
                 </label>
 
                 <button id="checkout-submit-btn" type="submit"
-                    class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                     <span>Hold My Slot</span>
                 </button>
@@ -1099,13 +1105,13 @@
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
         <div
             class="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-up">
-            <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 p-6 text-center text-white">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-800 p-6 text-center text-white">
                 <div
-                    class="w-14 h-14 rounded-full bg-white text-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    class="w-14 h-14 rounded-full bg-white text-blue-600 flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
                 </div>
                 <h3 class="font-display font-extrabold text-2xl">Slot Held!</h3>
-                <p class="text-emerald-100 text-xs mt-1">Awaiting payment verification</p>
+                <p class="text-blue-100 text-xs mt-1">Awaiting payment verification</p>
             </div>
 
             <div class="p-6 space-y-4">
@@ -1117,7 +1123,7 @@
                         AP-84920</div>
                 </div>
 
-                <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-slate-800 space-y-1">
+                <div class="rounded-xl border border-blue-300 bg-blue-50 p-3 text-xs text-slate-800 space-y-1">
                     <p class="font-bold">Send payment by InstaPay or wallet to:</p>
                     <p dir="ltr" class="font-mono font-extrabold text-lg">01065312120</p>
                     <p>Account name: <strong dir="ltr">mohamed A</strong></p>
@@ -1141,7 +1147,7 @@
                             chosen</span>
                     </label>
                     <button id="shot-btn" onclick="sendConfirmedScreenshot()"
-                        class="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-1.5 transition-colors cursor-pointer">
+                        class="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs gap-1.5 transition-colors cursor-pointer">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         <span>Send screenshot to staff</span>
                     </button>
@@ -1178,7 +1184,7 @@
         <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-fade-up">
             <div class="px-6 py-5 bg-slate-950 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="ticket" class="w-5 h-5 text-emerald-400"></i>
+                    <i data-lucide="ticket" class="w-5 h-5 text-blue-400"></i>
                     <div>
                         <h3 class="font-display font-extrabold text-lg">My Reservations</h3>
                         <p class="text-xs text-slate-400">Look up by pass code or view saved passes</p>
@@ -1195,7 +1201,7 @@
             <div class="p-4 bg-white border-b border-slate-200">
                 <form onsubmit="handlePassCodeLookup(event)" class="flex gap-2">
                     <input id="pass-code-lookup-input" aria-label="Booking pass code" type="text" placeholder="Enter pass code (e.g., AP-84920)"
-                        class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase outline-none focus:border-emerald-500">
+                        class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase outline-none focus:border-blue-500">
                     <button type="submit"
                         class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
                         Find
@@ -1210,7 +1216,7 @@
             <div class="p-4 bg-white border-t border-slate-200">
                 <button
                     onclick="closeMyBookings(); document.getElementById('booking-engine').scrollIntoView({behavior: 'smooth'});"
-                    class="min-h-[44px] inline-flex items-center justify-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors cursor-pointer">
+                    class="min-h-[44px] inline-flex items-center justify-center w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors cursor-pointer">
                     + Book Another Match
                 </button>
             </div>
@@ -1431,43 +1437,43 @@
         let currentLang = 'en';
 
         const AR_TEXT = {
-            'Our Pitches': 'الملاعب',
+            'Our Courts': 'الملاعب',
             'Live Schedule': 'المواعيد المباشرة',
             'Location & Rules': 'الموقع والقوانين',
             'FAQ': 'الأسئلة الشائعة',
             'Staff View': 'وضع الإدارة',
             'Public View': 'واجهة اللاعبين',
             'My Bookings': 'حجوزاتي',
-            '5v5 Pitch Complex': 'مجمع ملاعب خماسية 5v5',
-            '4G Turf • Open Daily 3:00 PM – 4:00 AM': 'عشب صناعي 4G • يومياً من 3:00 م حتى 4:00 ص',
-            'Book Your Pitch.': 'احجز ملعبك.',
-            'Own the Match.': 'وافرض سيطرتك.',
-            'Instant online reservations for our three 5-a-side (5v5) pitches at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your team, and hold your slot online.': 'حجز فوري أونلاين لثلاثة ملاعب خماسية (5 ضد 5) بسعر 250 جنيه/ساعة مع مقدم 100 جنيه. شاهد المواعيد المتاحة، وقسّم التكلفة مع فريقك، واحجز موعدك أونلاين.',
+            'Padel Club': 'مجمع ملاعب خماسية 5v5',
+            'Glass Courts • Open Daily 3:00 PM – 4:00 AM': 'عشب صناعي 4G • يومياً من 3:00 م حتى 4:00 ص',
+            'Book Your Court.': 'احجز ملعبك.',
+            'Own the Net.': 'وافرض سيطرتك.',
+            'Instant online reservations for our three padel courts at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your partners, and hold your court online.': 'حجز فوري أونلاين لثلاثة ملاعب خماسية (5 ضد 5) بسعر 250 جنيه/ساعة مع مقدم 100 جنيه. شاهد المواعيد المتاحة، وقسّم التكلفة مع فريقك، واحجز موعدك أونلاين.',
             'Match Date': 'تاريخ المباراة',
-            'Format / Pitch': 'النظام / الملعب',
-            '5-a-Side (5v5) — All 3 Pitches': 'خماسي (5 ضد 5) — جميع الملاعب الثلاثة',
-            'All Pitches': 'كل الملاعب',
+            'Format / Court': 'النظام / الملعب',
+            'Padel Doubles (2v2) — All 3 Courts': 'خماسي (5 ضد 5) — جميع الملاعب الثلاثة',
+            'All Courts': 'كل الملاعب',
             'Time Window': 'فترة الوقت',
             'Any Time': 'أي وقت',
             'Daytime (before 6 PM)': 'نهاراً (قبل 6 م)',
             'Evening & Late (6 PM onward)': 'مساءً وليلاً (من 6 م)',
             'Find Open Slots': 'ابحث عن المواعيد المتاحة',
-            '4G Turf': 'عشب 4G',
+            'Padel Turf': 'عشب 4G',
             'LED Stadium Floodlights': 'كشافات LED قوية',
             'Free Gated Parking': 'مواقف سيارات مجانية',
             'Sports Cafe': 'دُش وكافيه رياضي',
-            'Our Surfaces': 'أرضياتنا',
-            'Explore Our Pitches': 'استكشف ملاعبنا',
-            'Select a pitch format to filter or jump straight to its live schedule.': 'اختر فئة الملعب للتصفية أو الانتقال مباشرة إلى جدول المواعيد الحية.',
-            'All 5v5 Pitches (3)': 'جميع ملاعب 5v5 (3)',
-            '5-a-Side (5v5)': 'خماسي (5 ضد 5)',
+            'The Courts': 'أرضياتنا',
+            'Explore Our Courts': 'استكشف ملاعبنا',
+            'Select a format to filter or jump straight to the live schedule.': 'اختر فئة الملعب للتصفية أو الانتقال مباشرة إلى جدول المواعيد الحية.',
+            'All Padel Courts (3)': 'جميع ملاعب 5v5 (3)',
+            'Doubles (2v2)': 'خماسي (5 ضد 5)',
             'Book Online': 'احجز أونلاين',
-            'Live Pitch Availability & Booking': 'التوفر المباشر وحجز الملاعب',
-            'Pick your pitch, date, and kick-off time. Double-bookings are prevented in real time.': 'اختر الملعب والتاريخ ووقت البداية. يتم منع تعارض الحجوزات لحظياً.',
-            'Select Pitch': 'اختر الملعب',
+            'Live Court Availability & Booking': 'التوفر المباشر وحجز الملاعب',
+            'Pick your court, date, and start time. Double-bookings are prevented in real time.': 'اختر الملعب والتاريخ ووقت البداية. يتم منع تعارض الحجوزات لحظياً.',
+            'Select Court': 'اختر الملعب',
             'Select Date': 'اختر التاريخ',
             'Next 7 Days': 'الأيام الـ 7 القادمة',
-            'Choose Kick-Off Time': 'اختر وقت البداية',
+            'Choose Start Time': 'اختر وقت البداية',
             '1 Hr': 'ساعة',
             '1.5 Hrs': 'ساعة ونصف',
             '2 Hrs': 'ساعتان',
@@ -1478,23 +1484,23 @@
             'Optional Matchday Extras': 'إضافات اختيارية للمباراة',
             'Booking Summary': 'ملخص الحجز',
             'Date': 'التاريخ',
-            'Kick-Off Time': 'وقت البداية',
+            'Start Time': 'وقت البداية',
             'Select a slot': 'اختر موعداً',
             'Select a time slot': 'اختر موعداً',
             'Duration': 'المدة',
             '1 Hour': 'ساعة واحدة',
-            'Pitch Rental': 'إيجار الملعب',
+            'Court Rental': 'إيجار الملعب',
             'Split Cost Among Players': 'قسّم التكلفة على اللاعبين',
             'Estimated per player:': 'التكلفة التقديرية لكل لاعب:',
             '/ player': '/ لاعب',
             'Total Match Cost': 'إجمالي تكلفة المباراة',
             'Includes floodlights & extras': 'شامل الكشافات والإضافات',
             'Prepayment Due Now': 'المقدم المطلوب الآن',
-            'Remaining balance paid at pitch': 'الباقي يُدفع في الملعب',
+            'Remaining balance paid at court': 'الباقي يُدفع في الملعب',
             'Proceed to Checkout': 'إتمام الحجز',
-            'Free cancellation up to 12 hours before kick-off': 'إلغاء مجاني حتى 12 ساعة قبل بداية المباراة',
+            'Free cancellation up to 12 hours before your start time': 'إلغاء مجاني حتى 12 ساعة قبل بداية المباراة',
             'Find Us': 'موقعنا',
-            'Il Capitano': 'مجمع أرينا بيتش الرياضي',
+            'Padeliy': 'مجمع أرينا بيتش الرياضي',
             'Conveniently located with 120+ free secure parking spots, spectator lounges, and freshly brewed coffee at the pitchside cafe.': 'موقع مميز يضم أكثر من 120 موقفاً مجانياً آمناً للسيارات، مناطق جلوس للمشجعين، وكافيه بجوار الملعب.',
             '742 Champions Boulevard, Sports District': '742 شارع الأبطال، المنطقة الرياضية',
             'Gate B Entrance • Free Parking for Players': 'مدخل بوابة B • مواقف مجانية للاعبين',
@@ -1505,7 +1511,7 @@
             'What is your cancellation and rescheduling policy?': 'ما هي سياسة الإلغاء وتعديل المواعيد؟',
             'Are floodlights included in evening peak bookings?': 'هل الكشافات مشمولة في حجوزات الذروة المسائية؟',
             'Can we pay a deposit online and split the rest at the venue?': 'هل يمكن دفع مقدم أونلاين وتقسيم الباقي في الملعب؟',
-            'Do you provide match balls and bibs?': 'هل تتوفر كرات قدم وأطقم تدريب (بيبس)؟',
+            'Do you provide balls and rackets?': 'هل تتوفر كرات قدم وأطقم تدريب (بيبس)؟',
             'Complete Your Reservation': 'أكمل حجزك',
             'Final Step': 'الخطوة الأخيرة',
             'Organizer Full Name *': 'اسم المنظم الكامل *',
@@ -1517,7 +1523,7 @@
             '100 EGP Card': 'بطاقة 100 جنيه',
             'Rest Paid at Pitch': 'الباقي في الملعب',
             'Pay Full Now': 'دفع كامل الآن',
-            'No Balance at Pitch': 'بدون متبقي في الملعب',
+            'No Balance at Court': 'بدون متبقي في الملعب',
             'Hold My Slot': 'احجز موعدي مؤقتاً',
             'Slot Held!': 'تم حجز الموعد مؤقتاً!',
             'Awaiting payment verification': 'في انتظار التحقق من الدفع',
@@ -1535,8 +1541,8 @@
             'Back to Public Site': 'العودة للموقع الرئيسي',
             'Sign Out': 'تسجيل الخروج',
             '5v5 Pitch': 'ملعب خماسي 5v5',
-            '5v5 • 250 EGP/hr': '250 جنيه/ساعة',
-            '4G Turf': 'عشب 4G',
+            '2v2 • 250 EGP/hr': '250 جنيه/ساعة',
+            'Padel Turf': 'عشب 4G',
             'Hybrid Pro Grass': 'عشب هجين احترافي',
             'LED Floodlights': 'كشافات LED',
             'Floodlit Turf • Fast Play': 'عشب بكشافات • لعب سريع',
@@ -1552,16 +1558,16 @@
         };
 
         const PITCH_NAME_AR = {
-            'Pitch One': 'الملعب الأول',
-            'Pitch Two': 'الملعب الثاني',
-            'Pitch Three': 'الملعب الثالث'
+            'Court One': 'الملعب الأول',
+            'Court Two': 'الملعب الثاني',
+            'Court Three': 'الملعب الثالث'
         };
 
         const ADDON_AR = {
-            'ball': {name: 'كرة مباراة', desc: 'جاهزة على الملعب وقت البداية'},
-            'bibs': {name: 'أطقم تدريب (10x)', desc: 'مجموعتان لكل فريق 5 لاعبين'},
-            'water': {name: 'عبوات مياه (10x)', desc: 'مياه باردة للفريق'},
-            'referee': {name: 'حكم مباراة', desc: 'إدارة تحكيمية كاملة للمباراة'}
+            'ball': {name: 'علبة كرات (3 كرات)', desc: 'كرات جديدة جاهزة على الملعب'},
+            'rackets': {name: 'تأجير مضارب (×2)', desc: 'مضربا بادل مع حزام المعصم'},
+            'water': {name: 'عبوات مياه (×4)', desc: 'مياه باردة للاعبين الأربعة'},
+            'coach': {name: 'مدرب بادل', desc: 'نصائح وتمارين خلال حصتك'}
         };
 
         function tr(text) {
@@ -1650,62 +1656,62 @@
         }
 
         const DEFAULT_PITCH_NAMES = [
-            'Pitch One',
-            'Pitch Two',
-            'Pitch Three'
+            'Court One',
+            'Court Two',
+            'Court Three'
         ];
 
         const PITCH_META = {
             'pitch-1': {
-                formatLabel: '5v5 Pitch',
+                formatLabel: 'Padel Court',
                 environment: 'LED Floodlights',
-                dimensions: '5v5',
+                dimensions: '10 × 20 m',
                 amenities: ['100 EGP Prepayment'],
-                accent: 'from-emerald-600 to-teal-800',
-                badge: '5v5 • 250 EGP/hr'
+                accent: 'from-blue-600 to-sky-800',
+                badge: '2v2 • 250 EGP/hr'
             },
             'pitch-2': {
-                formatLabel: '5v5 Pitch',
-                environment: 'Floodlit Turf • Fast Play',
-                dimensions: '5v5',
+                formatLabel: 'Padel Court',
+                environment: 'Glass Walls • Fast Play',
+                dimensions: '10 × 20 m',
                 amenities: ['100 EGP Prepayment'],
-                accent: 'from-emerald-700 to-slate-900',
-                badge: '5v5 • 250 EGP/hr'
+                accent: 'from-blue-700 to-slate-900',
+                badge: '2v2 • 250 EGP/hr'
             },
             'pitch-3': {
-                formatLabel: '5v5 Pitch',
-                environment: 'All-Weather 4G • LED Floodlights',
-                dimensions: '5v5',
+                formatLabel: 'Padel Court',
+                environment: 'Panoramic Glass • LED Floodlights',
+                dimensions: '10 × 20 m',
                 amenities: ['100 EGP Prepayment'],
-                accent: 'from-teal-800 to-slate-950',
-                badge: '5v5 • 250 EGP/hr'
+                accent: 'from-sky-800 to-slate-950',
+                badge: '2v2 • 250 EGP/hr'
             }
         };
 
         let PITCHES = [
             {
                 id: 'pitch-1',
-                name: 'Pitch One',
-                format: '5v5',
-                surface: '4G Turf',
+                name: 'Court One',
+                format: '2v2',
+                surface: 'Padel Turf',
                 off_peak_rate: 250,
                 peak_rate: 250,
                 prepayment: 100
             },
             {
                 id: 'pitch-2',
-                name: 'Pitch Two',
-                format: '5v5',
-                surface: '4G Turf',
+                name: 'Court Two',
+                format: '2v2',
+                surface: 'Padel Turf',
                 off_peak_rate: 250,
                 peak_rate: 250,
                 prepayment: 100
             },
             {
                 id: 'pitch-3',
-                name: 'Pitch Three',
-                format: '5v5',
-                surface: '4G Turf',
+                name: 'Court Three',
+                format: '2v2',
+                surface: 'Padel Turf',
                 off_peak_rate: 250,
                 peak_rate: 250,
                 prepayment: 100
@@ -1713,10 +1719,10 @@
         ];
 
         const ADDONS = [
-            {id: 'ball', name: 'Match Ball', price: 25, desc: 'Ready on the pitch at kick-off'},
-            {id: 'bibs', name: 'Team Bibs (10x)', price: 20, desc: 'Two 5-player sets'},
-            {id: 'water', name: 'Water Pack (10x)', price: 50, desc: 'Chilled bottles for the squad'},
-            {id: 'referee', name: 'Match Referee', price: 100, desc: 'Officiates full match'}
+            {id: 'ball', name: 'Ball Can (3 Balls)', price: 25, desc: 'Fresh pressurized balls, ready on court'},
+            {id: 'rackets', name: 'Racket Rental (x2)', price: 20, desc: 'Two padel rackets with wrist straps'},
+            {id: 'water', name: 'Water Pack (4x)', price: 50, desc: 'Chilled bottles for all four players'},
+            {id: 'coach', name: 'Padel Coach', price: 100, desc: 'Tips and drills during your session'}
         ];
 
         // Working hours are set by staff (table app_settings). The day runs midnight to midnight:
@@ -1768,7 +1774,7 @@
             selectedPitchId: 'pitch-1',
             selectedDateIso: DATES[0].iso,
             selectedHour: null,
-            duration: 1,
+            duration: 1.5,
             selectedAddons: [],
             isAdminMode: false,
             staffAuthenticated: false,
@@ -1804,11 +1810,11 @@
 
         function getPitchMeta(id) {
             return PITCH_META[id] || {
-                formatLabel: 'Match Pitch',
-                environment: 'LED Stadium Floodlights',
-                dimensions: 'Pro Pitch',
+                formatLabel: 'Padel Court',
+                environment: 'LED Floodlights',
+                dimensions: '10 × 20 m',
                 amenities: [],
-                accent: 'from-emerald-600 to-teal-800',
+                accent: 'from-blue-600 to-sky-800',
                 badge: 'Available'
             };
         }
@@ -1878,9 +1884,9 @@
             if (rows && rows.length > 0) {
                 PITCHES = rows.slice(0, 3).map((r, idx) => ({
                     ...r,
-                    name: DEFAULT_PITCH_NAMES[idx] || r.name || `Pitch ${idx + 1}`,
-                    format: '5v5',
-                    surface: '4G Turf',
+                    name: DEFAULT_PITCH_NAMES[idx] || r.name || `Court ${idx + 1}`,
+                    format: '2v2',
+                    surface: 'Padel Turf',
                     off_peak_rate: PITCH_HOURLY_RATE_EGP,
                     peak_rate: PITCH_HOURLY_RATE_EGP,
                     prepayment: PREPAYMENT_EGP
@@ -1922,7 +1928,7 @@
             if (!el) return;
             if (isSupabaseConfigured) {
                 el.innerHTML = `
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                     <span>Live availability</span>
                 `;
             } else {
@@ -1947,17 +1953,19 @@
                 return `
                     <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                         <div class="relative h-40 bg-gradient-to-br ${meta.accent} p-4 flex flex-col justify-between text-white overflow-hidden">
-                            <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 200 120" preserveAspectRatio="none">
-                                <rect x="8" y="8" width="184" height="104" fill="none" stroke="white" stroke-width="2"/>
-                                <line x1="100" y1="8" x2="100" y2="112" stroke="white" stroke-width="2"/>
-                                <circle cx="100" cy="60" r="18" fill="none" stroke="white" stroke-width="2"/>
+                            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 200 120" preserveAspectRatio="none">
+                                <rect x="8" y="8" width="184" height="104" rx="6" fill="none" stroke="white" stroke-width="2"/>
+                                <line x1="100" y1="8" x2="100" y2="112" stroke="white" stroke-width="3.5"/>
+                                <line x1="36" y1="8" x2="36" y2="112" stroke="white" stroke-width="1.6"/>
+                                <line x1="164" y1="8" x2="164" y2="112" stroke="white" stroke-width="1.6"/>
+                                <line x1="36" y1="60" x2="164" y2="60" stroke="white" stroke-width="1.6"/>
                             </svg>
                             <div class="relative flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-xs text-xs font-extrabold tracking-wide">${tr(meta.formatLabel)}</span>
-                                <span class="px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold">${tr(meta.badge)}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-lime-400 text-slate-950 text-[11px] font-extrabold">${tr(meta.badge)}</span>
                             </div>
                             <div class="relative">
-                                <span dir="ltr" class="text-[11px] text-emerald-200 font-medium block w-fit">${meta.dimensions}</span>
+                                <span dir="ltr" class="text-[11px] text-blue-200 font-medium block w-fit">${meta.dimensions}</span>
                                 <h3 class="font-display font-extrabold text-lg leading-tight mt-0.5">${trPitchName(pitch.name)}</h3>
                             </div>
                         </div>
@@ -1965,11 +1973,11 @@
                         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                             <div class="space-y-2.5">
                                 <div class="flex items-center gap-2 text-xs text-slate-600">
-                                    <i data-lucide="layers" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <i data-lucide="layers" class="w-4 h-4 text-blue-600 shrink-0"></i>
                                     <span class="font-medium">${tr(pitch.surface)}</span>
                                 </div>
                                 <div class="flex items-center gap-2 text-xs text-slate-600">
-                                    <i data-lucide="sun" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <i data-lucide="sun" class="w-4 h-4 text-blue-600 shrink-0"></i>
                                     <span>${tr(meta.environment)}</span>
                                 </div>
                                 <div class="flex flex-wrap gap-1.5 pt-1">
@@ -1984,11 +1992,11 @@
                                         <span class="font-display font-extrabold text-base text-slate-900">${formatEGP(pitch.off_peak_rate)}<span class="text-xs font-normal text-slate-500">${tr('/hr')}</span></span>
                                     </div>
                                     <div class="text-end">
-                                        <span class="text-emerald-700 font-semibold block">${tr('Prepayment')}</span>
-                                        <span class="font-display font-extrabold text-base text-emerald-700">${formatEGP(PREPAYMENT_EGP)}</span>
+                                        <span class="text-blue-700 font-semibold block">${tr('Prepayment')}</span>
+                                        <span class="font-display font-extrabold text-base text-blue-700">${formatEGP(PREPAYMENT_EGP)}</span>
                                     </div>
                                 </div>
-                                <button onclick="selectPitchAndScroll('${pitch.id}')" class="min-h-[44px] inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <button onclick="selectPitchAndScroll('${pitch.id}')" class="min-h-[44px] inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                                     <span>${tr('Check Live Slots')}</span>
                                     <i data-lucide="${currentLang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -2006,11 +2014,11 @@
                 const isSelected = p.id === state.selectedPitchId;
                 return `
                     <button type="button" ${state.selectedHour !== null && !freePitches(state.selectedHour).some((x) => x.id === p.id) ? 'disabled' : ''} onclick="selectPitch('${p.id}')" class="disabled:opacity-40 disabled:cursor-not-allowed p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${isSelected
-                        ? 'border-emerald-600 bg-emerald-50/70 shadow-xs'
+                        ? 'border-blue-600 bg-blue-50/70 shadow-xs'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }">
                         <div class="flex items-center justify-between mb-1">
-                            <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${p.format}</span>
+                            <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">${p.format}</span>
                             <span class="text-xs font-bold text-slate-700">${formatEGP(p.off_peak_rate)}/hr</span>
                         </div>
                         <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${trPitchName(p.name).split('—')[0].trim()}</div>
@@ -2028,10 +2036,10 @@
                 const isSelected = d.iso === state.selectedDateIso;
                 return `
                     <button type="button" onclick="selectDate('${d.iso}')" class="py-2.5 px-2 rounded-xl border-2 text-center transition-all cursor-pointer ${isSelected
-                        ? 'border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
-                        : 'border-slate-200 bg-white hover:border-emerald-300 text-slate-800'
+                        ? 'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                        : 'border-slate-200 bg-white hover:border-blue-300 text-slate-800'
                     }">
-                        <span class="block text-[11px] font-bold uppercase ${isSelected ? 'text-emerald-100' : 'text-slate-400'}">${d.dayName}</span>
+                        <span class="block text-[11px] font-bold uppercase ${isSelected ? 'text-blue-100' : 'text-slate-400'}">${d.dayName}</span>
                         <span class="block font-display font-extrabold text-xs sm:text-sm mt-0.5">${d.monthDay}</span>
                     </button>
                 `;
@@ -2077,18 +2085,18 @@
 
                 return `
                     <button type="button" onclick="selectTimeSlot(${hour})" class="p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${isSelected
-                        ? 'border-emerald-600 bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 scale-[1.02]'
+                        ? 'border-blue-600 bg-blue-600 text-white shadow-lg shadow-blue-600/25 scale-[1.02]'
                         : peak
                             ? 'border-amber-300/90 bg-amber-50/50 hover:border-amber-500 text-slate-900'
-                            : 'border-emerald-200 bg-white hover:border-emerald-500 text-slate-900'
+                            : 'border-blue-200 bg-white hover:border-blue-500 text-slate-900'
                     }">
                         <div class="flex items-center justify-between w-full">
                             <span class="font-display font-extrabold text-sm">${formatHour(hour)}</span>
-                            <span class="text-[10px] font-bold ${isSelected ? 'text-emerald-100' : 'text-emerald-600'}">${currentLang === 'ar' ? `متاح ${free} من ${PITCHES.length}` : `${free} of ${PITCHES.length} free`}</span>
+                            <span class="text-[10px] font-bold ${isSelected ? 'text-blue-100' : 'text-blue-600'}">${currentLang === 'ar' ? `متاح ${free} من ${PITCHES.length}` : `${free} of ${PITCHES.length} free`}</span>
                         </div>
                         <div class="mt-1.5 flex items-baseline justify-between w-full">
                             <span class="font-bold text-xs ${isSelected ? 'text-white' : 'text-slate-700'}">${formatEGP(slotPrice)}</span>
-                            <span class="text-[10px] ${isSelected ? 'text-emerald-100' : 'text-slate-400'}">100 EGP prepay</span>
+                            <span class="text-[10px] ${isSelected ? 'text-blue-100' : 'text-slate-400'}">100 EGP prepay</span>
                         </div>
                     </button>
                 `;
@@ -2104,10 +2112,10 @@
             grid.innerHTML = ADDONS.map((addon) => {
                 const checked = state.selectedAddons.includes(addon.id);
                 return `
-                    <label onclick="toggleAddon('${addon.id}')" class="p-3.5 rounded-xl border-2 flex items-center justify-between gap-3 cursor-pointer transition-all ${checked ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
+                    <label onclick="toggleAddon('${addon.id}')" class="p-3.5 rounded-xl border-2 flex items-center justify-between gap-3 cursor-pointer transition-all ${checked ? 'border-blue-600 bg-blue-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
                     }">
                         <div class="flex items-center gap-3">
-                            <div class="w-5 h-5 rounded-md flex items-center justify-center border ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'
+                            <div class="w-5 h-5 rounded-md flex items-center justify-center border ${checked ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300 bg-white'
                     }">
                                 ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
                             </div>
@@ -2116,7 +2124,7 @@
                                 <div class="text-[11px] text-slate-500">${currentLang === 'ar' && ADDON_AR[addon.id] ? ADDON_AR[addon.id].desc : addon.desc}</div>
                             </div>
                         </div>
-                        <span class="font-display font-extrabold text-sm text-emerald-700 shrink-0">+${formatEGP(addon.price)}</span>
+                        <span class="font-display font-extrabold text-sm text-blue-700 shrink-0">+${formatEGP(addon.price)}</span>
                     </label>
                 `;
             }).join('');
@@ -2169,7 +2177,7 @@
             document.getElementById('summary-total').textContent = formatEGP(grandTotal);
             document.getElementById('summary-prepayment').textContent = formatEGP(prepayAmount);
             document.getElementById('summary-remaining-note').textContent =
-                state.selectedHour === null ? 'Remaining balance paid at pitch' : remainingBalance > 0 ? `${formatEGP(remainingBalance)} remaining at pitch` : 'Paid in full';
+                state.selectedHour === null ? 'Remaining balance paid at court' : remainingBalance > 0 ? `${formatEGP(remainingBalance)} remaining at court` : 'Paid in full';
 
             const playerCount = parseInt(document.getElementById('split-players-range').value, 10);
             document.getElementById('split-player-count').textContent = `${playerCount} players`;
@@ -2195,9 +2203,7 @@
             state.selectedPitchId = pitchId;
             const pitch = getPitchById(pitchId);
             const slider = document.getElementById('split-players-range');
-            if (pitch.format === '5v5') slider.value = 10;
-            if (pitch.format === '7v7') slider.value = 14;
-            if (pitch.format === '11v11') slider.value = 22;
+            slider.value = 4;
 
             renderBookingPitchTabs();
             await refreshActiveSlots();
@@ -2401,10 +2407,10 @@
         function showConfirmationModal(booking) {
             document.getElementById('conf-code').textContent = booking.passCode;
             document.getElementById('conf-details').innerHTML = `
-                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Pitch:</span><span class="font-bold text-slate-900 text-right">${booking.pitchName} (${booking.format})</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Court:</span><span class="font-bold text-slate-900 text-right">${booking.pitchName} (${booking.format})</span></div>
                 <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Date & Time:</span><span class="font-bold text-slate-900 text-right">${booking.dateLabel}, ${formatTimeRange(booking.startHour, booking.duration)}</span></div>
                 <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Organizer:</span><span class="font-bold text-slate-900 text-right">${booking.customerName}</span></div>
-                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">${booking.paymentMethod === 'Full Payment' ? 'Pay now:' : 'Prepayment:'}</span><span class="font-bold text-emerald-700 text-right">${formatEGP(booking.paymentMethod === 'Full Payment' ? booking.total : calculatePrepayment(booking.total))} <span class="font-normal text-slate-500">(InstaPay / Wallet)</span></span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">${booking.paymentMethod === 'Full Payment' ? 'Pay now:' : 'Prepayment:'}</span><span class="font-bold text-blue-700 text-right">${formatEGP(booking.paymentMethod === 'Full Payment' ? booking.total : calculatePrepayment(booking.total))} <span class="font-normal text-slate-500">(InstaPay / Wallet)</span></span></div>
                 <div class="flex justify-between gap-3"><span class="text-slate-400 shrink-0">Total Match Cost:</span><span class="font-bold text-slate-900">${formatEGP(booking.total)}</span></div>
             `;
 
@@ -2513,13 +2519,13 @@
             if (!b) return;
             const content = [
                 '=========================================',
-                '       IL CAPITANO BOOKING RECEIPT        ',
+                '       PADELIY BOOKING RECEIPT          ',
                 '=========================================',
                 `Pass Code         : ${b.passCode}`,
                 `Status            : ${b.status.toUpperCase()}`,
-                `Pitch             : ${b.pitchName} (${b.format})`,
+                `Court             : ${b.pitchName} (${b.format})`,
                 `Date              : ${b.dateLabel}`,
-                `Kick-Off Window   : ${formatTimeRange(b.startHour, b.duration)}`,
+                `Time Slot         : ${formatTimeRange(b.startHour, b.duration)}`,
                 `Add-ons           : ${b.addons?.length ? b.addons.join(', ') : 'None'}`,
                 `Organizer         : ${b.customerName} (${b.phone})`,
                 `Payment Method    : ${b.paymentMethod}`,
@@ -2533,7 +2539,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `IlCapitano-Pass-${b.passCode}.txt`;
+            a.download = `Padeliy-Pass-${b.passCode}.txt`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Receipt downloaded!', 'success');
@@ -2656,12 +2662,12 @@
                 const isCancelled = b.status === 'Cancelled';
                 const isHighlighted = highlightCode && b.passCode === highlightCode;
                 return `
-                    <div class="bg-white rounded-2xl p-4 border ${isHighlighted ? 'border-emerald-500 ring-2 ring-emerald-500/20' : isCancelled ? 'border-slate-200 opacity-65' : 'border-emerald-200 shadow-xs'}">
+                    <div class="bg-white rounded-2xl p-4 border ${isHighlighted ? 'border-blue-500 ring-2 ring-blue-500/20' : isCancelled ? 'border-slate-200 opacity-65' : 'border-blue-200 shadow-xs'}">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                            <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-slate-100 text-slate-500' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
                                 ${b.passCode}
                             </span>
-                            <span class="text-xs font-bold ${isCancelled ? 'text-rose-600' : 'text-emerald-600'}">
+                            <span class="text-xs font-bold ${isCancelled ? 'text-rose-600' : 'text-blue-600'}">
                                 ${b.status}
                             </span>
                         </div>
@@ -2675,7 +2681,7 @@
                                 <i data-lucide="copy" class="w-3 h-3"></i> Copy Pass
                             </button>
                         </div>
-                        ${isCancelled ? '' : `<button onclick="pickScreenshotFor('${b.passCode}')" class="mt-2 w-full min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold gap-1 cursor-pointer"><i data-lucide="send" class="w-3 h-3"></i> Send payment screenshot</button>`}
+                        ${isCancelled ? '' : `<button onclick="pickScreenshotFor('${b.passCode}')" class="mt-2 w-full min-h-[44px] inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold gap-1 cursor-pointer"><i data-lucide="send" class="w-3 h-3"></i> Send payment screenshot</button>`}
                     </div>
                 `;
             }).join('');
@@ -2839,10 +2845,10 @@
                 if (taken < totalPitches) {
                     const partial = taken > 0;
                     return `
-                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border ${partial ? 'border-amber-300 bg-amber-50/60' : 'border-emerald-200 bg-emerald-50/40'} hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
+                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border ${partial ? 'border-amber-300 bg-amber-50/60' : 'border-blue-200 bg-blue-50/40'} hover:bg-rose-50 hover:border-rose-300 text-left transition-colors cursor-pointer group">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-slate-900">${formatHour(hour)}</span>
-                                <span class="text-[10px] font-bold ${partial ? 'text-amber-600' : 'text-emerald-600'} group-hover:hidden">${partial ? taken + '/' + totalPitches : 'OPEN'}</span>
+                                <span class="text-[10px] font-bold ${partial ? 'text-amber-600' : 'text-blue-600'} group-hover:hidden">${partial ? taken + '/' + totalPitches : 'OPEN'}</span>
                                 <span class="text-[10px] font-bold text-rose-600 hidden group-hover:inline">BLOCK</span>
                             </div>
                             <span class="block text-[11px] text-slate-500 mt-1">Click to block</span>
@@ -2852,7 +2858,7 @@
 
                 if (!hasBooking) {
                     return `
-                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-rose-300 bg-rose-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition-colors cursor-pointer">
+                        <button onclick="openBlockChooser('', '${dateIso}', ${hour})" class="p-3 rounded-xl border border-rose-300 bg-rose-50 hover:bg-blue-50 hover:border-blue-300 text-left transition-colors cursor-pointer">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-rose-900">${formatHour(hour)}</span>
                                 <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-600"></i>
@@ -2886,14 +2892,14 @@
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="font-mono font-bold text-xs text-slate-900">${b.pass_code}</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isCancelled ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${b.status}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isCancelled ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'}">${b.status}</span>
                                 </div>
                                 <div class="text-xs font-bold text-slate-800 mt-0.5">${b.customer_name} • ${b.customer_phone}</div>
                                 <div class="text-[11px] text-slate-500">${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))}</div>
                             </div>
                             <div class="text-right">
                                 <span class="font-display font-extrabold text-sm text-slate-900 block">${formatEGP(b.total_amount)}</span>
-                                ${b.status === 'pending' ? `<button onclick="confirmPayment('${b.id}')" class="min-h-[44px] inline-flex items-center justify-center block text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer mt-1">Confirm payment</button>` : ''}
+                                ${b.status === 'pending' ? `<button onclick="confirmPayment('${b.id}')" class="min-h-[44px] inline-flex items-center justify-center block text-[11px] font-bold text-blue-700 hover:underline cursor-pointer mt-1">Confirm payment</button>` : ''}
                                 ${!isCancelled ? `<button onclick="handleStaffCancelBooking('${b.id}')" class="min-h-[44px] inline-flex items-center justify-center text-[11px] font-bold text-rose-600 hover:underline cursor-pointer mt-1">Cancel</button>` : ''}
                             </div>
                         </div>
@@ -2929,7 +2935,7 @@
                         <div class="flex items-center justify-between mt-2">
                             <span class="font-display font-extrabold text-sm text-slate-900">${formatEGP(b.total_amount)}</span>
                             <div class="flex items-center gap-3">
-                                <button onclick="confirmPayment('${esc(b.id)}')" class="min-h-[44px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
+                                <button onclick="confirmPayment('${esc(b.id)}')" class="min-h-[44px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold cursor-pointer">Confirm payment</button>
                                 <button onclick="handleStaffCancelBooking('${esc(b.id)}')" class="min-h-[44px] inline-flex items-center justify-center text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Cancel</button>
                             </div>
                         </div>
@@ -3030,10 +3036,10 @@
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgClass = type === 'success' ? 'bg-slate-900 border-emerald-500/50 text-white' : 'bg-slate-800 border-amber-400/50 text-white';
+            const bgClass = type === 'success' ? 'bg-slate-900 border-blue-500/50 text-white' : 'bg-slate-800 border-amber-400/50 text-white';
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold animate-fade-up ${bgClass}`;
             toast.innerHTML = `
-                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-amber-400'} shrink-0"></span>
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-blue-400' : 'bg-amber-400'} shrink-0"></span>
                 <span>${message}</span>
             `;
             container.appendChild(toast);
@@ -3111,7 +3117,7 @@
             lucide.createIcons();
         });
     </script>
-    <!-- Il Capitano fixes: paste this whole block just before </body>, AFTER your main script -->
+    <!-- Padeliy fixes: paste this whole block just before </body>, AFTER your main script -->
     <script>
         (() => {
             const esc = (v) => typeof v === 'string'
@@ -3124,7 +3130,7 @@
                 return currentLang === 'ar' ? `\u2067${value} جنيه\u2069` : `\u2066${value} EGP\u2069`;
             };
 
-            // 3. Players can't pick a kick-off time that has already passed
+            // 3. Players can't pick a start time that has already passed
             const baseAvailable = isSlotRangeAvailable;
             isSlotRangeAvailable = (hour, duration) => {
                 const passed = hasPassed(state.selectedDateIso, Number(hour));
@@ -3158,7 +3164,7 @@
             showToast = (message, type) => baseToast(esc(message), type);
 
             // 6. Brand name in Arabic
-            AR_TEXT['Il Capitano Sports Complex'] = 'مجمع إل كابيتانو الرياضي';
+            AR_TEXT['Padeliy Sports Complex'] = 'بادلي';
         })();
     </script>
 
@@ -3222,17 +3228,17 @@
         });
     </script>
     <script>
-        Object.assign(AR_TEXT, {"I agree to Il Capitano venue rules and the 12-hour cancellation policy.": "أوافق على قوانين إل كابيتانو وسياسة الإلغاء قبل 12 ساعة.", "VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Pitch Slot Locks": "نسبة الإشغال", "For selected pitch & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Pitch Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "All Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Il Capitano venue rules:": "أوافق على قوانين إل كابيتانو:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Il Capitano. 4G Turf Pitches. All rights reserved.": "© 2026 مجمع إل كابيتانو الرياضي. جميع الحقوق محفوظة."});
+        Object.assign(AR_TEXT, {"I agree to Padeliy venue rules and the 12-hour cancellation policy.": "أوافق على قوانين بادلي وسياسة الإلغاء قبل 12 ساعة.", "VENUE OPERATIONS CONSOLE": "لوحة تشغيل الملعب", "Staff Authentication": "دخول الموظفين", "Use your staff email and password.": "استخدم بريد وكلمة مرور الموظف.", "Staff Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign In to Staff Console": "تسجيل الدخول", "Sign in with your staff account to manage blocks, walk-ins, and reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Sign in with your staff account to manage blocks, walk-ins, and daily reservations.": "سجّل الدخول لإدارة الحجوزات والإغلاقات.", "Selected Date Revenue": "إيراد اليوم المحدد", "Confirmed and walk-in only": "المؤكد والمباشر فقط", "Active Reservations": "الحجوزات النشطة", "On selected date": "في اليوم المحدد", "Court Slot Locks": "نسبة الإشغال", "For selected court & date": "للملعب واليوم المحدد", "Blocked / Maintenance": "مغلق / صيانة", "Half-hour maintenance locks": "أنصاف ساعات الصيانة", "Master Court Slot Control": "التحكم في المواعيد", "Click an open hour to block for maintenance, or click a maintenance block to reopen it.": "اضغط على موعد متاح لإغلاقه للصيانة، أو على موعد مغلق لفتحه.", "BLOCK": "إغلاق", "Click to block": "اضغط للإغلاق", "BOOKED": "محجوز", "Reserved": "محجوز", "Maintenance block (Reopen)": "صيانة (إعادة فتح)", "Register Walk-In / Phone Booking": "تسجيل حجز مباشر أو هاتفي", "Reserves the slot on the public schedule right away.": "يحجز الموعد فوراً في الجدول.", "Pitch": "الملعب", "Available Time": "الوقت المتاح", "No open slots": "لا توجد مواعيد", "Customer / Team Name": "اسم العميل أو الفريق", "+ Lock Walk-In Slot": "+ حجز الموعد", "All Reservations": "حجوزات اليوم المحدد", "No confirmed or cancelled reservations for this date.": "لا توجد حجوزات في هذا اليوم.", "pending": "معلق", "confirmed": "مؤكد", "cancelled": "ملغي", "walk_in": "مباشر", "Pending": "معلق", "Confirmed": "مؤكد", "Cancelled": "ملغي", "Confirm payment": "تأكيد الدفع", "Cancel": "إلغاء", "I agree to Padeliy venue rules:": "أوافق على قوانين بادلي:", "no metal studs": "ممنوع المسامير المعدنية", "on 4G turf, 15-minute early arrival, and the 12-hour cancellation policy.": "على العشب، والحضور قبل 15 دقيقة، وسياسة الإلغاء قبل 12 ساعة.", "Pitch:": "الملعب:", "Date & Time:": "التاريخ والوقت:", "Organizer:": "المنظم:", "Prepayment:": "المقدم:", "Total Match Cost:": "الإجمالي:", "Copy Pass": "نسخ الكود", "No Saved Passes Yet": "لا توجد حجوزات محفوظة", "Complete a booking or enter a pass code above.": "أكمل حجزاً أو أدخل كود الحجز بالأعلى.", "Signed in to Staff Console.": "تم تسجيل الدخول.", "Signed out of Staff Console.": "تم تسجيل الخروج.", "Booking cancelled and slot lock released.": "تم إلغاء الحجز وفتح الموعد.", "Payment confirmed.": "تم تأكيد الدفع.", "Could not confirm this booking.": "تعذر تأكيد الحجز.", "Receipt downloaded!": "تم تحميل الإيصال.", "No open slot selected.": "لم يتم اختيار موعد.", "Showing schedule for selected filters.": "عرض المواعيد حسب اختيارك.", "That time slot was just booked by another player. Please pick another time.": "تم حجز هذا الموعد للتو، اختر موعداً آخر.", "You already have 3 bookings awaiting payment.": "لديك 3 حجوزات في انتظار الدفع.", "Please enter a valid phone number.": "أدخل رقم هاتف صحيح.", "Please check your name and email.": "تأكد من كتابة الاسم بشكل صحيح.", "That time is outside the booking window.": "هذا الموعد خارج فترة الحجز.", "Too many bookings right now. Please try again in a few minutes.": "يوجد ضغط على الحجز، حاول بعد دقائق.", "© 2026 Padeliy. Padel Courts. All rights reserved.": "© 2026 بادلي. جميع الحقوق محفوظة."});
         window.arPattern = (raw) => {
             const t = raw.replace(/\s+/g, ' ');
             if (AR_TEXT[t]) return AR_TEXT[t];
             const rules = [
                 [/^Releases in (\d+) min$/, 'يُلغى بعد $1 دقيقة'],
-                [/^Signed in as (.*)/, 'مسجل الدخول: $1'], [/^\+ Match Ball$/, '+ كرة مباراة'], [/^\+ Team Bibs.*/, '+ أطقم تدريب'],
-                [/^\+ Water Pack.*/, '+ عبوات مياه'], [/^\+ Match Referee$/, '+ حكم مباراة'],
-                [/^Pitch (One|Two|Three)( \(5v5\))?$/, (m, n) => 'الملعب ' + {One: 'الأول', Two: 'الثاني', Three: 'الثالث'}[n]],
+                [/^Signed in as (.*)/, 'مسجل الدخول: $1'], [/^\+ Ball Can.*/, '+ علبة كرات'], [/^\+ Racket Rental.*/, '+ تأجير مضارب'],
+                [/^\+ Water Pack.*/, '+ عبوات مياه'], [/^\+ Padel Coach$/, '+ مدرب بادل'],
+                [/^Court (One|Two|Three)( \(2v2\))?$/, (m, n) => 'الملعب ' + {One: 'الأول', Two: 'الثاني', Three: 'الثالث'}[n]],
                 [/^(.*) \((Off-)?Peak\)$/, '$1'], [/^Prepayment • Total (.*)/, 'المقدم • الإجمالي $1'],
-                [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Match Ball', 'كرة').replace('Team Bibs (10x)', 'أطقم').replace('Water Pack (10x)', 'مياه').replace('Match Referee', 'حكم')],
+                [/^Extras: (.*)/, (m, x) => 'الإضافات: ' + x.replace('Ball Can (3 Balls)', 'كرات').replace('Racket Rental (x2)', 'مضارب').replace('Water Pack (4x)', 'مياه').replace('Padel Coach', 'مدرب')],
                 [/^(.*) \(100 EGP Prepayment.*\)$/, '$1 (إنستا باي / محفظة)'], [/^(.*) \(Full Payment\)$/, '$1 (دفع كامل)'],
                 [/^(.*) prepay$/, 'المقدم $1'], [/^\((.*) total\)$/, '(الإجمالي $1)'],
                 [/^Found open slot at (.*)!$/, 'يوجد موعد متاح $1'], [/^(?:Loaded|Found) pass (.*)/, 'تم العثور على الحجز $1'],
@@ -3243,7 +3249,7 @@
             return hit ? t.replace(hit[0], hit[1]) : null;
         };
         (() => {
-            const ph = {'e.g., Rovers FC': 'مثال: فريق النجوم', 'e.g., Karim Mohamed': 'مثال: كريم محمد', 'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز'};
+            const ph = {'e.g., Smash Duo': 'مثال: فريق النجوم', 'e.g., Karim Mohamed': 'مثال: كريم محمد', 'Enter pass code (e.g., AP-84920)': 'أدخل كود الحجز'};
             new MutationObserver(() => document.querySelectorAll('input[placeholder]').forEach((el) => {
                 el.dataset.en = el.dataset.en || el.placeholder;
                 el.placeholder = (currentLang === 'ar' && ph[el.dataset.en]) || el.dataset.en;
@@ -3256,7 +3262,7 @@
                 Today: 'اليوم', Tomorrow: 'غداً', Sat: 'السبت', Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة',
                 Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'
             };
-            Object.assign(AR_TEXT, {'Live availability': 'المواعيد مباشرة', '5v5 • 4G Turf': 'خماسي • عشب 4G', 'Paid in full': 'مدفوع بالكامل'});
+            Object.assign(AR_TEXT, {'Live availability': 'المواعيد مباشرة', '2v2 • Padel Turf': 'خماسي • عشب 4G', 'Paid in full': 'مدفوع بالكامل'});
             document.querySelectorAll('.faq-answer').forEach((el) => {
                 el.textContent = el.textContent.trim().replace(/\s+/g, ' ');
             });
@@ -3265,7 +3271,7 @@
                 || (/^\d+ players$/.test(t) ? t.replace('players', 'لاعبين') : null)
                 || window.arPattern?.(t)
                 || (t === '/ player' ? '/ لاعب' : null)
-                || (t.endsWith(' remaining at pitch') ? 'الباقي في الملعب: ' + t.replace(' remaining at pitch', '') : null);
+                || (t.endsWith(' remaining at court') ? 'الباقي في الملعب: ' + t.replace(' remaining at court', '') : null);
             const run = () => {
                 if (currentLang !== 'ar') return;
                 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -3346,7 +3352,7 @@
                 <div id="mbb-line2" class="font-display font-extrabold text-base truncate"></div>
             </div>
             <button type="button" id="mbb-btn" onclick="openCheckoutModal()"
-                class="shrink-0 min-h-[48px] px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm"></button>
+                class="shrink-0 min-h-[48px] px-5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-sm"></button>
         </div>
     </div>
     <script>
@@ -3396,7 +3402,7 @@
                         const wa = document.createElement('a');
                         wa.href = 'https://wa.me/' + intl; wa.target = '_blank'; wa.rel = 'noopener';
                         wa.textContent = ' WhatsApp';
-                        wa.className = 'text-emerald-700 font-bold py-1';
+                        wa.className = 'text-blue-700 font-bold py-1';
                         const frag = document.createDocumentFragment();
                         frag.append(document.createTextNode(n.nodeValue.slice(0, i)), call, wa, document.createTextNode(n.nodeValue.slice(i + raw.length)));
                         n.replaceWith(frag);
@@ -3418,7 +3424,7 @@
                 if (h) {
                     const a = document.createElement('a');
                     a.href = VENUE_MAPS_URL; a.target = '_blank'; a.rel = 'noopener';
-                    a.className = 'inline-flex items-center justify-center min-h-[48px] mt-4 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm';
+                    a.className = 'inline-flex items-center justify-center min-h-[48px] mt-4 px-5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-sm';
                     a.textContent = isAr() ? 'الاتجاهات' : 'Get directions';
                     h.insertAdjacentElement('afterend', a);
                 }
@@ -3433,7 +3439,7 @@
             const ar = document.documentElement.lang === 'ar';
             const T = ar
                 ? {title: 'إغلاق الساعة', sub: 'اختر الملاعب المراد إغلاقها', all: 'كل الملاعب المتاحة', cancel: 'إلغاء', block: 'تأكيد', none: 'اختر ملعباً واحداً على الأقل.', booked: 'محجوز', blocked: 'مغلق', reopen: 'إعادة فتح', free: 'متاح'}
-                : {title: 'Block this hour', sub: 'Choose which pitches to block', all: 'All open pitches', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one pitch.', booked: 'Booked', blocked: 'Blocked', reopen: 'Reopen', free: 'Open'};
+                : {title: 'Block this hour', sub: 'Choose which courts to block', all: 'All open courts', cancel: 'Cancel', block: 'Confirm', none: 'Select at least one court.', booked: 'Booked', blocked: 'Blocked', reopen: 'Reopen', free: 'Open'};
             document.getElementById('block-chooser')?.remove();
             const wrap = document.createElement('div');
             wrap.id = 'block-chooser';
@@ -3445,7 +3451,7 @@
         <p class="text-xs text-slate-500 mt-0.5" dir="ltr">${when}</p>
         <p class="text-sm font-semibold text-slate-700 mt-4 mb-2">${T.sub}</p>
         <label class="flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm text-slate-900">
-          <input type="checkbox" id="bc-all" class="w-5 h-5 accent-emerald-600"> ${T.all}
+          <input type="checkbox" id="bc-all" class="w-5 h-5 accent-blue-600"> ${T.all}
         </label>
         <div id="bc-list" class="mt-2 space-y-2"></div>
         <div class="flex gap-3 mt-5">
@@ -3471,12 +3477,12 @@
                     row.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 font-semibold text-sm text-slate-800';
                     if (st === 'free') {
                         const cb = document.createElement('input');
-                        cb.type = 'checkbox'; cb.value = p.id; cb.className = 'bc-pitch w-5 h-5 accent-emerald-600';
+                        cb.type = 'checkbox'; cb.value = p.id; cb.className = 'bc-pitch w-5 h-5 accent-blue-600';
                         cb.onchange = () => {all.checked = boxes().length > 0 && boxes().every((b) => b.checked);};
                         const name = document.createElement('span');
                         name.className = 'flex-1'; name.textContent = `${p.name} (${p.format})`;
                         const tag = document.createElement('span');
-                        tag.className = 'text-[11px] font-bold text-emerald-600'; tag.textContent = T.free;
+                        tag.className = 'text-[11px] font-bold text-blue-600'; tag.textContent = T.free;
                         row.append(cb, name, tag);
                     } else {
                         row.classList.add('opacity-90');
@@ -3510,7 +3516,7 @@ row.append(cx);
                             tag.className = 'text-[11px] font-extrabold text-rose-700'; tag.textContent = T.blocked;
                             const re = document.createElement('button');
                             re.type = 'button'; re.textContent = T.reopen;
-                            re.className = 'text-[11px] font-bold text-emerald-700 underline cursor-pointer px-1';
+                            re.className = 'text-[11px] font-bold text-blue-700 underline cursor-pointer px-1';
                             re.onclick = async (ev) => {
                                 ev.preventDefault();
                                 try {await PitchAPI.setMaintenanceBlock(p.id, dateIso, hour, false);} catch (err) {showToast(err.message, 'info');}
@@ -3553,7 +3559,7 @@ row.append(cx);
             color: #e2e8f0;
         }
 
-        html.dark .bg-white:not(.text-emerald-950) {
+        html.dark .bg-white:not(.text-blue-950) {
             background: #0f172a !important;
         }
 
@@ -3590,12 +3596,12 @@ row.append(cx);
             background: #2e2205 !important;
         }
 
-        html.dark [class~="bg-emerald-50"],
-        html.dark [class~="bg-emerald-100"],
-        html.dark [class~="bg-emerald-50/40"],
-        html.dark [class~="bg-emerald-50/60"],
-        html.dark [class~="bg-emerald-50/70"] {
-            background: #04281d !important;
+        html.dark [class~="bg-blue-50"],
+        html.dark [class~="bg-blue-100"],
+        html.dark [class~="bg-blue-50/40"],
+        html.dark [class~="bg-blue-50/60"],
+        html.dark [class~="bg-blue-50/70"] {
+            background: #0b1d45 !important;
         }
 
         html.dark [class~="bg-rose-50"],
@@ -3603,24 +3609,24 @@ row.append(cx);
             background: #2d0b14 !important;
         }
 
-        html.dark [class~="hover:bg-emerald-50"]:hover,
-        html.dark [class~="hover:bg-emerald-100"]:hover {
-            background: #064e3b !important;
+        html.dark [class~="hover:bg-blue-50"]:hover,
+        html.dark [class~="hover:bg-blue-100"]:hover {
+            background: #1e3a8a !important;
         }
 
         html.dark [class~="hover:bg-rose-50"]:hover {
             background: #4c0519 !important;
         }
 
-        html.dark .peer:checked ~ [class~="peer-checked:bg-emerald-50/60"] {
-            background: #064e3b !important;
-            border-color: #34d399 !important;
+        html.dark .peer:checked ~ [class~="peer-checked:bg-blue-50/60"] {
+            background: #1e3a8a !important;
+            border-color: #60a5fa !important;
         }
 
-        html.dark [class~="text-emerald-700"],
-        html.dark [class~="text-emerald-800"],
-        html.dark [class~="text-emerald-900"] {
-            color: #6ee7b7 !important;
+        html.dark [class~="text-blue-700"],
+        html.dark [class~="text-blue-800"],
+        html.dark [class~="text-blue-900"] {
+            color: #93c5fd !important;
         }
 
         html.dark [class~="text-rose-700"],
@@ -3675,7 +3681,7 @@ row.append(cx);
             document.querySelectorAll('p.font-mono').forEach((p) => {
                 if (p.textContent.trim() !== '01065312120') return;
                 const b = document.createElement('button');
-                b.type = 'button'; b.className = 'mt-1 ' + BTN + 'bg-emerald-600 text-white';
+                b.type = 'button'; b.className = 'mt-1 ' + BTN + 'bg-blue-600 text-white';
                 b.textContent = 'Copy number';
                 b.onclick = async () => {try {await navigator.clipboard.writeText('01065312120');} catch (e) { } toast(ar() ? 'تم نسخ الرقم' : 'Number copied');};
                 p.insertAdjacentElement('afterend', b);
@@ -3694,10 +3700,10 @@ row.append(cx);
                     box.id = 'hold-countdown'; box.className = 'mt-3 p-3 rounded-xl bg-amber-50 text-amber-800 text-sm font-bold text-center';
                     d.insertAdjacentElement('beforebegin', box);
                     const wa = document.createElement('button');
-                    wa.type = 'button'; wa.className = 'mt-3 w-full ' + BTN + 'bg-emerald-600 text-white';
+                    wa.type = 'button'; wa.className = 'mt-3 w-full ' + BTN + 'bg-blue-600 text-white';
                     wa.textContent = 'Share on WhatsApp';
                     wa.onclick = () => {
-                        const txt = 'Il Capitano booking ' + code.textContent.trim() + '\n' + d.textContent.replace(/\s+/g, ' ').trim();
+                        const txt = 'Padeliy booking ' + code.textContent.trim() + '\n' + d.textContent.replace(/\s+/g, ' ').trim();
                         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
                     };
                     d.insertAdjacentElement('afterend', wa);
@@ -3750,7 +3756,7 @@ row.append(cx);
                 <div class="text-xs font-bold mt-1">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
                 <div class="text-[11px] text-slate-500">${esc(b.booking_date)} • ${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))} • ${esc(b.pitch_id)}</div>
                 <div class="flex gap-3 mt-1">
-                    ${b.status === 'pending' ? `<button onclick="confirmPayment('${esc(b.id)}')" class="${BTN}bg-emerald-600 text-white">Confirm payment</button>` : ''}
+                    ${b.status === 'pending' ? `<button onclick="confirmPayment('${esc(b.id)}')" class="${BTN}bg-blue-600 text-white">Confirm payment</button>` : ''}
                     ${b.status !== 'cancelled' ? `<button onclick="handleStaffCancelBooking('${esc(b.id)}')" class="${BTN}text-rose-700">Cancel</button>` : ''}
                 </div></div>`).join('') : '<p class="text-xs text-slate-500">No matches.</p>';
             }
@@ -3771,7 +3777,7 @@ row.append(cx);
                 const tile = (k, v, sub) => `<div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${k}</div><div class="font-display font-extrabold text-xl text-slate-900 mt-1">${v}</div><div class="text-xs text-slate-500 mt-0.5">${sub}</div></div>`;
                 el.innerHTML = tile('Next booking', next ? formatTimeRange(Number(next.start_hour), Number(next.duration_hours)) : 'None', next ? esc(next.customer_name) : 'Nothing left on this date')
                     + tile('Awaiting payment', esc($('admin-pending-count').textContent), 'All dates, oldest first')
-                    + tile('Cash due at pitch', formatEGP(due), 'Confirmed bookings, this date');
+                    + tile('Cash due at court', formatEGP(due), 'Confirmed bookings, this date');
             }
 
             function addPaidButtons() {
@@ -3781,7 +3787,7 @@ row.append(cx);
                     const b = (state.adminBookings || []).find((x) => x.id === m[1]);
                     if (!b || b.status !== 'confirmed' || /full|paid/i.test(b.payment_method || '')) return;
                     const btn = document.createElement('button');
-                    btn.type = 'button'; btn.className = 'paid-full-btn ' + BTN + 'text-emerald-700';
+                    btn.type = 'button'; btn.className = 'paid-full-btn ' + BTN + 'text-blue-700';
                     btn.textContent = 'Paid in full';
                     btn.onclick = () => run(async () => {
                         const {error} = await db.from('bookings').update({payment_method: 'Paid in Full (Staff)'}).eq('id', b.id);
@@ -3804,14 +3810,14 @@ row.append(cx);
             <h3 class="font-display font-extrabold text-lg text-slate-900">Block a range</h3><p class="text-xs text-slate-500" dir="ltr">${esc(dateIso)}</p>
             <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-bold text-slate-700">From<select id="rb-from" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(WORK.open)}</select></label>
             <label class="text-xs font-bold text-slate-700">Until<select id="rb-to" class="w-full mt-1 rounded-xl border border-slate-200 px-3 py-3 bg-slate-50">${hopt(WORK.close)}</select></label></div>
-            <button type="button" id="rb-day" class="mt-2 ${BTN}text-emerald-700">Whole day (${formatHour(WORK.open)} – ${formatHour(WORK.close)})</button>
-            <label class="mt-2 flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900"><input type="checkbox" id="rb-all" class="w-5 h-5 accent-emerald-600"> All pitches</label>
+            <button type="button" id="rb-day" class="mt-2 ${BTN}text-blue-700">Whole day (${formatHour(WORK.open)} – ${formatHour(WORK.close)})</button>
+            <label class="mt-2 flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900"><input type="checkbox" id="rb-all" class="w-5 h-5 accent-blue-600"> All courts</label>
             <div id="rb-p" class="mt-2 space-y-2"></div>
             <div class="flex gap-3 mt-5"><button type="button" id="rb-x" class="flex-1 ${BTN}border border-slate-200 text-slate-700">Cancel</button><button type="button" id="rb-go" class="flex-1 ${BTN}bg-rose-600 text-white">Confirm</button></div></div>`;
                 document.body.appendChild(w);
                 opts.forEach((o) => {
                     const l = document.createElement('label'); l.className = 'flex items-center gap-3 min-h-[48px] px-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800';
-                    l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-emerald-600" value="${esc(o.id)}" checked> ${esc(o.name)}`; $('rb-p').appendChild(l);
+                    l.innerHTML = `<input type="checkbox" class="rb-pitch w-5 h-5 accent-blue-600" value="${esc(o.id)}" checked> ${esc(o.name)}`; $('rb-p').appendChild(l);
                 });
                 const rbBoxes = () => [...w.querySelectorAll('.rb-pitch')];
                 $('rb-all').onchange = () => rbBoxes().forEach((b) => {b.checked = $('rb-all').checked;});
@@ -3823,7 +3829,7 @@ row.append(cx);
                 $('rb-go').onclick = async () => {
                     const from = +$('rb-from').value, to = +$('rb-to').value;
                     const pitches = [...w.querySelectorAll('.rb-pitch:checked')].map((c) => c.value);
-                    if (!pitches.length) {toast('Select at least one pitch.', 'info'); return;}
+                    if (!pitches.length) {toast('Select at least one court.', 'info'); return;}
                     if (to <= from) {toast('Pick a valid range.', 'info'); return;}
                     $('rb-go').disabled = true; let ok = 0, skipped = 0;
                     for (const p of pitches) for (let h = from; h < to; h++) {
@@ -3882,7 +3888,7 @@ row.append(cx);
                 const list = $('admin-bookings-list');
                 const wrap = document.createElement('div');
                 wrap.id = 'pinned-today'; wrap.className = 'hidden mb-5';
-                wrap.innerHTML = '<div id="pinned-today-title" class="text-sm font-extrabold text-emerald-700 mb-2"></div><div id="pinned-today-list" class="space-y-2.5"></div><div class="border-t border-slate-200 my-4"></div>';
+                wrap.innerHTML = '<div id="pinned-today-title" class="text-sm font-extrabold text-blue-700 mb-2"></div><div id="pinned-today-list" class="space-y-2.5"></div><div class="border-t border-slate-200 my-4"></div>';
                 const lab = document.createElement('div');
                 lab.id = 'sel-date-label'; lab.className = 'text-sm font-extrabold text-slate-700 mb-2';
                 list.insertAdjacentElement('beforebegin', lab);
@@ -3903,7 +3909,7 @@ row.append(cx);
                     const cancelled = b.status === 'cancelled';
                     return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
                 <div><div class="flex items-center gap-2"><span class="font-mono font-bold text-xs">${esc(b.pass_code)}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${cancelled ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${esc(b.status)}</span></div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${cancelled ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'}">${esc(b.status)}</span></div>
                 <div class="text-xs font-bold mt-0.5">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
                 <div class="text-[11px] text-slate-500">${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))}</div></div>
                 <div class="text-right"><span class="font-display font-extrabold text-sm block">${formatEGP(b.total_amount)}</span>
@@ -3955,7 +3961,7 @@ row.append(cx);
                 <p class="text-xs text-slate-500">Maintenance blocks for the next 7 days.</p></div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" id="blk-add" class="${BTN}bg-rose-600 hover:bg-rose-500 text-white">Block range / whole day</button>
-                    <button type="button" id="blk-all" class="hidden ${BTN}border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock all</button>
+                    <button type="button" id="blk-all" class="hidden ${BTN}border border-blue-300 text-blue-700 hover:bg-blue-50">Unblock all</button>
                 </div>
             </div>
             <div id="blk-list" class="space-y-2.5"></div>`;
@@ -3972,7 +3978,7 @@ row.append(cx);
                 <label class="text-xs font-bold text-slate-700">Opens<select id="wh-open" class="${SEL}">${hopts(0, 23, WORK.open)}</select></label>
                 <label class="text-xs font-bold text-slate-700">Closes<select id="wh-close" class="${SEL}">${hopts(1, 24, WORK.close)}</select></label>
             </div>
-            <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-emerald-600 hover:bg-emerald-500 text-white">Save working hours</button>
+            <button type="button" id="wh-save" class="mt-4 w-full ${BTN}bg-blue-600 hover:bg-blue-500 text-white">Save working hours</button>
             <p id="wh-msg" class="hidden mt-2 text-xs font-bold text-center"></p>
             <div class="mt-6 pt-4 border-t border-slate-100">
                 <h3 class="font-bold text-sm text-slate-900">Excluded hours</h3>
@@ -3989,7 +3995,7 @@ row.append(cx);
                 const exSay = (t, good) => {
                     const m = $('ex-msg'); if (!m) return;
                     m.textContent = t;
-                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-emerald-600' : 'text-rose-600');
+                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-blue-600' : 'text-rose-600');
                 };
                 const renderExChips = () => {
                     const box = $('ex-chips'); if (!box) return;
@@ -4032,7 +4038,7 @@ row.append(cx);
                 const whSay = (t, good) => {
                     const m = $('wh-msg'); if (!m) return;
                     m.textContent = t;
-                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-emerald-600' : 'text-rose-600');
+                    m.className = 'mt-2 text-xs font-bold text-center ' + (good ? 'text-blue-600' : 'text-rose-600');
                 };
                 $('wh-save').onclick = async () => {
                     const o = +$('wh-open').value, c = +$('wh-close').value;
@@ -4099,17 +4105,17 @@ row.append(cx);
                     return `<div class="p-3 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-extrabold text-rose-900">${label(iso)}</span>
-                    ${allClosed ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">All pitches closed</span>' : ''}</div>
+                    ${allClosed ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">All courts closed</span>' : ''}</div>
                     ${rows}
                 </div>
-                <button type="button" data-unblock="${iso}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50">Unblock</button>
+                <button type="button" data-unblock="${iso}" class="shrink-0 ${BTN}bg-white border border-blue-300 text-blue-700 hover:bg-blue-50">Unblock</button>
             </div>`;
                 }).join('') : '<p class="text-xs text-slate-500 py-2 text-center">No blocked days.</p>';
                 let hb = $('blk-here');
                 if (!hb) {
                     hb = document.createElement('button');
                     hb.type = 'button'; hb.id = 'blk-here';
-                    hb.className = BTN + 'bg-emerald-600 hover:bg-emerald-500 text-white';
+                    hb.className = BTN + 'bg-blue-600 hover:bg-blue-500 text-white';
                     hb.textContent = 'Unblock this day';
                     $('admin-date-select').insertAdjacentElement('afterend', hb);
                     $('admin-date-select').parentElement.classList.add('flex-wrap');
@@ -4146,7 +4152,7 @@ row.append(cx);
             Object.assign(AR_TEXT, {
                 'Blocked Days': 'الأيام المغلقة', 'Maintenance blocks for the next 7 days.': 'إغلاقات الصيانة خلال 7 أيام قادمة.',
                 'Block range / whole day': 'إغلاق فترة / يوم كامل', 'Unblock': 'فتح', 'Unblock all': 'فتح الكل', 'Unblock this day': 'فتح هذا اليوم', 'Confirm': 'تأكيد', 'Pick a valid range.': 'اختر فترة صحيحة.',
-                'Whole day': 'اليوم كاملاً', 'All pitches closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
+                'Whole day': 'اليوم كاملاً', 'All courts closed': 'كل الملاعب مغلقة', 'No blocked days.': 'لا توجد أيام مغلقة.',
                 'Day reopened.': 'تم فتح اليوم.', 'All blocked days reopened.': 'تم فتح كل الأيام المغلقة.',
                 'Part of this hour is already booked or blocked.': 'جزء من هذه الساعة محجوز أو مغلق بالفعل.'
             });
@@ -4158,7 +4164,7 @@ row.append(cx);
             };
         })();
     </script>
-    <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per pitch": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before kick-off": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a pitch, a day and a kick-off time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the pitch.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before kick-off. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the pitch before kick-off.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a match ball, team bibs, a water pack or a match referee in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
+    <script>Object.assign(AR_TEXT, {"Good to know": "معلومات مفيدة", "How booking works": "طريقة الحجز", "Opening hours": "ساعات العمل", "3:00 PM to 4:00 AM daily": "من 3:00 م حتى 4:00 ص يومياً", "Price": "السعر", "250 EGP per hour, per court": "250 جنيه للساعة لكل ملعب", "To book": "لتأكيد الحجز", "100 EGP prepayment": "مقدم 100 جنيه", "Pay with": "طريقة الدفع", "InstaPay or e-wallet": "إنستاباي أو محفظة إلكترونية", "Slot hold": "مدة حجز الموعد", "1 hour to pay": "ساعة واحدة للدفع", "Cancellation": "الإلغاء", "Free up to 12 hours before your start time": "مجاناً حتى 12 ساعة قبل الموعد", "Booking window": "الحجز المسبق", "Up to 7 days ahead": "حتى 7 أيام مقدماً", "Yes! All evening slots (from 6 PM) automatically include high-output LED stadium floodlights turned on 10 minutes before your match starts. There are zero hidden lighting fees.": "نعم، كل المواعيد المسائية (من 6 م) تشمل الكشافات بدون رسوم إضافية، وتُضاء قبل المباراة بـ10 دقائق.", "Match length": "مدة المباراة", "1, 1.5 or 2 hours": "1 أو 1.5 أو ساعتان", "Pick a court, a day and a start time.": "اختر الملعب واليوم وموعد البداية.", "Enter your name and phone, then send the 100 EGP prepayment.": "أدخل اسمك ورقم هاتفك ثم حوّل المقدم 100 جنيه.", "We confirm your payment. Until then your slot is held for 1 hour.": "نؤكد الدفع، وحتى ذلك الحين يُحجز موعدك لمدة ساعة.", "Pay the remaining balance at the court.": "ادفع باقي المبلغ في الملعب.", "Cancellation is free up to 12 hours before your start time. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل الموعد. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.", "Yes. Choose the 100 EGP prepayment at checkout and pay the remaining balance at the court before your start time.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل بدء المباراة.", "You can add a ball can, racket rental, a water pack or a padel coach in Step 4 of the booking.": "يمكنك إضافة كرة مباراة أو صدريات أو عبوات مياه أو حكم مباراة في الخطوة 4 من الحجز."});</script>
     <script>
         try {Object.assign(AR_TEXT, {'Pay now:': 'المدفوع الآن:', 'Choose image': 'اختر صورة', 'No image chosen': 'لم يتم اختيار صورة'});} catch (e) { }
     </script>
@@ -4169,7 +4175,7 @@ row.append(cx);
                 'Daily booking limit reached for this number.': 'وصلت للحد اليومي للحجز بهذا الرقم.',
                 'Too many booking attempts from this number. Please try again later.': 'محاولات حجز كثيرة من هذا الرقم، حاول لاحقاً.',
                 'Human verification failed.': 'فشل التحقق، حاول مرة أخرى.',
-                'Pitch not available.': 'الملعب غير متاح.',
+                'Court not available.': 'الملعب غير متاح.',
                 'Invalid date, time or duration.': 'التاريخ أو الوقت أو المدة غير صحيح.',
                 'Invalid extras.': 'الإضافات غير صحيحة.'
             });
@@ -4187,7 +4193,7 @@ row.append(cx);
             const show = () => {
                 const f = input.files[0];
                 name.textContent = f ? (f.name || 'screenshot') : (ar() ? 'لم يتم اختيار صورة' : 'No image chosen');
-                box.classList.toggle('border-emerald-500', !!f);
+                box.classList.toggle('border-blue-500', !!f);
             };
             const bad = (f) => !OK.includes(f.type) ? 'Only JPG, PNG or WebP images.' : f.size > 5 * 1024 * 1024 ? 'Image must be under 5 MB.' : '';
             const setFile = (f) => {
@@ -4201,8 +4207,8 @@ row.append(cx);
                 if (f && bad(f)) {try {showToast(bad(f), 'error');} catch (e) { } input.value = '';}
                 show();
             });
-            ['dragenter', 'dragover'].forEach((ev) => box.addEventListener(ev, (e) => {e.preventDefault(); box.classList.add('bg-emerald-50');}));
-            ['dragleave', 'drop'].forEach((ev) => box.addEventListener(ev, (e) => {e.preventDefault(); box.classList.remove('bg-emerald-50');}));
+            ['dragenter', 'dragover'].forEach((ev) => box.addEventListener(ev, (e) => {e.preventDefault(); box.classList.add('bg-blue-50');}));
+            ['dragleave', 'drop'].forEach((ev) => box.addEventListener(ev, (e) => {e.preventDefault(); box.classList.remove('bg-blue-50');}));
             box.addEventListener('drop', (e) => setFile(e.dataTransfer.files[0]));
             document.addEventListener('paste', (e) => {
                 if (!modal || modal.classList.contains('hidden')) return;
@@ -4220,7 +4226,7 @@ row.append(cx);
     </script>
 
     <!-- ===================================================================== -->
-    <!-- IL CAPITANO PATCH (merged): keep as the LAST script before </body>    -->
+    <!-- PADELIY PATCH (merged): keep as the LAST script before </body>    -->
     <!-- ===================================================================== -->
     <script>
         (() => {
@@ -4236,7 +4242,7 @@ row.append(cx);
             if (db) {const so = db.auth.signOut.bind(db.auth); db.auth.signOut = (o) => so(o || {scope: 'local'});}
 
             Object.assign(AR_TEXT, {
-                'Il Capitano': 'مجمع إل كابيتانو الرياضي',
+                'Padeliy': 'بادلي',
                 'Booked Value': 'قيمة الحجوزات', 'Pitch rules': 'قوانين الملعب',
                 'WhatsApp the venue': 'تواصل معنا عبر واتساب',
                 'This account is not staff.': 'هذا الحساب ليس حساب موظف.',
@@ -4254,10 +4260,11 @@ row.append(cx);
             const how = [...document.querySelectorAll('#venue-info h4')].find((h) => h.textContent.includes('How booking works'));
             if (how) {
                 const box = document.createElement('div');
-                box.innerHTML = '<h4 class="font-display font-bold text-slate-900 text-sm mb-2">Pitch rules</h4>' +
-                    '<ul class="space-y-1.5 text-sm text-slate-700 mb-4"><li><strong>Allowed Footwear:</strong> <span>AG (Artificial Ground), TF (Turf), or molded FG rubber studs only.</span> <span>Metal/screw-in studs are strictly prohibited.</span></li>' +
-                    '<li><strong>Arrival Window:</strong> <span>Please check in at reception 15 minutes before kick-off with your booking pass code.</span></li></ul>' +
-                    (CONTACT_WA ? `<a href="https://wa.me/${CONTACT_WA.replace(/\D/g, '')}" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[48px] mb-4 px-5 rounded-xl bg-emerald-600 text-white font-bold text-sm">WhatsApp the venue</a>` : '');
+                box.innerHTML = '<h4 class="font-display font-bold text-slate-900 text-sm mb-2">Court rules</h4>' +
+                    '<ul class="space-y-1.5 text-sm text-slate-700 mb-4"><li><strong>Allowed Footwear:</strong> <span>Padel shoes or clean non-marking court shoes only.</span> <span>Football cleats and metal studs are strictly prohibited.</span></li>' +
+                    '<li><strong>Racket Safety:</strong> <span>Always use the wrist strap on your racket.</span></li>' +
+                    '<li><strong>Arrival Window:</strong> <span>Please check in at reception 15 minutes before your start time with your booking pass code.</span></li></ul>' +
+                    (CONTACT_WA ? `<a href="https://wa.me/${CONTACT_WA.replace(/\D/g, '')}" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[48px] mb-4 px-5 rounded-xl bg-blue-600 text-white font-bold text-sm">WhatsApp the venue</a>` : '');
                 how.parentElement.before(box);
             }
 
@@ -4340,7 +4347,7 @@ row.append(cx);
                 inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'one-time-code';
                 inp.maxLength = 6; inp.required = true; inp.dir = 'ltr'; inp.placeholder = '6-digit code';
                 inp.setAttribute('aria-label', 'Login code');
-                inp.className = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-emerald-500';
+                inp.className = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-blue-500';
                 inp.addEventListener('input', () => {
                     inp.value = inp.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, '').slice(0, 6);
                 });
@@ -4350,21 +4357,21 @@ row.append(cx);
                 row.className = 'flex gap-2';
                 const ok = document.createElement('button');
                 ok.type = 'submit'; ok.textContent = 'Verify';
-                ok.className = 'flex-1 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm cursor-pointer';
+                ok.className = 'flex-1 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm cursor-pointer';
                 const no = document.createElement('button');
                 no.type = 'button'; no.textContent = 'Cancel';
                 no.className = 'min-h-[44px] px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer';
                 row.append(ok, no);
                 const again = document.createElement('button');
                 again.type = 'button'; again.textContent = 'Send a new code';
-                again.className = 'text-xs font-bold text-emerald-700 underline cursor-pointer';
+                again.className = 'text-xs font-bold text-blue-700 underline cursor-pointer';
                 box.append(h, p, inp, msg, row, again);
                 wrap.appendChild(box);
                 document.body.appendChild(wrap);
                 inp.focus();
                 const say = (t, good) => {
                     msg.textContent = t;
-                    msg.className = 'text-xs font-bold ' + (good ? 'text-emerald-700' : 'text-rose-600');
+                    msg.className = 'text-xs font-bold ' + (good ? 'text-blue-700' : 'text-rose-600');
                 };
                 box.onsubmit = async (ev) => {
                     ev.preventDefault();
@@ -4505,7 +4512,7 @@ row.append(cx);
             </form>
             <div class="flex items-center justify-between mt-6 mb-2">
                 <h3 class="font-bold text-sm text-slate-900">Banned IPs</h3>
-                <button type="button" id="ipban-clear" class="hidden ${BTN}border border-emerald-300 text-emerald-700">Unban all</button>
+                <button type="button" id="ipban-clear" class="hidden ${BTN}border border-blue-300 text-blue-700">Unban all</button>
             </div>
             <div id="ipban-list" class="space-y-2"></div>
             <h3 class="font-bold text-sm text-slate-900 mt-6 mb-2">Recent booking IPs</h3>
@@ -4567,7 +4574,7 @@ row.append(cx);
                     <div class="font-mono font-bold text-sm text-rose-900">${esc(r.ip)}</div>
                     <div class="text-[11px] text-rose-800 truncate">${esc(r.reason || 'No reason')} • ${esc(banNote(r))}</div>
                 </div>
-                <button type="button" data-unban="${esc(r.ip)}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700">Unban</button>
+                <button type="button" data-unban="${esc(r.ip)}" class="shrink-0 ${BTN}bg-white border border-blue-300 text-blue-700">Unban</button>
             </div>`).join('') : '<p class="text-xs text-slate-500">No banned IPs.</p>';
 
         const seen = new Set(), rows = [];
@@ -4583,7 +4590,7 @@ row.append(cx);
                     <div class="text-[11px] text-slate-600 truncate">${esc(b.customer_name)} • ${esc(b.customer_phone)} • ${esc(b.status)}</div>
                 </div>
                 ${banned.has(b.client_ip)
-                    ? `<button type="button" data-unban="${esc(b.client_ip)}" class="shrink-0 ${BTN}bg-white border border-emerald-300 text-emerald-700">Unban</button>`
+                    ? `<button type="button" data-unban="${esc(b.client_ip)}" class="shrink-0 ${BTN}bg-white border border-blue-300 text-blue-700">Unban</button>`
                     : `<button type="button" data-ban="${esc(b.client_ip)}" class="shrink-0 ${BTN}bg-rose-600 text-white">Ban</button>`}
             </div>`).join('') : '<p class="text-xs text-slate-500">No bookings with a saved IP yet.</p>';
     }
@@ -4613,12 +4620,12 @@ const found = rows.filter((b) => !q
 const html = found.length ? found.map((b) => `
 <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
 <div><div class="flex items-center gap-2"><span class="font-mono font-bold text-xs">${esc(b.pass_code)}</span>
-<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${b.status === 'cancelled' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${esc(b.status)}</span></div>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${b.status === 'cancelled' ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'}">${esc(b.status)}</span></div>
 <div class="text-xs font-bold mt-0.5">${esc(b.customer_name)} • ${esc(b.customer_phone)}</div>
 <div class="text-[11px] text-slate-500">${esc(b.booking_date)} • ${formatTimeRange(Number(b.start_hour), Number(b.duration_hours))} • ${esc(b.pitch_id)}</div></div>
 <div class="text-right"><span class="font-display font-extrabold text-sm block">${formatEGP(b.total_amount)}</span>
-${b.status === 'pending' ? `<button type="button" onclick="confirmPayment('${esc(b.id)}')" class="${BTN}text-emerald-700">Confirm</button>` : ''}
-${b.status === 'confirmed' && !/full|paid/i.test(b.payment_method || '') ? `<button type="button" data-paid="${esc(b.id)}" class="${BTN}text-emerald-700">Paid in full</button>` : ''}
+${b.status === 'pending' ? `<button type="button" onclick="confirmPayment('${esc(b.id)}')" class="${BTN}text-blue-700">Confirm</button>` : ''}
+${b.status === 'confirmed' && !/full|paid/i.test(b.payment_method || '') ? `<button type="button" data-paid="${esc(b.id)}" class="${BTN}text-blue-700">Paid in full</button>` : ''}
 ${b.status !== 'cancelled' ? `<button type="button" onclick="handleStaffCancelBooking('${esc(b.id)}')" class="${BTN}text-rose-700">Cancel</button>` : ''}
 </div></div>`).join('') : '<p class="text-xs text-slate-500 py-4 text-center">No reservations found.</p>';
 if (html !== shown) {shown = html; $('res-list').innerHTML = html;}
@@ -4647,15 +4654,15 @@ return r;
 };
 })();
 </script>
-<!-- Il Capitano design polish (17-point checklist). Keep as the LAST block before </body>. -->
+<!-- Padeliy design polish (17-point checklist). Keep as the LAST block before </body>. -->
 <style>
 /* (1) Fewer alignment lines: no outlines on tiles inside a card */
 #venue-info .rounded-xl.bg-slate-50.border { border-color: transparent; }
 
 /* (4) One hue: amber "evening" tiles carry no meaning (all hours cost the same) */
 html:not(.dark) #time-slots-grid button[class*="amber"] { background: #fff; }
-#time-slots-grid button[class*="amber"] { border-color: #a7f3d0; }
-#time-slots-grid button[class*="amber"]:hover { border-color: #10b981; }
+#time-slots-grid button[class*="amber"] { border-color: #bfdbfe; }
+#time-slots-grid button[class*="amber"]:hover { border-color: #3b82f6; }
 .flex:has(> .border-amber-400.bg-amber-50) { display: none; }
 
 /* (5) Buttons on one line (FAQ questions are sentences, so they may wrap) */
@@ -4665,13 +4672,13 @@ button { white-space: nowrap; }
 #time-slots-grid button, #booking-pitch-tabs button, #date-picker-strip button { white-space: normal; }
 
 /* (6) Eased gradients */
-.from-emerald-600.to-teal-800    { --a: #059669; --b: #115e59; }
-.from-emerald-700.to-slate-900   { --a: #047857; --b: #0f172a; }
-.from-teal-800.to-slate-950      { --a: #115e59; --b: #020617; }
-.from-emerald-600.to-emerald-800 { --a: #059669; --b: #065f46; }
-.from-emerald-400.to-emerald-600 { --a: #34d399; --b: #059669; }
-:is(.from-emerald-600.to-teal-800, .from-emerald-700.to-slate-900, .from-teal-800.to-slate-950,
-    .from-emerald-600.to-emerald-800, .from-emerald-400.to-emerald-600) {
+.from-blue-600.to-sky-800    { --a: #2563eb; --b: #0b2a6b; }
+.from-blue-700.to-slate-900   { --a: #0369a1; --b: #0f172a; }
+.from-sky-800.to-slate-950      { --a: #1d4ed8; --b: #020617; }
+.from-blue-600.to-blue-800 { --a: #2563eb; --b: #1e3a8a; }
+.from-lime-300.to-lime-500 { --a: #d9f99d; --b: #84cc16; }
+:is(.from-blue-600.to-sky-800, .from-blue-700.to-slate-900, .from-sky-800.to-slate-950,
+    .from-blue-600.to-blue-800, .from-lime-300.to-lime-500) {
   background-image: linear-gradient(to bottom right,
     var(--a) 0%,
     color-mix(in oklab, var(--b)  2%, var(--a)) 10%,
@@ -4694,13 +4701,13 @@ html .font-mono, html code, html kbd {
 }
 
 /* (9) Highlights stick out */
-#booking-pitch-tabs .border-emerald-600 { box-shadow: 0 0 0 3px rgb(16 185 129 / .28); }
+#booking-pitch-tabs .border-blue-600 { box-shadow: 0 0 0 3px rgb(16 185 129 / .28); }
 
 /* (11) Keep the focus ring (inputs with outline-none, hidden radios and file inputs) */
-:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #10b981; outline-offset: 1px; }
-.peer:focus-visible ~ div { outline: 2px solid #10b981; outline-offset: 2px; }
-input.sr-only:focus-visible + label { outline: 2px solid #10b981; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+.peer:focus-visible ~ div { outline: 2px solid #3b82f6; outline-offset: 2px; }
+input.sr-only:focus-visible + label { outline: 2px solid #3b82f6; outline-offset: 2px; }
 
 /* (12) Nothing scrolls sideways */
 html { overflow-x: clip; }
@@ -4718,10 +4725,10 @@ html:not(.dark) .bg-slate-100 .text-slate-400 { color: #64748b; }
 #admin-view { min-height: calc(100svh - 80px) !important; }
 #checkout-modal > div, #confirmation-modal > div { max-height: 92svh !important; }
 
-/* (16) Tint shadows toward the brand green */
+/* (16) Tint shadows toward the brand blue */
 :is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not([class*="shadow-emerald"]):not([class*="shadow-slate"]):not([class*="shadow-rose"]),
 html [class*="hover:shadow-xl"]:hover {
-  --tw-shadow-color: rgb(6 78 59 / .16);
+  --tw-shadow-color: rgb(30 58 138 / .16);
   --tw-shadow: var(--tw-shadow-colored);
 }
 </style>
@@ -4733,7 +4740,7 @@ html [class*="hover:shadow-xl"]:hover {
   renderTimeSlotsGrid = function () {
     base.apply(this, arguments);
     document.querySelectorAll('#time-slots-grid button').forEach((btn) => {
-      const selected = btn.classList.contains('bg-emerald-600');
+      const selected = btn.classList.contains('bg-blue-600');
       btn.querySelectorAll('span').forEach((s) => {
         const t = s.textContent.trim();
         const en = /^1 of \d+ free$/.test(t), arb = /^متاح 1 من \d+$/.test(t);
@@ -4790,6 +4797,72 @@ Object.assign(AR_TEXT, {
   'Sign-in cancelled.': 'تم إلغاء الدخول.'
 });
 </script>
+    <script>
+        // Padel edition: Arabic strings for everything that changed
+        Object.assign(AR_TEXT, {
+        "Padel Club": "نادي بادل",
+        "Our Courts": "الملاعب",
+        "Glass Courts • Open Daily 3:00 PM – 4:00 AM": "ملاعب زجاجية • يومياً من 3:00 م حتى 4:00 ص",
+        "Book Your Court.": "احجز ملعبك.",
+        "Own the Net.": "واملك الشبكة.",
+        "Instant online reservations for our three padel courts at 250 EGP/hr with a 100 EGP prepayment. See live availability, split the cost with your partners, and hold your court online.": "حجز فوري أونلاين لثلاثة ملاعب بادل بسعر 250 جنيه/ساعة مع مقدم 100 جنيه. شاهد المواعيد المتاحة، وقسّم التكلفة مع شركائك في اللعب، واحجز ملعبك أونلاين.",
+        "Format / Court": "النظام / الملعب",
+        "Padel Doubles (2v2) — All 3 Courts": "بادل زوجي (2 ضد 2) — الملاعب الثلاثة",
+        "All Courts": "كل الملاعب",
+        "Panoramic Glass Courts": "ملاعب زجاجية بانورامية",
+        "LED Floodlights": "كشافات LED",
+        "Doubles Format (2v2)": "نظام زوجي (2 ضد 2)",
+        "Racket & Ball Rental": "تأجير مضارب وكرات",
+        "The Courts": "الملاعب",
+        "Explore Our Courts": "استكشف ملاعبنا",
+        "Select a format to filter or jump straight to the live schedule.": "اختر نظام اللعب للتصفية أو انتقل مباشرة إلى جدول المواعيد الحية.",
+        "All Padel Courts (3)": "جميع ملاعب البادل (3)",
+        "Doubles (2v2)": "زوجي (2 ضد 2)",
+        "Live Court Availability & Booking": "التوفر المباشر وحجز الملاعب",
+        "Pick your court, date, and start time. Double-bookings are prevented in real time.": "اختر الملعب والتاريخ ووقت البداية. يتم منع تعارض الحجوزات لحظياً.",
+        "Select Court": "اختر الملعب",
+        "Choose Start Time": "اختر وقت البداية",
+        "Start Time": "وقت البداية",
+        "2v2 • Padel Turf": "زوجي • عشب بادل",
+        "Court Rental": "إيجار الملعب",
+        "Free cancellation up to 12 hours before your start time": "إلغاء مجاني حتى 12 ساعة قبل موعد البداية",
+        "250 EGP per hour, per court": "250 جنيه للساعة لكل ملعب",
+        "Free up to 12 hours before your start time": "مجاناً حتى 12 ساعة قبل موعد البداية",
+        "Pick a court, a day and a start time.": "اختر الملعب واليوم وموعد البداية.",
+        "Pay the remaining balance at the court.": "ادفع باقي المبلغ في الملعب.",
+        "Cancellation is free up to 12 hours before your start time. Contact the venue with your pass code to cancel or reschedule. Later cancellations forfeit the prepayment unless the slot is re-booked.": "الإلغاء مجاني حتى 12 ساعة قبل موعد البداية. تواصل مع الملعب مع كود الحجز للإلغاء أو التعديل. الإلغاء بعد ذلك يفقدك المقدم ما لم يُعاد حجز الموعد.",
+        "Do you provide balls and rackets?": "هل تتوفر كرات بادل ومضارب؟",
+        "You can add a ball can, racket rental, a water pack or a padel coach in Step 4 of the booking.": "يمكنك إضافة علبة كرات أو تأجير مضارب أو عبوات مياه أو مدرب بادل في الخطوة 4 من الحجز.",
+        "Court Slot Locks": "نسبة الإشغال",
+        "For selected court & date": "للملعب واليوم المحدد",
+        "Master Court Slot Control": "التحكم في المواعيد",
+        ">Court</label>": "الملعب",
+        ">Court:</span>": "الملعب:",
+        "© 2026 Padeliy. Padel Courts. All rights reserved.": "© 2026 بادلي. جميع الحقوق محفوظة.",
+        "Padeliy": "بادلي",
+        "Padel Turf": "عشب بادل",
+        "2v2 • 250 EGP/hr": "250 جنيه/ساعة",
+        "e.g., Smash Duo": "مثال: فريق النجوم",
+        "Choose which courts to block": "اختر الملاعب المراد إغلاقها",
+        "All open courts": "كل الملاعب المتاحة",
+        "Select at least one court.": "اختر ملعباً واحداً على الأقل.",
+        "All courts closed": "كل الملاعب مغلقة",
+        "> All courts</label>": "كل الملاعب",
+        "Court not available.": "الملعب غير متاح.",
+        "Court rules": "قوانين الملعب",
+        "Padel shoes or clean non-marking court shoes only.": "أحذية بادل أو أحذية ملاعب نظيفة لا تترك علامات فقط.",
+        "Football cleats and metal studs are strictly prohibited.": "أحذية كرة القدم ذات المسامير والمسامير المعدنية ممنوعة تماماً.",
+        "Racket Safety:": "سلامة المضرب:",
+        "Always use the wrist strap on your racket.": "استخدم حزام المعصم في مضربك دائماً.",
+        "Please check in at reception 15 minutes before your start time with your booking pass code.": "يرجى الحضور للاستقبال قبل موعد البداية بـ15 دقيقة ومعك كود الحجز.",
+        "Remaining balance paid at court": "الباقي يُدفع في الملعب",
+        "No Balance at Court": "بدون متبقي في الملعب",
+        "pay the remaining balance at the court before your start time.": "نعم. اختر المقدم 100 جنيه عند الدفع وادفع باقي المبلغ في الملعب قبل موعد البداية.",
+        "Padel Court": "ملعب بادل",
+        "Glass Walls • Fast Play": "جدران زجاجية • لعب سريع",
+        "Panoramic Glass • LED Floodlights": "زجاج بانورامي • كشافات LED"
+});
+    </script>
 </body>
 
 </html>
